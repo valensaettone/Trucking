@@ -24,7 +24,7 @@ const client: Client = {
     media: {
       kind: "map",
       places: {
-        tij: { label: "Tijuana", lon: -117.0382, lat: 32.5149, base: true, side: "bottom" },
+        tij: { label: "Tijuana", lon: -117.0382, lat: 32.5149, base: true, side: "right" },
         cal: { label: "Sur de California", lon: -117.9, lat: 34.2, side: "top" },
         mx: { label: "Interior de México", lon: -103.3496, lat: 20.6597, side: "left" },
       },

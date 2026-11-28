@@ -26,7 +26,7 @@ const client: Client = {
     media: {
       kind: "map",
       places: {
-        mty: { label: "Monterrey", lon: -100.3161, lat: 25.6866, base: true, side: "left" },
+        mty: { label: "Monterrey", lon: -100.3161, lat: 25.6866, base: true, side: "right" },
         lrd: { label: "Cruce Laredo", lon: -99.5075, lat: 27.5306, side: "right" },
         atm: { label: "Puerto · Golfo", lon: -97.9381, lat: 22.3937, side: "right" },
         cdmx: { label: "Centro del país", lon: -99.1332, lat: 19.4326, side: "left" },
