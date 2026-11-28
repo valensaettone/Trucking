@@ -8,6 +8,7 @@ import { themeVars } from "@/lib/theme";
 
 import PreviewBadge from "../components/preview-badge";
 import Reveal from "../components/reveal";
+import RouteMap from "../components/route-map";
 import ScrollStage from "../components/scroll-stage";
 import {
   Contact,
@@ -72,7 +73,15 @@ export default async function ClientPage(props: PageProps<"/[slug]">) {
       <SiteHeader client={client} t={t} />
 
       <main id="main">
-        <ScrollStage client={client} t={t} />
+        <ScrollStage
+          client={client}
+          t={t}
+          backdrop={
+            client.hero.media.kind === "map" ? (
+              <RouteMap map={client.hero.media} />
+            ) : null
+          }
+        />
         <Services client={client} t={t} />
         <Drivers client={client} t={t} />
         <WhyUs client={client} t={t} />

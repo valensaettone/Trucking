@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import type { Client } from "@/lib/client";
 import type { Strings } from "@/lib/i18n";
@@ -60,10 +60,19 @@ export default function SiteHeader({
           className={styles.brand}
           href="#hero"
           aria-label={`${client.legalName} — ${t.home}`}
+          style={
+            {
+              "--logo-ratio": client.logo.width / client.logo.height,
+            } as CSSProperties
+          }
         >
           <Image
             className={`${styles.logo} ${styles.logoLight}`}
-            src={`${logo}/logo-light.png`}
+            src={
+              client.logo.onDark === "original"
+                ? `${logo}/logo.png`
+                : `${logo}/logo-light.png`
+            }
             alt=""
             width={client.logo.width}
             height={client.logo.height}

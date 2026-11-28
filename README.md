@@ -10,8 +10,9 @@ indexa. Cada push a `main` despliega.
   `clients/index.ts` los registra; cada uno es una página estática.
 - `public/clients/<slug>/` — logos e íconos, generados desde
   `assets/clients/<slug>/logo.*`.
-- `public/video/<nombre>/` — el clip del hero. `reliance-express` lleva su logo
-  en el tráiler; el resto de los clientes usa `generic`.
+- Hero: un mapa real de las rutas del cliente que se dibuja con el scroll
+  (`app/components/route-map.tsx`, se proyecta al compilar), o un video hecho
+  para ese cliente en `public/video/<nombre>/` (solo Reliance).
 - `lib/theme.ts` — deriva toda la paleta desde un color de marca.
 - `lib/i18n.ts` — textos fijos de la interfaz en `es` y `en`.
 
@@ -29,9 +30,9 @@ npm run check:clients && npm run build
 ```
 
 `check:clients` corre antes de cada build y lo frena si a un cliente le falta
-contenido (`TODO`), logos o el clip del hero.
+contenido (`TODO`), logos o, si usa video, el clip.
 
-## Clip del hero
+## Clip del hero (opcional)
 
 ```bash
 npm run encode:hero -- <nombre> <video-fuente>

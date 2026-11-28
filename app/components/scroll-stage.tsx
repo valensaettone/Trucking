@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ------------------------------------------------------------------ *
  * The copy is anchored to moments in the 10s hero clip
- * (`public/video/<client.hero.video>/`):
+ * (`public/video/<name>/`; a map hero keeps the same timings):
  *   0.0 - 2.2s   tracking shot along the trailer  -> brand statement
  *   3.6 - 4.8s   the rear doors swing open        -> what we move
  *   4.8 - 7.2s   travelling inside the trailer    -> how we move it
@@ -103,11 +103,15 @@ function smoothstep(edge0: number, edge1: number, n: number) {
 export default function ScrollStage({
   client,
   t,
+  backdrop,
 }: {
   client: Client;
   t: Strings;
+  /** Rendered instead of the video when the hero is a map (server-built). */
+  backdrop?: ReactNode;
 }) {
-  const video = `/video/${client.hero.video}`;
+  const media = client.hero.media;
+  const clip = media.kind === "video" ? `/video/${media.name}` : null;
   const PHASES = useMemo(() => buildPhases(client, t), [client, t]);
   const stageRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -118,8 +122,9 @@ export default function ScrollStage({
 
   useEffect(() => {
     const stage = stageRef.current;
+    if (!stage) return;
+    // Null for a map hero: scroll progress still drives the copy and `--p`.
     const video = videoRef.current;
-    if (!stage || !video) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phaseEls = Array.from(
@@ -136,7 +141,7 @@ export default function ScrollStage({
           told to play at least once. Nudge it, then park it. */
     let unlocked = false;
     const unlock = () => {
-      if (unlocked) return;
+      if (unlocked || !video) return;
       unlocked = true;
       const attempt = video.play();
       if (attempt && typeof attempt.then === "function") {
@@ -145,9 +150,11 @@ export default function ScrollStage({
         video.pause();
       }
     };
-    video.addEventListener("loadeddata", unlock, { once: true });
-    window.addEventListener("pointerdown", unlock, { once: true });
-    if (video.readyState >= 2) unlock();
+    if (video) {
+      video.addEventListener("loadeddata", unlock, { once: true });
+      window.addEventListener("pointerdown", unlock, { once: true });
+      if (video.readyState >= 2) unlock();
+    }
 
     /* 2. Scroll progress drives the copy and the target frame. */
     let progress = 0;
@@ -188,7 +195,8 @@ export default function ScrollStage({
       });
 
       scrimRef.current?.style.setProperty("--scrim", peakScrim.toFixed(4));
-      barRef.current?.style.setProperty("--p", progress.toFixed(4));
+      // The bar and the map backdrop both read it.
+      stage.style.setProperty("--p", progress.toFixed(4));
       hintRef.current?.style.setProperty(
         "--v",
         (1 - smoothstep(0, 0.06, progress)).toFixed(4),
@@ -201,6 +209,7 @@ export default function ScrollStage({
     /* 3. Eased seeking. Scroll events are decoupled from the actual
           `currentTime` writes so a fast flick never floods the decoder. */
     const tick = () => {
+      if (!video) return;
       const duration = video.duration;
       if (!duration || Number.isNaN(duration)) return;
 
@@ -219,7 +228,7 @@ export default function ScrollStage({
       }
     };
 
-    gsap.ticker.add(tick);
+    if (video) gsap.ticker.add(tick);
 
     const trigger = ScrollTrigger.create({
       trigger: stage,
@@ -231,20 +240,20 @@ export default function ScrollStage({
       },
       onRefresh: (self) => {
         progress = self.progress;
-        seekCurrent = progress * (video.duration || 0);
+        seekCurrent = progress * (video?.duration || 0);
         paint();
       },
     });
 
     paint();
     const onMeta = () => ScrollTrigger.refresh();
-    video.addEventListener("loadedmetadata", onMeta);
+    video?.addEventListener("loadedmetadata", onMeta);
 
     return () => {
       gsap.ticker.remove(tick);
       trigger.kill();
-      video.removeEventListener("loadedmetadata", onMeta);
-      video.removeEventListener("loadeddata", unlock);
+      video?.removeEventListener("loadedmetadata", onMeta);
+      video?.removeEventListener("loadeddata", unlock);
       window.removeEventListener("pointerdown", unlock);
     };
   }, [PHASES]);
@@ -252,27 +261,31 @@ export default function ScrollStage({
   return (
     <section ref={stageRef} className={styles.stage} id="hero">
       <div className={styles.viewport}>
-        {/* Both files are re-encoded all-intra (every frame a keyframe) so
-            that seeking is instant; the source clip only had keyframes at
-            the head, which made scrubbing take up to 1.8s per seek. */}
-        <video
-          ref={videoRef}
-          className={styles.video}
-          poster={`${video}/hero-poster.jpg`}
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source
-            src={`${video}/hero-scrub.mp4`}
-            type="video/mp4"
-            media="(min-width: 769px)"
-          />
-          <source src={`${video}/hero-scrub-sm.mp4`} type="video/mp4" />
-        </video>
+        {clip ? (
+          /* Both files are re-encoded all-intra (every frame a keyframe) so
+             that seeking is instant; the source clip only had keyframes at
+             the head, which made scrubbing take up to 1.8s per seek. */
+          <video
+            ref={videoRef}
+            className={styles.video}
+            poster={`${clip}/hero-poster.jpg`}
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+          >
+            <source
+              src={`${clip}/hero-scrub.mp4`}
+              type="video/mp4"
+              media="(min-width: 769px)"
+            />
+            <source src={`${clip}/hero-scrub-sm.mp4`} type="video/mp4" />
+          </video>
+        ) : (
+          backdrop
+        )}
 
         <div className={styles.grade} aria-hidden="true" />
         <div ref={scrimRef} className={styles.scrim} aria-hidden="true" />

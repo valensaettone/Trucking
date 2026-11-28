@@ -90,8 +90,15 @@ const client: Client = {
   seo: { title: "${T}", description: "${T}" },
 
   hero: {
-    // Unbranded clip shared by every client without one of their own.
-    video: "generic",
+    // The company's own lanes, from their site / Maps / replies (lib/client.ts).
+    media: {
+      kind: "map",
+      places: {
+        base: { label: "${T}", lon: 0, lat: 0, base: true },
+        dest: { label: "${T}", lon: 0, lat: 0 },
+      },
+      routes: [["base", "dest"]],
+    },
     label: ${JSON.stringify(short)},
     eyebrow: "${T}",
     title: "${T}",

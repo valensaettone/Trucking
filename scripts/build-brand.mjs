@@ -7,6 +7,10 @@
  *          public/clients/<slug>/icon.png        512px favicon
  *          public/clients/<slug>/apple-icon.png  180px home-screen icon
  *
+ * Logos that are a self-contained badge (artwork on its own coloured
+ * plate) should keep their colours over the video too: set
+ * `logo.onDark: "original"` in the client file.
+ *
  * It prints the logo's intrinsic size (goes into `logo` in the client file)
  * and the most saturated colours in the artwork (candidates for
  * `theme.accent`).
@@ -42,6 +46,8 @@ if (!src) {
 
 /** Icons sit on white: most wordmarks are dark and would vanish on dark. */
 const ICON_BG = { r: 255, g: 255, b: 255, alpha: 1 };
+/** ...except a white logo, which sits on ink instead. */
+const ICON_INK = { r: 7, g: 12, b: 19, alpha: 1 };
 
 mkdirSync(OUT, { recursive: true });
 
@@ -160,10 +166,26 @@ const lockup = await sharp(keyed).trim({ threshold: 10 }).png().toBuffer();
 const web = await sharp(lockup).resize({ width: 700, withoutEnlargement: true }).png().toBuffer();
 const meta = await sharp(web).metadata();
 
-write(path.join(OUT, "logo.png"), web);
+// A white logo (made for a dark site) would vanish on the solid white
+// header, so it gets an ink version there instead.
+const { data: px } = await sharp(web).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+let lum = 0;
+let n = 0;
+for (let i = 0; i < px.length; i += 4) {
+  if (px[i + 3] < 128) continue;
+  lum += (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+  n++;
+}
+const isLight = n > 0 && lum / n > 0.85;
+if (isLight) console.log("light logo: writing an ink version for the white header");
+
+write(
+  path.join(OUT, "logo.png"),
+  isLight ? await monochrome(web, { r: 11, g: 17, b: 25 }) : web,
+);
 write(path.join(OUT, "logo-light.png"), await monochrome(web, { r: 255, g: 255, b: 255 }));
-write(path.join(OUT, "icon.png"), await square(lockup, 512, ICON_BG));
-write(path.join(OUT, "apple-icon.png"), await square(lockup, 180, ICON_BG));
+write(path.join(OUT, "icon.png"), await square(lockup, 512, isLight ? ICON_INK : ICON_BG));
+write(path.join(OUT, "apple-icon.png"), await square(lockup, 180, isLight ? ICON_INK : ICON_BG));
 
 console.log(`\nlogo: { width: ${meta.width}, height: ${meta.height} }`);
 console.log(`accent candidates: ${(await swatches(lockup)).join(", ") || "none (monochrome logo)"}`);

@@ -4,7 +4,7 @@
  *  - no "TODO" left from `new-client`
  *  - its logo files exist in public/clients/<slug>/
  *  - the slug in the file matches the file name
- *  - its hero clip exists in public/video/<hero.video>/
+ *  - a video hero has its clip in public/video/<name>/
  *
  * Runs as `prebuild`, so a half-written client fails the deploy instead of
  * publishing placeholder text.
@@ -30,10 +30,14 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "in
 
   if (/logo: \{ width: 0, height: 0 \}/.test(src)) problems.push(`${file}: logo size not set`);
 
-  const video = /video: "([^"]+)"/.exec(src)?.[1];
-  for (const clip of ["hero-scrub.mp4", "hero-scrub-sm.mp4", "hero-poster.jpg"]) {
-    if (!video || !existsSync(path.join(root, "public", "video", video, clip)))
-      problems.push(`${file}: missing public/video/${video}/${clip} (npm run encode:hero -- ${video} <source>)`);
+  const video = /kind: "video", name: "([^"]+)"/.exec(src)?.[1];
+  if (video) {
+    for (const clip of ["hero-scrub.mp4", "hero-scrub-sm.mp4", "hero-poster.jpg"]) {
+      if (!existsSync(path.join(root, "public", "video", video, clip)))
+        problems.push(`${file}: missing public/video/${video}/${clip} (npm run encode:hero -- ${video} <source>)`);
+    }
+  } else if (!/kind: "map"/.test(src)) {
+    problems.push(`${file}: hero.media must be a video or a map`);
   }
 
   for (const asset of ["logo.png", "logo-light.png", "icon.png", "apple-icon.png"]) {

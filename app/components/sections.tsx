@@ -275,7 +275,9 @@ export function SiteFooter({ client, t }: Props) {
         <div className={styles.footerInner}>
           <Image
             className={styles.footerLogo}
-            src={`/clients/${client.slug}/logo-light.png`}
+            src={`/clients/${client.slug}/${
+              client.logo.onDark === "original" ? "logo.png" : "logo-light.png"
+            }`}
             alt={client.legalName}
             width={client.logo.width}
             height={client.logo.height}

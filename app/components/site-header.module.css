@@ -31,15 +31,17 @@
 /* ---- Brand -------------------------------------------------------- */
 
 .brand {
-  /* Lockup is 700x307 (2.28:1). It stacks the wordmark under the mark, so
-     it needs real height before "Reliance Express" becomes legible. */
+  /* `--logo-ratio` is the client's logo width / height (set inline). A
+     stacked lockup like Reliance's (2.28:1) is sized by height; a long
+     wordmark (8:1) hits the width cap first and comes out shorter. */
   --logo-h: clamp(2.75rem, 5.5vw, 3.5rem);
+  --logo-max-w: clamp(9rem, 22vw, 14rem);
   position: relative;
   display: block;
   flex-shrink: 0;
   /* Reserve the box so the two stacked variants cannot shift the layout. */
-  width: calc(var(--logo-h) * 2.28);
-  height: var(--logo-h);
+  width: min(calc(var(--logo-h) * var(--logo-ratio, 2.28)), var(--logo-max-w));
+  aspect-ratio: var(--logo-ratio, 2.28);
 }
 
 .logo {

@@ -331,7 +331,6 @@
 }
 
 .bar {
-  --p: 0;
   position: absolute;
   inset-inline: 0;
   bottom: 0;
@@ -345,7 +344,7 @@
   width: 100%;
   background: var(--accent);
   transform-origin: left;
-  scale: var(--p) 1;
+  scale: var(--p, 0) 1;
 }
 
 /* ---- Responsive --------------------------------------------------- */

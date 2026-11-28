@@ -68,6 +68,10 @@ const STRINGS = {
   },
 } as const;
 
-export type Strings = (typeof STRINGS)[Client["locale"]];
+export type Strings = Record<keyof (typeof STRINGS)["en"], string>;
 
-export const stringsFor = (client: Client): Strings => STRINGS[client.locale];
+/** The language's interface text, with any client-specific wording on top. */
+export const stringsFor = (client: Client): Strings => ({
+  ...STRINGS[client.locale],
+  ...client.labels,
+});

@@ -26,7 +26,7 @@ const client: Client = {
 
   hero: {
     // Made for them: their logo is on the trailer.
-    video: "reliance-express",
+    media: { kind: "video", name: "reliance-express" },
     label: "Reliance Express",
     eyebrow: "Toronto, Ontario — Canada",
     title: "Reliable Freight & Logistics Across North America",

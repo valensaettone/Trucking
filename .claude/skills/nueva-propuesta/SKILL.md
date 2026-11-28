@@ -63,7 +63,31 @@ npm run build:brand -- <slug>
 su web). La escala completa se deriva sola (`lib/theme.ts`). Si el logo es
 monocromo, usá el color principal de su web.
 
-## 4. Escribir el contenido
+Revisá los logos generados (sobre blanco y la silueta sobre oscuro):
+
+- Logo blanco (pensado para fondo oscuro): el script ya genera una versión
+  oscura para el header blanco.
+- Logo tipo placa (arte sobre su propio fondo de color, p. ej. REF): poné
+  `logo.onDark: "original"` para que sobre el hero no se vea como un bloque
+  blanco.
+- Logo que solo existe como SVG en la página (p. ej. Lites): copiá el SVG,
+  pasalo a colores oscuros y guardalo como `logo.svg`.
+
+## 4. El hero
+
+`hero.media` casi siempre es un **mapa** (`kind: "map"`): se dibujan las rutas
+de la empresa a medida que se hace scroll. Usá solo lugares que la empresa
+nombra (su web, Maps, su respuesta): su base (`base: true`) y sus destinos,
+con lat/lon reales. Si una ruta no tiene ciudad concreta, usá una etiqueta
+genérica verdadera ("Interior de México", "Puerto · Golfo").
+
+- `side` ubica cada etiqueta para que no se pisen ni se corten en móvil.
+- `minSpan` acerca el mapa cuando todo está a pocos cientos de km
+  (Transportes K usa 3.2).
+- `kind: "video"` solo si hay un clip hecho para ese cliente (como
+  Reliance, que tiene su logo en el tráiler).
+
+## 5. Escribir el contenido
 
 Completá todos los `TODO` de `clients/<slug>.ts`. Tomá como referencia de
 tono y largo `clients/reliance-express.ts`.
@@ -89,8 +113,11 @@ tono y largo `clients/reliance-express.ts`.
   cobertura). Los botones no llaman ni mandan mails: es una vista previa.
 - `hero.eyebrow`: "Ciudad, Estado — País". `footerLocation`: "Ciudad, Estado."
 - `seo.title` / `description`: como los escribiría la empresa.
+- `labels`: cambia los textos fijos de `lib/i18n.ts` cuando no encajan con el
+  negocio (Transportes K, pasajeros: "Apartar mi lugar" en vez de "Cotizar
+  envío"; BrokerMx: "Consulta gratuita").
 
-## 5. Verificar
+## 6. Verificar
 
 ```
 npm run check:clients
@@ -102,11 +129,12 @@ falta un logo o el cliente no está registrado. Así un cliente a medias no
 puede llegar a producción.
 
 Levantá el dev server (`preview_start` con `trucking-dev`) y revisá
-`/<slug>` en escritorio y en móvil (375 px): logo legible sobre el video y
-sobre el header blanco, contraste del color, textos que no se corten, menú
-móvil, y que `/` redirija a visual-magnet.com.
+`/<slug>` en escritorio y en móvil (375 px): logo legible sobre el hero y
+sobre el header blanco, el mapa al final del hero (todas las etiquetas
+adentro de la pantalla y sin pisarse con el texto), contraste del color,
+sin scroll horizontal, menú móvil, y que `/` redirija a visual-magnet.com.
 
-## 6. Publicar
+## 7. Publicar
 
 Se trabaja en `main`: cada push a `main` despliega. Hacé commit de
 `clients/<slug>.ts`, `clients/index.ts`, `assets/clients/<slug>/` y

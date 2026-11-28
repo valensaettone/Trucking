@@ -1,4 +1,7 @@
+import type { Strings } from "./i18n";
 import type { Theme } from "./theme";
+
+type LabelKey = keyof Strings;
 
 /**
  * Everything one prospect's page needs. Each client lives in
@@ -27,6 +30,12 @@ export type Client = {
     /** Intrinsic size of `public/clients/<slug>/logo.png` (printed by build:brand). */
     width: number;
     height: number;
+    /**
+     * What the header shows over the dark hero. "silhouette" (default) is
+     * the white `logo-light.png`; "original" keeps the full-colour logo,
+     * for badge-style logos that sit on their own coloured plate.
+     */
+    onDark?: "silhouette" | "original";
   };
   theme: Theme;
 
@@ -37,11 +46,13 @@ export type Client = {
 
   hero: {
     /**
-     * Folder under `public/video/` with the scrubbed clip: the client's slug
-     * when a clip was made for them, otherwise "generic" (no branding on the
-     * truck). See `scripts/encode-hero.mjs`.
+     * What the hero shows behind the copy:
+     *  - "video": a scrubbed clip in `public/video/<name>/`, only when one was
+     *    made for this client (see `scripts/encode-hero.mjs`);
+     *  - "map": a real map of the client's own lanes, drawn as you scroll.
+     *    Use only places the company itself names (site, Maps, replies).
      */
-    video: string;
+    media: HeroVideo | HeroMap;
     /** Short label for the first dot of the progress rail. */
     label: string;
     /** "City, State — Country". */
@@ -95,8 +106,39 @@ export type Client = {
     details: { label: string; value: string }[];
   };
 
+  /**
+   * Overrides for the fixed interface text in `lib/i18n.ts`, when the
+   * defaults do not fit the business (e.g. a passenger carrier does not
+   * "quote a shipment": `{ quote: "Reserva tu lugar" }`).
+   */
+  labels?: Partial<Record<LabelKey, string>>;
+
   /** City line after the copyright, e.g. "Toronto, Ontario." */
   footerLocation: string;
+};
+
+export type HeroVideo = { kind: "video"; name: string };
+
+export type MapPlace = {
+  label: string;
+  lon: number;
+  lat: number;
+  /** Home base: drawn larger, with a pulse. */
+  base?: boolean;
+  /** Where the label sits relative to the pin. Default "right". */
+  side?: "left" | "right" | "top" | "bottom";
+};
+
+export type HeroMap = {
+  kind: "map";
+  places: Record<string, MapPlace>;
+  /** Lanes as [from, to] keys of `places`, drawn in order as you scroll. */
+  routes: [string, string][];
+  /**
+   * Smallest area shown, in degrees (default 9). Lower it to zoom in when
+   * every place sits within a few hundred km.
+   */
+  minSpan?: number;
 };
 
 export type HeroPanel = {
