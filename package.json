@@ -4,11 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-clients.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "encode:hero": "node scripts/encode-hero.mjs",
-    "build:brand": "node scripts/build-brand.mjs"
+    "build:brand": "node scripts/build-brand.mjs",
+    "new-client": "node scripts/new-client.mjs",
+    "check:clients": "node scripts/check-clients.mjs",
+    "lead": "node scripts/lead.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.0",

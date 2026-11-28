@@ -1,96 +1,50 @@
 import Image from "next/image";
 
+import type { Client } from "@/lib/client";
+import type { Strings } from "@/lib/i18n";
+
 import styles from "./sections.module.css";
 
 /**
- * The seven services are laid out as a bento grid on a 12-column track. The
- * spans run 5-4-3 / 3-4-5 so the two rows mirror each other, and the seventh
- * — safety, the one that underwrites the other six — takes the full width as
- * a dark feature panel. `tags` are micro-labels distilled from `body`.
+ * Services are laid out as a bento grid on a 12-column track. Rows of three
+ * alternate 5-4-3 / 3-4-5 so consecutive rows mirror each other; a leftover
+ * pair splits 6-6 and a lone card takes the row. The feature panel (safety,
+ * for most fleets: the one that underwrites the rest) closes the grid at full
+ * width on dark.
  */
-type Service = {
-  n: string;
-  title: string;
-  body: string;
-  tags: string[];
-  /** Column weight on the 12-column desktop grid. */
-  span: 3 | 4 | 5 | 12;
-};
+type Span = 3 | 4 | 5 | 6 | 12;
 
-const SERVICES: Service[] = [
-  {
-    n: "01",
-    title: "Local Transportation",
-    body: "Same-day and next-day moves across the Greater Toronto Area, with dispatch that knows the lanes, the docks and the traffic windows.",
-    tags: ["Greater Toronto Area", "Same & next day"],
-    span: 5,
-  },
-  {
-    n: "02",
-    title: "Regional Transportation",
-    body: "Scheduled and on-demand freight within Ontario and the surrounding provinces and states, sized to your volume.",
-    tags: ["Ontario & neighbours", "Scheduled or on demand"],
-    span: 4,
-  },
-  {
-    n: "03",
-    title: "Long-Haul Transportation",
-    body: "Coast-to-coast and cross-border hauling throughout North America, tracked from pickup to final delivery.",
-    tags: ["North America", "Cross-border"],
-    span: 3,
-  },
-  {
-    n: "04",
-    title: "Expedited Shipping",
-    body: "Dedicated equipment and direct routing for time-sensitive freight that has to arrive fast, and on schedule.",
-    tags: ["Dedicated equipment", "Direct routing"],
-    span: 3,
-  },
-  {
-    n: "05",
-    title: "Supply Chain Management",
-    body: "We analyse your logistics requirements end to end, then design the transportation programme that fits them.",
-    tags: ["End to end", "Programme design"],
-    span: 4,
-  },
-  {
-    n: "06",
-    title: "Transportation Solutions",
-    body: "Custom-built plans for unusual lanes, seasonal peaks and shipment profiles that do not fit a standard rate card.",
-    tags: ["Unusual lanes", "Seasonal peaks"],
-    span: 5,
-  },
-  {
-    n: "07",
-    title: "Safety-Focused Hauling",
-    body: "Compliance, maintenance and driver standards held above the bar, because your freight and the road both depend on it.",
-    tags: ["Compliance", "Maintenance", "Driver standards"],
-    span: 12,
-  },
-];
+function spans(count: number): Span[] {
+  const out: Span[] = [];
+  let row = 0;
+  for (let left = count; left > 0; row++) {
+    if (left >= 3) {
+      out.push(...((row % 2 ? [3, 4, 5] : [5, 4, 3]) as Span[]));
+      left -= 3;
+    } else if (left === 2) {
+      out.push(6, 6);
+      left = 0;
+    } else {
+      out.push(12);
+      left = 0;
+    }
+  }
+  return out;
+}
 
-const PILLARS = [
-  {
-    title: "Based in Toronto",
-    body: "A Greater Toronto Area home base puts our fleet inside Canada's busiest freight corridor and a short run from the US border.",
-  },
-  {
-    title: "One point of contact",
-    body: "A single team handles quoting, dispatch and updates, so you are never chasing a shipment across three departments.",
-  },
-  {
-    title: "Safety before speed",
-    body: "Expedited never means improvised. Every urgent load still moves under the same safety and compliance standards.",
-  },
-  {
-    title: "Built around your lanes",
-    body: "We start from your supply chain rather than from our schedule, and shape the solution to the freight you actually move.",
-  },
-];
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
-export function Services() {
-  const cards = SERVICES.slice(0, -1);
-  const feature = SERVICES[SERVICES.length - 1];
+type Props = { client: Client; t: Strings };
+
+export function Services({ client, t }: Props) {
+  const { services } = client;
+  const layout = spans(services.items.length);
+  const cards = services.items.map((service, i) => ({
+    ...service,
+    n: num(i),
+    span: layout[i],
+  }));
+  const feature = { ...services.feature, n: num(cards.length) };
 
   return (
     <section className={styles.services} id="services">
@@ -99,25 +53,21 @@ export function Services() {
       <div className="shell">
         <header className={styles.servicesHead}>
           <div className={styles.headMain} data-reveal="">
-            <span className="eyebrow">What we move</span>
+            <span className="eyebrow">{t.servicesEyebrow}</span>
             <h2 className={styles.servicesTitle}>
-              {/* The highlight behind "Seven ways" is painted by the reveal,
-                  so the count is what the eye lands on first. */}
-              <span className={styles.mark}>Seven ways</span> Reliance Express
-              keeps your freight moving
+              {/* The highlight behind the mark is painted by the reveal, so it
+                  is what the eye lands on first. */}
+              <span className={styles.mark}>{services.titleMark}</span>{" "}
+              {services.titleRest}
             </h2>
           </div>
 
           <div className={styles.headAside} data-reveal="">
-            <p className={styles.sectionLede}>
-              From a single local drop to a managed cross-border programme,
-              every service runs on the same fleet, the same dispatch desk and
-              the same safety standard.
-            </p>
+            <p className={styles.sectionLede}>{services.lede}</p>
             <p className={styles.count} aria-hidden="true">
               <span>01</span>
               <span className={styles.countRule} />
-              <span>07</span>
+              <span>{feature.n}</span>
             </p>
           </div>
         </header>
@@ -165,25 +115,100 @@ export function Services() {
   );
 }
 
-export function WhyUs() {
+/**
+ * The driver door. A truck without a driver still pays its note and its
+ * insurance, so fleets that hire get a section of their own: what a driver
+ * actually looks for, and a three-field application right next to it.
+ */
+export function Drivers({ client, t }: Props) {
+  const { drivers } = client;
+  if (!drivers) return null;
+
+  return (
+    <section className={styles.drivers} id="drivers">
+      <div className="shell">
+        <div className={styles.driversGrid}>
+          <div className={styles.driversMain}>
+            <header className={styles.driversHead} data-reveal="">
+              <span className="eyebrow">{t.driversEyebrow}</span>
+              <h2 className={styles.sectionTitle}>{drivers.title}</h2>
+              <p className={styles.driversLede}>{drivers.lede}</p>
+            </header>
+
+            <ul className={styles.perks}>
+              {drivers.perks.map((perk) => (
+                <li key={perk.term} className={styles.perk} data-reveal="">
+                  <h3>{perk.term}</h3>
+                  <p>{perk.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Preview build: the form is inert on purpose, like the contact
+              buttons. With three fields and no submit button the browser
+              never submits it implicitly. */}
+          <form
+            className={styles.apply}
+            aria-labelledby="apply-title"
+            data-reveal=""
+          >
+            <h3 id="apply-title" className={styles.applyTitle}>
+              {t.driversFormTitle}
+            </h3>
+            <ul className={styles.reqs}>
+              {drivers.requirements.map((req) => (
+                <li key={req}>{req}</li>
+              ))}
+            </ul>
+            <label className={styles.field}>
+              <span>{t.driversFormName}</span>
+              <input type="text" name="name" autoComplete="off" />
+            </label>
+            <label className={styles.field}>
+              <span>{t.driversFormPhone}</span>
+              <input type="tel" name="phone" autoComplete="off" />
+            </label>
+            <label className={styles.field}>
+              <span>{t.driversFormExperience}</span>
+              <input type="number" name="years" min={0} inputMode="numeric" />
+            </label>
+            <button className={styles.applyButton} type="button">
+              {t.driversFormSubmit}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 12h13M12 5l7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WhyUs({ client, t }: Props) {
+  const { why } = client;
   return (
     <section className={styles.why} id="why">
       <div className="shell">
         <div className={styles.whyGrid}>
           <header className={styles.whyHead} data-reveal="">
-            <span className="eyebrow">Why Reliance</span>
-            <h2 className={styles.sectionTitle}>
-              A carrier that behaves like part of your team
-            </h2>
-            <p className={styles.sectionLede}>
-              Reliance Express Ltd. is a Toronto-based transportation and
-              logistics company serving shippers across Canada and the United
-              States.
-            </p>
+            <span className="eyebrow">
+              {t.why} {client.name}
+            </span>
+            <h2 className={styles.sectionTitle}>{why.title}</h2>
+            <p className={styles.sectionLede}>{why.lede}</p>
           </header>
 
           <ul className={styles.pillars}>
-            {PILLARS.map((pillar) => (
+            {why.pillars.map((pillar) => (
               <li key={pillar.title} className={styles.pillar} data-reveal="">
                 <h3>{pillar.title}</h3>
                 <p>{pillar.body}</p>
@@ -196,19 +221,15 @@ export function WhyUs() {
   );
 }
 
-export function Contact() {
+export function Contact({ client, t }: Props) {
+  const { contact } = client;
   return (
     <section className={styles.contact} id="contact">
       <div className="shell">
         <div className={styles.contactInner} data-reveal="">
-          <span className="eyebrow">Get started</span>
-          <h2 className={styles.contactTitle}>
-            Optimize your logistics today.
-          </h2>
-          <p className={styles.contactLede}>
-            Tell us the lane, the freight and the deadline. We will come back
-            with a transportation plan and a rate.
-          </p>
+          <span className="eyebrow">{t.contactEyebrow}</span>
+          <h2 className={styles.contactTitle}>{contact.title}</h2>
+          <p className={styles.contactLede}>{contact.lede}</p>
 
           {/* Preview build: both buttons are inert on purpose. They keep the
               real styling and focus behaviour, but no `mailto:` or `tel:`
@@ -216,7 +237,7 @@ export function Contact() {
               or dial a placeholder number. */}
           <div className={styles.actions}>
             <button className={styles.primary} type="button">
-              Get a Quote
+              {t.quote}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M5 12h13M12 5l7 7-7 7"
@@ -229,23 +250,17 @@ export function Contact() {
               </svg>
             </button>
             <button className={styles.secondary} type="button">
-              Call dispatch
+              {t.call}
             </button>
           </div>
 
           <dl className={styles.details}>
-            <div>
-              <dt>Head office</dt>
-              <dd>Toronto, Ontario, Canada</dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd>info@relianceexpress.ca</dd>
-            </div>
-            <div>
-              <dt>Coverage</dt>
-              <dd>Canada &amp; the United States</dd>
-            </div>
+            {contact.details.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </div>
@@ -253,34 +268,41 @@ export function Contact() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ client, t }: Props) {
   return (
     <footer className={styles.footer}>
       <div className="shell">
         <div className={styles.footerInner}>
           <Image
             className={styles.footerLogo}
-            src="/brand/logo-light.png"
-            alt="Reliance Express Ltd."
-            width={700}
-            height={307}
+            src={`/clients/${client.slug}/logo-light.png`}
+            alt={client.legalName}
+            width={client.logo.width}
+            height={client.logo.height}
           />
-          <nav aria-label="Footer">
+          <nav aria-label={t.footerNav}>
             <ul className={styles.footerNav}>
               <li>
-                <a href="#services">Services</a>
+                <a href="#services">{t.navServices}</a>
+              </li>
+              {client.drivers ? (
+                <li>
+                  <a href="#drivers">{t.navDrivers}</a>
+                </li>
+              ) : null}
+              <li>
+                <a href="#why">
+                  {t.why} {client.name}
+                </a>
               </li>
               <li>
-                <a href="#why">Why Reliance</a>
-              </li>
-              <li>
-                <a href="#contact">Contact</a>
+                <a href="#contact">{t.navContact}</a>
               </li>
             </ul>
           </nav>
           <p className={styles.copyright}>
-            &copy; {new Date().getFullYear()} Reliance Express Ltd. Toronto,
-            Ontario.
+            &copy; {new Date().getFullYear()} {client.legalName}{" "}
+            {client.footerLocation}
           </p>
         </div>
       </div>

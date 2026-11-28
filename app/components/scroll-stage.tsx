@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import type { Client } from "@/lib/client";
+import type { Strings } from "@/lib/i18n";
 
 import styles from "./scroll-stage.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /* ------------------------------------------------------------------ *
- * The copy is anchored to moments in `public/video/hero.mp4` (10s):
+ * The copy is anchored to moments in the 10s hero clip
+ * (`public/video/<client.hero.video>/`):
  *   0.0 - 2.2s   tracking shot along the trailer  -> brand statement
  *   3.6 - 4.8s   the rear doors swing open        -> what we move
  *   4.8 - 7.2s   travelling inside the trailer    -> how we move it
@@ -25,7 +29,7 @@ type Phase = {
   title: string;
   lede?: string;
   points?: { term: string; detail: string }[];
-  cta?: { label: string; href: string };
+  ctas?: { label: string; href: string }[];
   from: number;
   to: number;
   /** Visible from the very first pixel (no fade-in). */
@@ -36,67 +40,57 @@ type Phase = {
   scrim?: number;
 };
 
-const PHASES: Phase[] = [
-  {
-    id: "intro",
-    label: "Reliance Express",
-    eyebrow: "Toronto, Ontario — Canada",
-    title: "Reliable Freight & Logistics Across North America",
-    lede: "Reliance Express Ltd. — fast, safe and tailored transportation solutions, dispatched daily from the Greater Toronto Area.",
-    from: 0,
-    to: 0.22,
-    lead: true,
-  },
-  {
-    id: "coverage",
-    label: "Coverage",
-    eyebrow: "01 — Coverage",
-    title: "Complete Transportation & Supply Chain Solutions",
-    points: [
-      {
-        term: "Local & Regional Transport",
-        detail: "Efficient coverage tailored to your regional logistics.",
-      },
-      {
-        term: "Long-Haul Shipping",
-        detail: "Seamless cross-border and long-distance hauling.",
-      },
-    ],
-    from: 0.34,
-    to: 0.52,
-  },
-  {
-    id: "performance",
-    label: "Performance",
-    eyebrow: "02 — Performance",
-    title: "Speed & Safety Without Compromise",
-    points: [
-      {
-        term: "Expedited Shipping",
-        detail: "Dedicated, time-sensitive delivery options.",
-      },
-      {
-        term: "Safety-Focused Hauling",
-        detail: "Committed to the highest safety and compliance standards.",
-      },
-    ],
-    from: 0.57,
-    to: 0.73,
-    // This lands inside the trailer, which is already near-black.
-    scrim: 0.4,
-  },
-  {
-    id: "partnership",
-    label: "Partnership",
-    eyebrow: "03 — Partnership",
-    title: "End-to-End Supply Chain Management",
-    lede: "We map your supply chain, then build the transportation solution around it. Optimize your logistics today.",
-    cta: { label: "Get a Quote", href: "#contact" },
-    from: 0.82,
-    to: 1,
-    hold: true,
-  },
-];
+/** Fixed timing against the footage; only the words change per client. */
+function buildPhases(client: Client, t: Strings): Phase[] {
+  const { hero } = client;
+  return [
+    {
+      id: "intro",
+      label: hero.label,
+      eyebrow: hero.eyebrow,
+      title: hero.title,
+      lede: hero.lede,
+      from: 0,
+      to: 0.22,
+      lead: true,
+    },
+    {
+      id: "coverage",
+      label: t.railCoverage,
+      eyebrow: t.eyebrowCoverage,
+      title: hero.coverage.title,
+      points: hero.coverage.points,
+      from: 0.34,
+      to: 0.52,
+    },
+    {
+      id: "performance",
+      label: t.railPerformance,
+      eyebrow: t.eyebrowPerformance,
+      title: hero.performance.title,
+      points: hero.performance.points,
+      from: 0.57,
+      to: 0.73,
+      // This lands inside the trailer, which is already near-black.
+      scrim: 0.4,
+    },
+    {
+      id: "partnership",
+      label: t.railClosing,
+      eyebrow: t.eyebrowClosing,
+      title: hero.closing.title,
+      lede: hero.closing.lede,
+      // The two doors: shippers and, for fleets that hire, drivers.
+      ctas: [
+        { label: t.quote, href: "#contact" },
+        ...(client.drivers ? [{ label: t.apply, href: "#drivers" }] : []),
+      ],
+      from: 0.82,
+      to: 1,
+      hold: true,
+    },
+  ];
+}
 
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
 
@@ -106,7 +100,15 @@ function smoothstep(edge0: number, edge1: number, n: number) {
   return t * t * (3 - 2 * t);
 }
 
-export default function ScrollStage() {
+export default function ScrollStage({
+  client,
+  t,
+}: {
+  client: Client;
+  t: Strings;
+}) {
+  const video = `/video/${client.hero.video}`;
+  const PHASES = useMemo(() => buildPhases(client, t), [client, t]);
   const stageRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
@@ -245,7 +247,7 @@ export default function ScrollStage() {
       video.removeEventListener("loadeddata", unlock);
       window.removeEventListener("pointerdown", unlock);
     };
-  }, []);
+  }, [PHASES]);
 
   return (
     <section ref={stageRef} className={styles.stage} id="hero">
@@ -256,7 +258,7 @@ export default function ScrollStage() {
         <video
           ref={videoRef}
           className={styles.video}
-          poster="/video/hero-poster.jpg"
+          poster={`${video}/hero-poster.jpg`}
           muted
           playsInline
           preload="auto"
@@ -265,11 +267,11 @@ export default function ScrollStage() {
           tabIndex={-1}
         >
           <source
-            src="/video/hero-scrub.mp4"
+            src={`${video}/hero-scrub.mp4`}
             type="video/mp4"
             media="(min-width: 769px)"
           />
-          <source src="/video/hero-scrub-sm.mp4" type="video/mp4" />
+          <source src={`${video}/hero-scrub-sm.mp4`} type="video/mp4" />
         </video>
 
         <div className={styles.grade} aria-hidden="true" />
@@ -319,21 +321,29 @@ export default function ScrollStage() {
                     </ul>
                   ) : null}
 
-                  {phase.cta ? (
-                    <p className={styles.line} data-line="">
-                      <a className={styles.cta} href={phase.cta.href}>
-                        {phase.cta.label}
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path
-                            d="M5 12h13M12 5l7 7-7 7"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </a>
+                  {phase.ctas ? (
+                    <p className={`${styles.line} ${styles.ctas}`} data-line="">
+                      {phase.ctas.map((cta, k) => (
+                        <a
+                          key={cta.href}
+                          className={k === 0 ? styles.cta : styles.ctaGhost}
+                          href={cta.href}
+                        >
+                          {cta.label}
+                          {k === 0 ? (
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path
+                                d="M5 12h13M12 5l7 7-7 7"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          ) : null}
+                        </a>
+                      ))}
                     </p>
                   ) : null}
                 </article>
@@ -352,7 +362,7 @@ export default function ScrollStage() {
         </ol>
 
         <div ref={hintRef} className={styles.hint} aria-hidden="true">
-          <span>Scroll</span>
+          <span>{t.scroll}</span>
           <span className={styles.hintLine} />
         </div>
 

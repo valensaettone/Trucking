@@ -2,15 +2,18 @@
    CSS Modules only accept selectors anchored on a local class.
    Stagger the tiles as the grid comes into view. */
 .grid [data-reveal]:nth-child(2),
-.pillars [data-reveal]:nth-child(2) {
+.pillars [data-reveal]:nth-child(2),
+.perks [data-reveal]:nth-child(2) {
   transition-delay: 60ms;
 }
 .grid [data-reveal]:nth-child(3),
-.pillars [data-reveal]:nth-child(3) {
+.pillars [data-reveal]:nth-child(3),
+.perks [data-reveal]:nth-child(3) {
   transition-delay: 120ms;
 }
 .grid [data-reveal]:nth-child(4),
-.pillars [data-reveal]:nth-child(4) {
+.pillars [data-reveal]:nth-child(4),
+.perks [data-reveal]:nth-child(4) {
   transition-delay: 180ms;
 }
 .grid [data-reveal]:nth-child(5) {
@@ -157,6 +160,12 @@
 }
 
 @media (min-width: 62rem) {
+  .card[data-span="6"] {
+    grid-column: span 6;
+  }
+  .card[data-span="12"] {
+    grid-column: span 12;
+  }
   .card[data-span="3"] {
     grid-column: span 3;
   }
@@ -274,7 +283,7 @@
 
 .card:hover .ghost,
 .card:focus-within .ghost {
-  --ghost-ink: rgba(251, 196, 0, 0.9);
+  --ghost-ink: var(--accent);
   translate: 0 -0.4rem;
 }
 
@@ -318,7 +327,7 @@
   border-radius: 1rem;
   overflow: hidden;
   /* Dark ground: the accent can be the pure gold here. */
-  --accent-readable: var(--accent);
+  --accent-readable: var(--accent-on-dark);
   transition:
     opacity 0.8s var(--ease-out),
     transform 0.8s var(--ease-out);
@@ -330,7 +339,7 @@
   inset: 0;
   background: radial-gradient(
     72% 130% at 92% 0%,
-    rgba(251, 196, 0, 0.22),
+    var(--accent-tint),
     transparent 66%
   );
   pointer-events: none;
@@ -405,6 +414,188 @@
   }
 }
 
+/* ---- Drivers ------------------------------------------------------ *
+ * Dark, between the white services and the grey "why": the second door
+ * reads as its own place. Perks on the left, the application on the right.
+ * ------------------------------------------------------------------- */
+
+.drivers {
+  --accent-readable: var(--accent-on-dark);
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(5rem, 12vw, 9rem);
+  background: var(--ink);
+  color: var(--text-invert);
+  overflow: hidden;
+}
+
+.drivers::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    60% 80% at 8% 100%,
+    var(--accent-tint),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.driversGrid {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.driversMain {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+  align-content: start;
+}
+
+.driversHead {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.driversHead :global(.eyebrow) {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.driversLede {
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--text-invert-muted);
+  text-wrap: pretty;
+}
+
+.perks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.75rem 2.25rem;
+}
+
+.perk {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--accent-on-dark);
+}
+
+.perk h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.perk p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-invert-muted);
+  text-wrap: pretty;
+}
+
+.apply {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 1rem;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+}
+
+.applyTitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.reqs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.reqs li {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.field input:focus-visible {
+  border-color: var(--accent-deep);
+}
+
+.applyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 18px 45px -18px var(--accent-glow);
+  transition:
+    background 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.applyButton svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.applyButton:hover {
+  background: var(--accent-hot);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 62rem) {
+  .driversGrid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+  }
+}
+
 /* ---- Why us ------------------------------------------------------- */
 
 .why {
@@ -466,7 +657,7 @@
 
 .contact {
   /* Dark ground: the accent can be the pure logo gold here. */
-  --accent-readable: var(--accent);
+  --accent-readable: var(--accent-on-dark);
   position: relative;
   z-index: 1;
   padding-block: clamp(5.5rem, 13vw, 10rem);
@@ -481,7 +672,7 @@
   inset: 0;
   background: radial-gradient(
     58% 70% at 85% 10%,
-    rgba(251, 196, 0, 0.22),
+    var(--accent-tint),
     transparent 70%
   );
   pointer-events: none;
@@ -596,7 +787,7 @@
 /* ---- Footer ------------------------------------------------------- */
 
 .footer {
-  --accent-readable: var(--accent);
+  --accent-readable: var(--accent-on-dark);
   position: relative;
   z-index: 1;
   padding-block: 2.5rem;

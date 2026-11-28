@@ -1,5 +1,6 @@
 /* ------------------------------------------------------------------ *
- * Reliance Express Ltd. — design tokens & base styles
+ * Design tokens & base styles (accent scale defaults to the Reliance gold;
+ * each client page overrides it, see `lib/theme.ts`)
  * ------------------------------------------------------------------ */
 
 :root {
@@ -26,6 +27,11 @@
   --accent-readable: var(--accent-deep);
   --accent-glow: rgba(251, 196, 0, 0.55);
   --accent-wash: rgba(251, 196, 0, 0.2);
+  --accent-tint: rgba(251, 196, 0, 0.22);
+  /* The accent as it reads over ink. Equal to --accent for light accents;
+     a dark brand colour is lifted so it stays legible on the dark sections.
+     Every client overrides the whole accent scale from `lib/theme.ts`. */
+  --accent-on-dark: var(--accent);
 
   --text: #0b1119;
   --text-muted: #5d6874;

@@ -1,39 +1,90 @@
 /**
- * Derives every brand asset from the single source logo.
+ * Derives every brand asset of one client from its single source logo.
  *
- * The source is a 1777x885 PNG with an alpha channel: a road-swoosh mark with
- * a gold arrow, plus a BLACK "Reliance Express" wordmark. The black wordmark
- * is unreadable over the dark hero video, so a white silhouette is generated
- * for the transparent header state.
+ * Input:   assets/clients/<slug>/logo.(png|jpg|jpeg|webp|svg)
+ * Output:  public/clients/<slug>/logo.png        full colour, header + footer
+ *          public/clients/<slug>/logo-light.png  white silhouette, over the video
+ *          public/clients/<slug>/icon.png        512px favicon
+ *          public/clients/<slug>/apple-icon.png  180px home-screen icon
  *
- * Usage:  npm run build:brand
+ * It prints the logo's intrinsic size (goes into `logo` in the client file)
+ * and the most saturated colours in the artwork (candidates for
+ * `theme.accent`).
+ *
+ * Logos scraped from a company's site are often flat JPGs on white. Those
+ * have no alpha, so a near-white background is keyed out first; otherwise
+ * the white silhouette would be a solid white box.
+ *
+ * Usage:  npm run build:brand -- <slug>
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import sharp from "sharp";
 
-const SRC = path.join(process.cwd(), "assets", "logo.png");
-const PUBLIC = path.join(process.cwd(), "public", "brand");
-const APP = path.join(process.cwd(), "app");
+const slug = process.argv[2];
+if (!slug) {
+  console.error("Usage: npm run build:brand -- <slug>");
+  process.exit(1);
+}
 
-/** Icons sit on white: the wordmark is black and would vanish on dark. */
+const SRC_DIR = path.join(process.cwd(), "assets", "clients", slug);
+const OUT = path.join(process.cwd(), "public", "clients", slug);
+const src = ["png", "jpg", "jpeg", "webp", "svg"]
+  .map((ext) => path.join(SRC_DIR, `logo.${ext}`))
+  .find((file) => existsSync(file));
+
+if (!src) {
+  console.error(`No logo found in ${path.relative(process.cwd(), SRC_DIR)} (logo.png|jpg|webp|svg).`);
+  process.exit(1);
+}
+
+/** Icons sit on white: most wordmarks are dark and would vanish on dark. */
 const ICON_BG = { r: 255, g: 255, b: 255, alpha: 1 };
 
-mkdirSync(PUBLIC, { recursive: true });
+mkdirSync(OUT, { recursive: true });
 
-/**
- * Flattens artwork to a single colour, keeping the alpha channel as the
- * shape. Alpha below `floor` is discarded so the original drop shadow does
- * not survive as a haze, while the edge ramp above it keeps anti-aliasing.
- */
-async function monochrome(input, { r, g, b }, floor = 0.5) {
-  const { data, info } = await sharp(input)
+/** Raw RGBA of the artwork, rasterised at a useful size for SVGs. */
+async function rgba(input) {
+  return sharp(input, { density: 300 })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
+}
 
+/**
+ * When the image is fully opaque, turns near-white pixels transparent, with
+ * a soft ramp so anti-aliased edges do not keep a white fringe.
+ */
+async function keyOutWhite(input) {
+  const { data, info } = await rgba(input);
+  let opaque = true;
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] < 250) {
+      opaque = false;
+      break;
+    }
+  }
+  if (!opaque) return sharp(input, { density: 300 }).png().toBuffer();
+
+  console.log("source has no transparency: keying out the white background");
+  for (let i = 0; i < data.length; i += 4) {
+    const min = Math.min(data[i], data[i + 1], data[i + 2]);
+    // 255..235 -> fully transparent .. fully opaque.
+    const a = min >= 245 ? 0 : min <= 215 ? 1 : (245 - min) / 30;
+    data[i + 3] = Math.round(a * 255);
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
+
+/**
+ * Flattens artwork to a single colour, keeping the alpha channel as the
+ * shape. Alpha below `floor` is discarded so drop shadows do not survive as
+ * a haze, while the edge ramp above it keeps anti-aliasing.
+ */
+async function monochrome(input, { r, g, b }, floor = 0.5) {
+  const { data, info } = await rgba(input);
   const out = Buffer.alloc(data.length);
   for (let i = 0; i < data.length; i += 4) {
     const a = data[i + 3] / 255;
@@ -43,11 +94,7 @@ async function monochrome(input, { r, g, b }, floor = 0.5) {
     out[i + 2] = b;
     out[i + 3] = Math.round(Math.min(1, lifted) * 255);
   }
-  return sharp(out, {
-    raw: { width: info.width, height: info.height, channels: 4 },
-  })
-    .png()
-    .toBuffer();
+  return sharp(out, { raw: info }).png().toBuffer();
 }
 
 /** Centres artwork on a square of `size`, leaving `pad` fraction of margin. */
@@ -57,41 +104,66 @@ async function square(input, size, background, pad = 0.06) {
     .resize({ width: inner, height: inner, fit: "inside" })
     .toBuffer();
 
-  return sharp({
-    create: { width: size, height: size, channels: 4, background },
-  })
+  return sharp({ create: { width: size, height: size, channels: 4, background } })
     .composite([{ input: art, gravity: "center" }])
-    // Icons are served raw (no next/image in front of them), and the artwork
-    // is only a handful of hues, so a palette PNG cuts the weight sharply.
+    // Icons are served raw, and logos are a handful of hues: a palette PNG
+    // cuts the weight sharply.
     .png({ palette: true, quality: 90, compressionLevel: 9 })
     .toBuffer();
+}
+
+/**
+ * Most common saturated colours, bucketed so gradients collapse into one
+ * swatch. Greys, black and white are skipped: they are never the accent.
+ */
+async function swatches(input, take = 4) {
+  const { data } = await sharp(input).resize({ width: 300 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const buckets = new Map();
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 200) continue;
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    if (max - min < 50 || max < 40) continue;
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+    const cur = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
+    cur.n++;
+    cur.r += r;
+    cur.g += g;
+    cur.b += b;
+    buckets.set(key, cur);
+  }
+  const total = [...buckets.values()].reduce((s, v) => s + v.n, 0) || 1;
+  return [...buckets.values()]
+    .sort((a, b) => b.n - a.n)
+    .slice(0, take)
+    .map((v) => {
+      const hex = [v.r, v.g, v.b]
+        .map((c) => Math.round(c / v.n).toString(16).padStart(2, "0"))
+        .join("");
+      return `#${hex} (${Math.round((v.n / total) * 100)}%)`;
+    });
 }
 
 const write = (file, buf) => {
   writeFileSync(file, buf);
   console.log(
-    `${path.relative(process.cwd(), file).padEnd(30)} ${(buf.length / 1024)
-      .toFixed(1)
-      .padStart(7)} KB`,
+    `${path.relative(process.cwd(), file).padEnd(44)} ${(buf.length / 1024).toFixed(1).padStart(7)} KB`,
   );
 };
 
 // Full-colour lockup, trimmed of transparent padding. Kept at full
-// resolution for the icons below; the web copies are capped, since the
-// header shows it ~53px tall and the footer ~38px.
-const lockup = await sharp(SRC).png().trim({ threshold: 10 }).toBuffer();
-const web = await sharp(lockup).resize({ width: 700 }).png().toBuffer();
+// resolution for the icons; the web copy is capped, since the header shows
+// it ~53px tall and the footer ~38px.
+const keyed = await keyOutWhite(src);
+const lockup = await sharp(keyed).trim({ threshold: 10 }).png().toBuffer();
+const web = await sharp(lockup).resize({ width: 700, withoutEnlargement: true }).png().toBuffer();
+const meta = await sharp(web).metadata();
 
-// 1. What the header and footer load, via next/image.
-write(path.join(PUBLIC, "logo.png"), web);
+write(path.join(OUT, "logo.png"), web);
+write(path.join(OUT, "logo-light.png"), await monochrome(web, { r: 255, g: 255, b: 255 }));
+write(path.join(OUT, "icon.png"), await square(lockup, 512, ICON_BG));
+write(path.join(OUT, "apple-icon.png"), await square(lockup, 180, ICON_BG));
 
-// 2. White silhouette of the same lockup, for the header over the video.
-write(
-  path.join(PUBLIC, "logo-light.png"),
-  await monochrome(web, { r: 255, g: 255, b: 255 }),
-);
-
-// 3. Browser tab + home screen icons: the full lockup, letterboxed on white.
-//    Next.js picks these up from `app/` via the icon / apple-icon conventions.
-write(path.join(APP, "icon.png"), await square(lockup, 512, ICON_BG));
-write(path.join(APP, "apple-icon.png"), await square(lockup, 180, ICON_BG));
+console.log(`\nlogo: { width: ${meta.width}, height: ${meta.height} }`);
+console.log(`accent candidates: ${(await swatches(lockup)).join(", ") || "none (monochrome logo)"}`);

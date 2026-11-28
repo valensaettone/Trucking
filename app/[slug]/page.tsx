@@ -1,0 +1,87 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
+
+import { CLIENTS, getClient } from "@/clients";
+import { stringsFor } from "@/lib/i18n";
+import { themeVars } from "@/lib/theme";
+
+import PreviewBadge from "../components/preview-badge";
+import Reveal from "../components/reveal";
+import ScrollStage from "../components/scroll-stage";
+import {
+  Contact,
+  Drivers,
+  Services,
+  SiteFooter,
+  WhyUs,
+} from "../components/sections";
+import SiteHeader from "../components/site-header";
+
+/** Only registered clients exist; anything else is a 404. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CLIENTS.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata(
+  props: PageProps<"/[slug]">,
+): Promise<Metadata> {
+  const client = getClient((await props.params).slug);
+  if (!client) return {};
+  const icons = `/clients/${client.slug}`;
+
+  return {
+    title: client.seo.title,
+    description: client.seo.description,
+    // These are proposals built on real companies' names: never let them
+    // compete with the company's own site in search.
+    robots: { index: false, follow: false },
+    icons: {
+      icon: `${icons}/icon.png`,
+      apple: `${icons}/apple-icon.png`,
+    },
+    openGraph: {
+      title: client.seo.title,
+      description: client.seo.description,
+      locale: client.lang.replace("-", "_"),
+      type: "website",
+    },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#070c13",
+  colorScheme: "light",
+};
+
+export default async function ClientPage(props: PageProps<"/[slug]">) {
+  const client = getClient((await props.params).slug);
+  if (!client) notFound();
+  const t = stringsFor(client);
+
+  return (
+    // The root layout is shared, so the language and the brand colours are
+    // set here: `lang` for assistive tech, the accent scale as CSS variables.
+    <div lang={client.lang} style={themeVars(client.theme) as CSSProperties}>
+      <a className="skip-link" href="#services">
+        {t.skip}
+      </a>
+
+      <SiteHeader client={client} t={t} />
+
+      <main id="main">
+        <ScrollStage client={client} t={t} />
+        <Services client={client} t={t} />
+        <Drivers client={client} t={t} />
+        <WhyUs client={client} t={t} />
+        <Contact client={client} t={t} />
+      </main>
+
+      <SiteFooter client={client} t={t} />
+      <PreviewBadge t={t} />
+      <Reveal />
+    </div>
+  );
+}

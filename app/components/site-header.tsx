@@ -3,15 +3,25 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import type { Client } from "@/lib/client";
+import type { Strings } from "@/lib/i18n";
+
 import styles from "./site-header.module.css";
 
-const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Why Reliance", href: "#why" },
-  { label: "Contact", href: "#contact" },
-];
-
-export default function SiteHeader() {
+export default function SiteHeader({
+  client,
+  t,
+}: {
+  client: Client;
+  t: Strings;
+}) {
+  const NAV = [
+    { label: t.navServices, href: "#services" },
+    ...(client.drivers ? [{ label: t.navDrivers, href: "#drivers" }] : []),
+    { label: `${t.why} ${client.name}`, href: "#why" },
+    { label: t.navContact, href: "#contact" },
+  ];
+  const logo = `/clients/${client.slug}`;
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -49,28 +59,28 @@ export default function SiteHeader() {
         <a
           className={styles.brand}
           href="#hero"
-          aria-label="Reliance Express Ltd. — home"
+          aria-label={`${client.legalName} — ${t.home}`}
         >
           <Image
             className={`${styles.logo} ${styles.logoLight}`}
-            src="/brand/logo-light.png"
+            src={`${logo}/logo-light.png`}
             alt=""
-            width={700}
-            height={307}
+            width={client.logo.width}
+            height={client.logo.height}
             priority
             aria-hidden="true"
           />
           <Image
             className={`${styles.logo} ${styles.logoDark}`}
-            src="/brand/logo.png"
-            alt="Reliance Express Ltd."
-            width={700}
-            height={307}
+            src={`${logo}/logo.png`}
+            alt={client.legalName}
+            width={client.logo.width}
+            height={client.logo.height}
             priority
           />
         </a>
 
-        <nav className={styles.nav} aria-label="Primary">
+        <nav className={styles.nav} aria-label={t.primaryNav}>
           <ul>
             {NAV.map((item) => (
               <li key={item.href}>
@@ -81,7 +91,7 @@ export default function SiteHeader() {
             ))}
           </ul>
           <a className={styles.quote} href="#contact" onClick={() => setOpen(false)}>
-            Get a Quote
+            {t.quote}
           </a>
         </nav>
 
@@ -89,7 +99,7 @@ export default function SiteHeader() {
           className={styles.toggle}
           type="button"
           aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? t.closeMenu : t.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
           <span />

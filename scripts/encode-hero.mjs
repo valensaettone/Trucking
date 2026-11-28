@@ -7,7 +7,14 @@
  * makes scroll scrubbing impossible. Re-encoding all-intra (`-g 1`: every
  * frame is a keyframe) drops seeks to ~4ms for roughly the same file size.
  *
- * Usage:  node scripts/encode-hero.mjs <source-video>
+ * Each clip lives in `public/video/<name>/` and a client picks one with
+ * `hero.video`. The footage is scrubbed against fixed copy timings (see
+ * `app/components/scroll-stage.tsx`), so a new clip should follow the same
+ * 10s beats: along the trailer, doors open, inside, out into the yard.
+ *
+ * Usage:  npm run encode:hero -- <name> <source-video>
+ *   name: a client slug for a clip made for that client, or "generic" for the
+ *         unbranded clip every other client uses.
  */
 
 import { execFileSync } from "node:child_process";
@@ -16,13 +23,13 @@ import path from "node:path";
 
 import ffmpeg from "ffmpeg-static";
 
-const source = process.argv[2];
-if (!source) {
-  console.error("usage: node scripts/encode-hero.mjs <source-video>");
+const [name, source] = process.argv.slice(2);
+if (!name || !source) {
+  console.error("usage: npm run encode:hero -- <name> <source-video>");
   process.exit(1);
 }
 
-const outDir = path.join(process.cwd(), "public", "video");
+const outDir = path.join(process.cwd(), "public", "video", name);
 mkdirSync(outDir, { recursive: true });
 
 const VARIANTS = [
