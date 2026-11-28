@@ -35,11 +35,12 @@ type Frame = {
 /*
  * The SVG is drawn with "slice", so part of the frame is cropped depending
  * on the window. The boxes stay inside what every window shows:
- *  - wide, from 900px wide at 5:4 (crops the sides to x 175–1425) to 21:9
- *    (crops top and bottom to y 136–864), leaving room for side labels;
+ *  - wide, from 900px wide at 5:4 (crops the sides to x 175–1425) to a
+ *    short laptop window at 9:4 (crops top and bottom to y 144–856), with
+ *    room above for the fixed header and for side labels;
  *  - tall, from phones at 9:19.5 (sides cropped to x 77–723) to tablets.
  */
-const WIDE: Frame = { w: 1600, h: 1000, box: [[740, 220], [1270, 780]], label: 21 };
+const WIDE: Frame = { w: 1600, h: 1000, box: [[740, 290], [1270, 740]], label: 21 };
 const TALL: Frame = { w: 800, h: 1400, box: [[220, 210], [580, 600]], label: 27 };
 
 /** Lanes span at least this many degrees, so a short hop still shows context. */
