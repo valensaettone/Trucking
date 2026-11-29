@@ -1,0 +1,514 @@
+/* DASA 1 — Flota. A yard in daylight: concrete, white, their red. */
+
+.page {
+  --concrete: #e9e7e4;
+  --paper: #ffffff;
+  --ink: #1b1412;
+  --muted: #5b524e;
+  --line: #d6d1cd;
+  --red: #ee302a;
+  --red-deep: #c41d17;
+  --face: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--concrete);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--red-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 800;
+  font-stretch: 115%;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.btn,
+.ghost {
+  display: inline-block;
+  padding: 0.95rem 1.4rem;
+  font-weight: 700;
+  font-stretch: 110%;
+}
+
+.btn {
+  justify-self: start;
+  background: var(--red);
+  color: var(--paper);
+}
+
+.btn:hover {
+  background: var(--red-deep);
+}
+
+.ghost {
+  margin-top: 1.5rem;
+  border: 2px solid var(--paper);
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: clamp(7.5rem, 11vw, 9.5rem);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero: the fleet ----------------------------------------------- */
+
+.hero {
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.heroHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 4rem;
+}
+
+.title {
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.config {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.picker {
+  display: grid;
+  align-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--paper);
+}
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.unitBtn {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--line);
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.unitBtn:hover {
+  border-color: var(--ink);
+}
+
+.unitBtn[aria-checked="true"] {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.unitShort {
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1;
+}
+
+.unitName {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.drawing {
+  width: 100%;
+  height: auto;
+}
+
+.box,
+.cab {
+  fill: var(--red);
+  transition:
+    width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    d 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cab {
+  fill: var(--ink);
+}
+
+.wheel {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 4;
+}
+
+.ground {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.tick {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.tickLabel {
+  fill: var(--muted);
+  font-size: 18px;
+  font-family: var(--face);
+}
+
+.unitUse {
+  color: var(--muted);
+}
+
+.unitUse strong {
+  color: var(--ink);
+}
+
+.photo {
+  position: relative;
+  min-height: 22rem;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo img {
+    animation: reveal 0.5s ease-out;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.photo figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---- Lanes --------------------------------------------------------- */
+
+.lanes {
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter);
+  background: var(--paper);
+}
+
+.laneList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin-top: 2.5rem;
+  border-top: 3px solid var(--ink);
+}
+
+.laneList li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.laneRegion {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--red-deep);
+}
+
+.laneCity {
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+
+.laneKm {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- Services ------------------------------------------------------ */
+
+.services {
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter);
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.serviceGrid li {
+  padding: 1.5rem;
+  background: var(--paper);
+  border-top: 4px solid var(--ink);
+}
+
+.serviceGrid h3 {
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.serviceGrid p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Band ---------------------------------------------------------- */
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.bandPhoto {
+  position: relative;
+  min-height: 26rem;
+}
+
+.bandPhoto img {
+  object-fit: cover;
+}
+
+.bandCopy {
+  align-self: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.bandTitle {
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.bandCopy p {
+  margin-top: 1.2rem;
+  max-width: 42ch;
+}
+
+/* ---- Join ---------------------------------------------------------- */
+
+.join {
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.joinLede {
+  margin-top: 1rem;
+  max-width: 52ch;
+  opacity: 0.8;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  background: var(--paper);
+  border-top: 4px solid var(--red);
+}
+
+.chosen {
+  padding: 0.8rem 1rem;
+  background: var(--concrete);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.done {
+  color: var(--red-deep);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .heroHead,
+  .config,
+  .band,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .laneList,
+  .serviceGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+  }
+
+  .laneList,
+  .serviceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .unitName {
+    display: none;
+  }
+
+  .photo {
+    min-height: 15rem;
+  }
+}

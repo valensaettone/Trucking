@@ -1,0 +1,402 @@
+/* DASA 3 — Planta. Editorial, photographs first, the motto set large. */
+
+.page {
+  --paper: #ffffff;
+  --cool: #f2f3f4;
+  --ink: #16181b;
+  --muted: #555a61;
+  --line: #dcdfe3;
+  --red: #ee302a;
+  --red-deep: #c41d17;
+  --face: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--red-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.btn,
+.ghost {
+  display: inline-block;
+  padding: 0.95rem 1.4rem;
+  font-weight: 700;
+}
+
+.btn {
+  justify-self: start;
+  background: var(--red);
+  color: var(--paper);
+}
+
+.ghost {
+  margin-top: 2rem;
+  border: 2px solid var(--ink);
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--paper);
+  isolation: isolate;
+}
+
+.heroPhoto {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(14, 16, 18, 0.55), transparent 28%),
+    linear-gradient(0deg, rgba(14, 16, 18, 0.85), rgba(14, 16, 18, 0.2) 60%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.3rem var(--gutter);
+}
+
+.logo {
+  width: clamp(7.5rem, 11vw, 9.5rem);
+  height: auto;
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  background: var(--red);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.heroCopy {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin: auto auto 0;
+  padding: 0 var(--gutter) clamp(3rem, 8vh, 5rem);
+}
+
+.kicker {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--red);
+  font-weight: 600;
+}
+
+.title {
+  max-width: 18ch;
+  margin-top: 1rem;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  margin-top: 1.25rem;
+  max-width: 48ch;
+  opacity: 0.88;
+}
+
+/* ---- Own fleet ----------------------------------------------------- */
+
+.own {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.ownPhoto {
+  position: relative;
+  aspect-ratio: 1024 / 626;
+  margin: 0;
+}
+
+.ownPhoto img {
+  object-fit: cover;
+}
+
+.ownPhoto figcaption {
+  position: absolute;
+  left: 0;
+  bottom: -2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  margin: 2rem 0 0;
+}
+
+.facts dt {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--red);
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Motto --------------------------------------------------------- */
+
+.motto {
+  padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+  background: var(--cool);
+  text-align: center;
+}
+
+.motto blockquote {
+  margin: 0 auto;
+  max-width: 60rem;
+}
+
+.motto blockquote p {
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.motto blockquote p::before {
+  content: "“";
+  color: var(--red);
+}
+
+.motto blockquote p::after {
+  content: "”";
+  color: var(--red);
+}
+
+.mottoLede {
+  margin: 1.75rem auto 0;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+/* ---- Corridors ----------------------------------------------------- */
+
+.corridors {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.corridorsPhoto {
+  position: relative;
+  min-height: 32rem;
+}
+
+.corridorsPhoto img {
+  object-fit: cover;
+}
+
+.corridorsCopy {
+  align-self: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.laneList {
+  margin-top: 2rem;
+  border-top: 2px solid var(--ink);
+}
+
+.laneList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.laneRegion {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---- Join ---------------------------------------------------------- */
+
+.join {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.join .ghost {
+  border-color: var(--paper);
+}
+
+.perks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.perks h3 {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--red);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.perks p {
+  margin-top: 0.35rem;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  background: var(--cool);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.done {
+  color: var(--red-deep);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footLogo {
+  width: 8rem;
+  height: auto;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .own,
+  .corridors,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .perks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .corridorsPhoto {
+    min-height: 18rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .facts,
+  .perks {
+    grid-template-columns: 1fr;
+  }
+}

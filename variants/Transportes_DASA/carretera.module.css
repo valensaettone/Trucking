@@ -1,0 +1,463 @@
+/* DASA 2 — Carretera. Asphalt, lane markings, the green overhead sign. */
+
+.page {
+  --asphalt: #232527;
+  --asphalt-2: #2c2f32;
+  --ink: #f4f2ef;
+  --muted: rgba(244, 242, 239, 0.7);
+  --line: rgba(244, 242, 239, 0.14);
+  --sign: #0b6b3a;
+  --sign-blue: #1d4f9c;
+  --stripe: #f2c230;
+  --red: #ee302a;
+  --face: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --road: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--asphalt);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--stripe);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.h2 {
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.btn,
+.ghost {
+  display: inline-block;
+  padding: 0.9rem 1.3rem;
+  font-weight: 700;
+}
+
+.btn {
+  justify-self: start;
+  background: var(--red);
+  color: #fff;
+}
+
+.ghost {
+  margin-top: 1.5rem;
+  border: 2px solid var(--ink);
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: clamp(7.5rem, 11vw, 9.5rem);
+  height: auto;
+}
+
+.phone {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--stripe);
+  color: var(--stripe);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Hero: the overhead sign --------------------------------------- */
+
+.hero {
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.kicker {
+  font-weight: 600;
+  color: var(--stripe);
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.signs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.sign {
+  display: grid;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 3px solid #fff;
+  border-radius: 0.6rem;
+  outline: 4px solid var(--sign);
+  background: var(--sign);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign {
+    animation: hang 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+.signRow {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.3rem;
+  color: #fff;
+  font-family: var(--road);
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.signRow + .signRow {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.signRow:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.signRow[aria-pressed="true"] {
+  background: #fff;
+  color: var(--sign);
+}
+
+.signArrow {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.signCity {
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.signKm {
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.service {
+  align-self: start;
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.2rem;
+  border: 3px solid #fff;
+  border-radius: 0.6rem;
+  outline: 4px solid var(--sign-blue);
+  background: var(--sign-blue);
+  color: #fff;
+}
+
+.serviceIcon {
+  justify-self: start;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid #fff;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.serviceTitle {
+  font-family: var(--road);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.05;
+}
+
+.service p:last-child {
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+/* A dashed lane line under the signs. */
+.laneLine {
+  height: 6px;
+  margin-block: 2.25rem 1.5rem;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 48px, transparent 48px 84px);
+  opacity: 0.85;
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.pick p {
+  display: grid;
+}
+
+.pickLabel {
+  font-size: 0.85rem;
+  color: var(--stripe);
+}
+
+.pick strong {
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-stretch: 110%;
+}
+
+.pickRegion {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- Road: photo + services --------------------------------------- */
+
+.road {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  background: var(--asphalt-2);
+}
+
+.roadPhoto {
+  position: relative;
+  min-height: 36rem;
+}
+
+.roadPhoto img {
+  object-fit: cover;
+}
+
+.roadCopy {
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.roadLede {
+  margin-top: 1rem;
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin-top: 2rem;
+}
+
+.services li {
+  padding: 1.1rem 0;
+  border-top: 2px solid var(--stripe);
+}
+
+.services h3 {
+  font-weight: 800;
+  font-stretch: 108%;
+  font-size: 1.08rem;
+}
+
+.services p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Join ---------------------------------------------------------- */
+
+.join {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.joinPhoto {
+  position: relative;
+  min-height: 28rem;
+  order: 2;
+}
+
+.joinPhoto img {
+  object-fit: cover;
+}
+
+.joinCopy {
+  align-self: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.joinCopy > p {
+  margin-top: 1rem;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.reqs {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.reqs li::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.65rem;
+  background: var(--stripe);
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--asphalt-2);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 2px solid var(--line);
+}
+
+.chosen {
+  padding: 0.8rem 1rem;
+  background: var(--sign);
+  font-family: var(--road);
+  font-size: 1.3rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--asphalt);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.done {
+  color: var(--stripe);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .signs,
+  .road,
+  .join,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .roadPhoto {
+    min-height: 18rem;
+  }
+
+  .joinPhoto {
+    order: 0;
+    min-height: 16rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .signRow {
+    grid-template-columns: 1.8rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+}

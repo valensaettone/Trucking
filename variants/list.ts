@@ -26,8 +26,12 @@ export const VARIANT_LIST: Record<string, { id: string; name: string }[]> = {
     { id: "2", name: "Salidas" },
     { id: "3", name: "Mundo" },
   ],
+  Transportes_DASA: [
+    { id: "1", name: "Flota" },
+    { id: "2", name: "Carretera" },
+    { id: "3", name: "Planta" },
+  ],
   // The shared designs (variants/shared), filled from variants/<slug>/spec.ts.
-  Transportes_DASA: SHARED,
   REF_Logistics: SHARED,
   MN_Trucking: SHARED,
   BrokerMx: SHARED,
