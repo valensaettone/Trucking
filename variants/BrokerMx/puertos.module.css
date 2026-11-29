@@ -1,0 +1,415 @@
+/* BrokerMx 2 — Puertos. Deep navy, the terminal, pick your entry. */
+
+.page {
+  --navy: #0b1f33;
+  --navy-2: #10294a;
+  --ink: #edf4fa;
+  --muted: rgba(237, 244, 250, 0.72);
+  --line: rgba(237, 244, 250, 0.15);
+  --blue: #0a86c2;
+  --blue-2: #5cbdee;
+  --face: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+  --map-land: rgba(237, 244, 250, 0.09);
+  --map-border: rgba(237, 244, 250, 0.18);
+  --map-lane: var(--blue-2);
+  --map-pin: var(--ink);
+  --map-label: var(--ink);
+  --map-bg: var(--navy-2);
+
+  background: var(--navy);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--blue-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.3rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+.heroPhoto {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 31, 51, 0.6), transparent 30%),
+    linear-gradient(0deg, rgba(11, 31, 51, 0.95), rgba(11, 31, 51, 0.35) 65%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: auto;
+  height: 3rem;
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  border-radius: 0.3rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.heroCopy {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin: auto auto 0;
+  padding: 0 var(--gutter) clamp(3rem, 8vh, 5rem);
+}
+
+.title {
+  max-width: 16ch;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  margin-top: 1.1rem;
+  max-width: 50ch;
+  color: var(--muted);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 2rem;
+  max-width: 56rem;
+}
+
+.entries button {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(237, 244, 250, 0.3);
+  border-radius: 0.4rem;
+  background: rgba(11, 31, 51, 0.55);
+  backdrop-filter: blur(6px);
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.entries button:hover {
+  border-color: var(--ink);
+}
+
+.entries button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.entryName {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.entryKind {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+[aria-pressed="true"] .entryKind {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---- Route --------------------------------------------------------- */
+
+.route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.routeMap {
+  position: sticky;
+  top: 2rem;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: var(--navy-2);
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  margin-top: 2rem;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 1.6rem 2.6rem;
+  border-left: 1px solid var(--line);
+  margin-left: 0.9rem;
+}
+
+.steps li:last-child {
+  border-left-color: transparent;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: -0.9rem;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.steps h3 {
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+
+.steps p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+/* ---- Air ----------------------------------------------------------- */
+
+.air {
+  padding: clamp(3rem, 6vw, 4rem) var(--gutter);
+  border-block: 1px solid var(--line);
+  background: var(--navy-2);
+}
+
+.airTitle {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--blue-2);
+}
+
+.airList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+/* ---- Why ----------------------------------------------------------- */
+
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.whyPhoto {
+  position: relative;
+  min-height: 30rem;
+}
+
+.whyPhoto img {
+  object-fit: cover;
+}
+
+.whyCopy {
+  align-self: center;
+  padding: clamp(3.5rem, 7vw, 5rem) var(--gutter);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.pillars h3 {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--blue);
+  font-weight: 600;
+}
+
+.pillars p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--navy-2);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+
+.summary {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--blue);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--navy);
+  color: var(--ink);
+  font: inherit;
+}
+
+.done {
+  color: var(--blue-2);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .route,
+  .why,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .routeMap {
+    position: static;
+  }
+
+  .whyPhoto {
+    min-height: 16rem;
+  }
+
+  .entries {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .logo {
+    height: 2.4rem;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}

@@ -41,8 +41,12 @@ export const VARIANT_LIST: Record<string, { id: string; name: string }[]> = {
     { id: "2", name: "Bodega" },
     { id: "3", name: "Frontera" },
   ],
+  BrokerMx: [
+    { id: "1", name: "Pedimento" },
+    { id: "2", name: "Puertos" },
+    { id: "3", name: "Lista" },
+  ],
   // The shared designs (variants/shared), filled from variants/<slug>/spec.ts.
-  BrokerMx: SHARED,
   Reliance_Express: SHARED,
 };
 

@@ -1,0 +1,457 @@
+/* BrokerMx 1 — Pedimento. Official paper, ink blue, stamps. */
+
+.page {
+  --paper: #ffffff;
+  --sheet: #f7f9fb;
+  --ink: #0d1f33;
+  --muted: #4c5a6a;
+  --line: #cfd9e3;
+  --blue: #0a86c2;
+  --blue-ink: #0b3a66;
+  --stamp: #b4232a;
+  --face: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.3rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: auto;
+  height: 3rem;
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  border-radius: 0.3rem;
+  background: var(--blue-ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.kicker {
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.title {
+  margin-top: 0.8rem;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  margin-top: 1.3rem;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* The document, on guilloché paper. */
+.doc {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  background:
+    repeating-radial-gradient(circle at 100% 0, transparent 0 14px, rgba(10, 134, 194, 0.05) 14px 15px),
+    repeating-radial-gradient(circle at 0 100%, transparent 0 18px, rgba(11, 58, 102, 0.04) 18px 19px),
+    var(--sheet);
+  box-shadow: 0 1.5rem 3rem rgba(13, 31, 51, 0.12);
+  overflow: hidden;
+}
+
+.docHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--blue-ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--blue-ink);
+}
+
+.docGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-left: 1px solid var(--line);
+  margin-top: 1rem;
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cell:nth-child(-n + 2) {
+  border-top: 1px solid var(--line);
+}
+
+.cell > span,
+.cell legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cell:first-child {
+  grid-column: 1 / -1;
+}
+
+.cell strong {
+  font-weight: 600;
+}
+
+.cell input {
+  width: 100%;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px dashed var(--muted);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.opts {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.opts button {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: #fff;
+  font-size: 0.88rem;
+}
+
+.opts button[aria-pressed="true"] {
+  border-color: var(--blue-ink);
+  background: var(--blue-ink);
+  color: #fff;
+}
+
+.docFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.review {
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.3rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.docNote {
+  flex: 1;
+  min-width: 12rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.stamps {
+  position: absolute;
+  right: clamp(0.75rem, 3vw, 1.75rem);
+  top: 3.25rem;
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.stamp {
+  padding: 0.25rem 0.7rem;
+  border: 3px double var(--stamp);
+  border-radius: 0.3rem;
+  color: var(--stamp);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: rotate(calc(-8deg + var(--i) * 5deg)) scale(1.6);
+  mix-blend-mode: multiply;
+  transition:
+    opacity 0.15s ease,
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.stamp[data-on] {
+  opacity: 0.85;
+  transform: rotate(calc(-8deg + var(--i) * 5deg)) scale(1);
+}
+
+/* ---- Port photo ---------------------------------------------------- */
+
+.port {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 60vh, 36rem);
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  color: #fff;
+  isolation: isolate;
+}
+
+.port > img {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.port::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(11, 31, 51, 0.85), transparent 60%);
+}
+
+.portCopy {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.portTitle {
+  max-width: 22ch;
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.portCopy p {
+  margin-top: 0.9rem;
+  max-width: 52ch;
+  opacity: 0.88;
+}
+
+/* ---- Services ------------------------------------------------------ */
+
+.services {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.serviceList {
+  counter-reset: sec;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--blue-ink);
+  border-left: 1px solid var(--line);
+}
+
+.serviceList li {
+  counter-increment: sec;
+  padding: 1.4rem 1.5rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.serviceList h3::before {
+  content: counter(sec) ". ";
+  color: var(--blue);
+}
+
+.serviceList h3 {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.serviceList p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--sheet);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.summary {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--blue);
+  background: var(--sheet);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.done {
+  color: var(--blue-ink);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .hero,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .logo {
+    height: 2.4rem;
+  }
+
+  .docGrid,
+  .serviceList {
+    grid-template-columns: 1fr;
+  }
+
+  .cell:nth-child(2) {
+    border-top: 0;
+  }
+
+  .stamps {
+    top: auto;
+    bottom: 5rem;
+  }
+}
