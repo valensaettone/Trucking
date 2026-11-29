@@ -190,9 +190,14 @@ const [head, ...tail] = slug.split("_");
 const ident = (head.toLowerCase() + tail.map((w) => w[0].toUpperCase() + w.slice(1)).join("")).replace(/^[0-9]/, "_$&");
 let index = readFileSync(indexFile, "utf8");
 const imports = [...index.matchAll(/^import \w+ from "\.\/[^"]+";$/gm)];
-const last = imports[imports.length - 1];
-const at = last.index + last[0].length;
-index = `${index.slice(0, at)}\nimport ${ident} from "./${slug}";${index.slice(at)}`;
+if (imports.length) {
+  const last = imports[imports.length - 1];
+  const at = last.index + last[0].length;
+  index = `${index.slice(0, at)}\nimport ${ident} from "./${slug}";${index.slice(at)}`;
+} else {
+  // First client: start the block of imports after the type import.
+  index = index.replace(/^(import type .*;\n)/m, `$1\nimport ${ident} from "./${slug}";\n`);
+}
 index = index.replace(/export const CLIENTS: Client\[\] = \[([^\]]*)\];/, (_, list) => {
   const items = list.split(",").map((s) => s.trim()).filter(Boolean);
   return `export const CLIENTS: Client[] = [${[...items, ident].join(", ")}];`;
