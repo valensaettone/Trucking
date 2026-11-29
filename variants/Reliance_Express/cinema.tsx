@@ -49,8 +49,9 @@ export default function Cinema() {
     const st = stage.current;
     if (!v || !st) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStill(true);
-      return;
+      // Deferred so the first render matches the server's.
+      const id = window.setTimeout(() => setStill(true), 0);
+      return () => window.clearTimeout(id);
     }
     v.src = window.innerWidth < 768 ? VIDEO_SM : VIDEO;
 
