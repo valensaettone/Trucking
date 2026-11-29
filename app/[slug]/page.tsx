@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { CLIENTS, getClient } from "@/clients";
 import { stringsFor } from "@/lib/i18n";
 import { themeVars } from "@/lib/theme";
+import { hasVariants } from "@/variants/list";
 
 import PreviewBadge from "../components/preview-badge";
 import Reveal from "../components/reveal";
@@ -20,11 +21,14 @@ import {
 import SiteHeader from "../components/site-header";
 import WordField from "../components/word-field";
 
-/** Only registered clients exist; anything else is a 404. */
+/**
+ * Only registered clients exist; anything else is a 404. Clients with design
+ * variants have no root page: `proxy.ts` sends them to `/<slug>/1`.
+ */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return CLIENTS.map((c) => ({ slug: c.slug }));
+  return CLIENTS.filter((c) => !hasVariants(c.slug)).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata(

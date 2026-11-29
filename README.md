@@ -31,7 +31,8 @@ con empresas de transporte, pero nada en las páginas asume un rubro.
 
 - `variants/<slug>/` — diseños alternativos hechos a medida para una
   empresa, en `/<slug>/1`, `/2` y `/3` (registrados en
-  `variants/index.ts`). Hoy: Transportes K.
+  `variants/list.ts`). Esas empresas no tienen página en la raíz: `/<slug>`
+  redirige a `/<slug>/1`. Hoy: Transportes K.
 
 ## Nuevo cliente
 

@@ -182,9 +182,10 @@ que sobre.
 Además de la página del template, cada empresa puede tener tres diseños
 hechos solo para ella, para que elija. Viven en `variants/<slug>/`: un
 `data.ts` con los datos verificados que comparten y un componente +
-`.module.css` por variante, registrados en `variants/index.ts`. La ruta
+`.module.css` por variante, registrados en `variants/list.ts` (nombres) y `variants/index.ts` (páginas). La ruta
 `app/[slug]/[variant]` los publica y suma un selector 1-2-3 abajo a la
-derecha. Ejemplo completo: `variants/Transportes_K/` (galería, boleto, ruta).
+derecha. Una empresa con variantes no tiene nada en la raíz: `/<slug>`
+redirige a `/<slug>/1` (`proxy.ts`). Ejemplo completo: `variants/Transportes_K/` (galería, boleto, ruta).
 
 - Las tres salen de `frontend-design`: un plan por variante (paleta,
   tipografía, layout en ASCII, qué es lo memorable) escrito como comentario

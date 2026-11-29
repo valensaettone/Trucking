@@ -38,12 +38,37 @@ import s from "./ruta.module.css";
 const CDMX = VENUES.filter((v) => v.place === "Ciudad de México");
 const CHOLULA = VENUES.filter((v) => v.place === "Cholula, Puebla");
 
+/** The two departure towns: Wikimedia Commons photos, like the venues. */
+const TOWNS: Record<string, { alt: string; credit: string }> = {
+  queretaro: {
+    alt: "Los arcos del acueducto de Querétaro iluminados de noche",
+    credit: "Acueducto de Querétaro, César Iván Mercado Aguirre, CC BY-SA 4.0",
+  },
+  "san-juan-del-rio": {
+    alt: "La Plaza de la Independencia de San Juan del Río",
+    credit: "Plaza de la Independencia, Michael Russell, CC BY-SA 3.0",
+  },
+};
+
+const info = (n: string) => TOWNS[n] ?? VENUES.find((v) => v.photo === n)!;
+
+/** Photos by file name in `public/clients/Transportes_K/venues/`. */
+const pics = (...names: string[]) =>
+  names.map((n) => ({ src: `/clients/Transportes_K/venues/${n}.webp`, alt: info(n).alt }));
+
+/** Licence credits for every photo on the page, as Commons requires. */
+const CREDITS = ["queretaro", "san-juan-del-rio", "palacio", "auditorio", "arena", "foro-cholula"].map(
+  (n) => info(n).credit,
+);
+
 type Stop = {
   km: string;
   place: string;
   title: string;
   body: string;
   venues?: string[];
+  /** Photos of the stop, from `public/clients/Transportes_K/venues/`. */
+  photos?: { src: string; alt: string }[];
   /** A stretch of road rather than a town: no marker. */
   road?: boolean;
 };
@@ -54,12 +79,14 @@ const STOPS: Stop[] = [
     place: "Querétaro",
     title: "Subes a bordo",
     body: "Primer punto de salida. Nuestra oficina está en Plaza Centro Sur, por si quieres apartar en persona.",
+    photos: pics("queretaro"),
   },
   {
     km: "≈ km 50",
     place: "San Juan del Río",
     title: "Segundo punto de salida",
     body: "Si te queda más cerca, abordas aquí y te unes al viaje.",
+    photos: pics("san-juan-del-rio"),
   },
   {
     km: "",
@@ -74,6 +101,7 @@ const STOPS: Stop[] = [
     title: "Llegas al recinto",
     body: "Los grandes escenarios de la capital, en la cartelera de todo el año.",
     venues: CDMX.map((v) => v.name),
+    photos: pics("palacio", "auditorio", "arena"),
   },
   {
     km: "≈ km 340",
@@ -81,6 +109,7 @@ const STOPS: Stop[] = [
     title: "Y fuera de la capital",
     body: "Festivales como Tecate Comuna, en Foro Cholula.",
     venues: CHOLULA.map((v) => v.name),
+    photos: pics("foro-cholula"),
   },
 ];
 
@@ -147,6 +176,24 @@ export default function Ruta() {
                   <p className={s.place}>{stop.place}</p>
                   <h3 className={s.stopTitle}>{stop.title}</h3>
                   <p className={s.stopText}>{stop.body}</p>
+                  {stop.photos && (
+                    <div className={s.photos} data-count={stop.photos.length}>
+                      {stop.photos.map((p) => (
+                        <div key={p.src} className={s.photo}>
+                          <Image
+                            src={p.src}
+                            alt={p.alt}
+                            fill
+                            sizes={
+                              stop.photos!.length > 1
+                                ? "(max-width: 40rem) 80vw, 18rem"
+                                : "(max-width: 40rem) 90vw, 46rem"
+                            }
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {stop.venues && (
                     <ul className={s.venues}>
                       {stop.venues.map((v) => (
@@ -255,6 +302,7 @@ export default function Ruta() {
           height={34}
         />
         <p>Querétaro, México.</p>
+        <p className={s.credits}>Fotos de Wikimedia Commons: {CREDITS.join("; ")}.</p>
       </footer>
     </div>
   );

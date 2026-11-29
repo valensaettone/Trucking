@@ -334,6 +334,43 @@
   font-weight: 500;
 }
 
+/* Photos of the stop, toned down a little so they sit in the night. */
+.photos {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.photos[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: var(--night-1);
+}
+
+.photos[data-count="1"] .photo {
+  aspect-ratio: 16 / 9;
+}
+
+.photo img {
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.88);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
 /* ---- Night --------------------------------------------------------- */
 
 .night,
@@ -565,6 +602,12 @@
   font-size: 0.88rem;
 }
 
+.credits {
+  flex-basis: 100%;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+}
+
 .footLogo {
   width: 9rem;
   height: auto;
@@ -628,5 +671,19 @@
 
   .stopBody {
     grid-column: 2;
+  }
+
+  /* Three photos side by side are too small: swipe them instead. */
+  .photos[data-count="3"] {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .photos[data-count="3"] .photo {
+    scroll-snap-align: start;
   }
 }
