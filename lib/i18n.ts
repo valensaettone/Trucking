@@ -1,36 +1,28 @@
 import type { Client } from "./client";
 
-/** Interface text that is the same for every client in a language. */
+/**
+ * Interface text that is the same for every client in a language, worded so
+ * it fits any business. Anything industry-specific (section labels, the
+ * second door) lives in the client file; a default that still does not fit
+ * is overridden with `client.labels`.
+ */
 const STRINGS = {
   en: {
     skip: "Skip to content",
     navServices: "Services",
-    navDrivers: "Drivers",
     // Followed by the client name: "Why Reliance". Plain strings only, since
     // these cross into client components and functions cannot.
     why: "Why",
     navContact: "Contact",
-    quote: "Get a Quote",
-    apply: "Apply to drive",
+    quote: "Request a quote",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     home: "home",
     scroll: "Scroll",
-    railCoverage: "Coverage",
-    railPerformance: "Performance",
-    railClosing: "Partnership",
-    eyebrowCoverage: "01 — Coverage",
-    eyebrowPerformance: "02 — Performance",
-    eyebrowClosing: "03 — Partnership",
-    servicesEyebrow: "What we move",
-    driversEyebrow: "Drive with us",
-    driversFormTitle: "Apply in under a minute",
-    driversFormName: "Full name",
-    driversFormPhone: "Phone",
-    driversFormExperience: "Years of experience",
-    driversFormSubmit: "Send application",
+    formName: "Full name",
+    formPhone: "Phone",
     contactEyebrow: "Get started",
-    call: "Call dispatch",
+    call: "Call us",
     footerNav: "Footer",
     primaryNav: "Primary",
     preview: "Website proposal by",
@@ -38,28 +30,15 @@ const STRINGS = {
   es: {
     skip: "Saltar al contenido",
     navServices: "Servicios",
-    navDrivers: "Operadores",
     why: "Por qué",
     navContact: "Contacto",
-    quote: "Cotizar envío",
-    apply: "Postúlate como operador",
+    quote: "Solicitar cotización",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     home: "inicio",
     scroll: "Desliza",
-    railCoverage: "Cobertura",
-    railPerformance: "Desempeño",
-    railClosing: "Alianza",
-    eyebrowCoverage: "01 — Cobertura",
-    eyebrowPerformance: "02 — Desempeño",
-    eyebrowClosing: "03 — Alianza",
-    servicesEyebrow: "Lo que movemos",
-    driversEyebrow: "Maneja con nosotros",
-    driversFormTitle: "Postúlate en menos de un minuto",
-    driversFormName: "Nombre completo",
-    driversFormPhone: "Teléfono",
-    driversFormExperience: "Años de experiencia",
-    driversFormSubmit: "Enviar postulación",
+    formName: "Nombre completo",
+    formPhone: "Teléfono",
     contactEyebrow: "Empecemos",
     call: "Llamar",
     footerNav: "Pie de página",

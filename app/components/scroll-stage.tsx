@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ------------------------------------------------------------------ *
  * The copy is anchored to moments in the 10s hero clip
- * (`public/video/<name>/`; a map hero keeps the same timings):
+ * (`public/video/<name>/`; map and words heroes keep the same timings):
  *   0.0 - 2.2s   tracking shot along the trailer  -> brand statement
  *   3.6 - 4.8s   the rear doors swing open        -> what we move
  *   4.8 - 7.2s   travelling inside the trailer    -> how we move it
@@ -42,7 +42,9 @@ type Phase = {
 
 /** Fixed timing against the footage; only the words change per client. */
 function buildPhases(client: Client, t: Strings): Phase[] {
-  const { hero } = client;
+  const { hero, join } = client;
+  const [first, second] = hero.panels;
+  const eyebrow = (n: number, label: string) => `0${n} — ${label}`;
   return [
     {
       id: "intro",
@@ -55,35 +57,36 @@ function buildPhases(client: Client, t: Strings): Phase[] {
       lead: true,
     },
     {
-      id: "coverage",
-      label: t.railCoverage,
-      eyebrow: t.eyebrowCoverage,
-      title: hero.coverage.title,
-      points: hero.coverage.points,
+      id: "first",
+      label: first.label,
+      eyebrow: eyebrow(1, first.label),
+      title: first.title,
+      points: first.points,
       from: 0.34,
       to: 0.52,
     },
     {
-      id: "performance",
-      label: t.railPerformance,
-      eyebrow: t.eyebrowPerformance,
-      title: hero.performance.title,
-      points: hero.performance.points,
+      id: "second",
+      label: second.label,
+      eyebrow: eyebrow(2, second.label),
+      title: second.title,
+      points: second.points,
       from: 0.57,
       to: 0.73,
       // This lands inside the trailer, which is already near-black.
       scrim: 0.4,
     },
     {
-      id: "partnership",
-      label: t.railClosing,
-      eyebrow: t.eyebrowClosing,
+      id: "closing",
+      label: hero.closing.label,
+      eyebrow: eyebrow(3, hero.closing.label),
       title: hero.closing.title,
       lede: hero.closing.lede,
-      // The two doors: shippers and, for fleets that hire, drivers.
+      // The two doors: customers and, when there is one, the second
+      // audience (drivers, staff, partners…).
       ctas: [
         { label: t.quote, href: "#contact" },
-        ...(client.drivers ? [{ label: t.apply, href: "#drivers" }] : []),
+        ...(join ? [{ label: join.cta, href: "#join" }] : []),
       ],
       from: 0.82,
       to: 1,
@@ -107,7 +110,7 @@ export default function ScrollStage({
 }: {
   client: Client;
   t: Strings;
-  /** Rendered instead of the video when the hero is a map (server-built). */
+  /** Rendered instead of the video for map and words heroes (server-built). */
   backdrop?: ReactNode;
 }) {
   const media = client.hero.media;
@@ -123,7 +126,7 @@ export default function ScrollStage({
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    // Null for a map hero: scroll progress still drives the copy and `--p`.
+    // Null without a clip: scroll progress still drives the copy and `--p`.
     const video = videoRef.current;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");

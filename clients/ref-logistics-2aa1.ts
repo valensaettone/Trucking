@@ -41,39 +41,45 @@ const client: Client = {
     eyebrow: "Monterrey, Nuevo León — México",
     title: "El transportista correcto para cada carga",
     lede: "REF — Reliable Efficient Freight — conecta a tu empresa con transportistas confiables para mover tu mercancía de forma segura, eficiente y rentable.",
-    coverage: {
-      title: "Por tierra y por mar, dentro y fuera de México",
-      points: [
-        {
-          term: "Terrestre nacional",
-          detail: "Tu carga por todo el país con transportistas calificados.",
-        },
-        {
-          term: "Cruce internacional",
-          detail: "Coordinación del cruce fronterizo de principio a fin.",
-        },
-      ],
-    },
-    performance: {
-      title: "Control en cada embarque",
-      points: [
-        {
-          term: "Coordinación operativa",
-          detail: "Seguimiento de cada carga, incluso en situaciones de urgencia.",
-        },
-        {
-          term: "Gestión de proveedores",
-          detail: "Una red de transportistas confiables para tu operación.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Cobertura",
+        title: "Por tierra y por mar, dentro y fuera de México",
+        points: [
+          {
+            term: "Terrestre nacional",
+            detail: "Tu carga por todo el país con transportistas calificados.",
+          },
+          {
+            term: "Cruce internacional",
+            detail: "Coordinación del cruce fronterizo de principio a fin.",
+          },
+        ],
+      },
+      {
+        label: "Desempeño",
+        title: "Control en cada embarque",
+        points: [
+          {
+            term: "Coordinación operativa",
+            detail: "Seguimiento de cada carga, incluso en situaciones de urgencia.",
+          },
+          {
+            term: "Gestión de proveedores",
+            detail: "Una red de transportistas confiables para tu operación.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Alianza",
       title: "Optimiza tu flete hoy",
       lede: "Cuéntanos tu operación y te proponemos la ruta, el transportista y el costo.",
     },
   },
 
   services: {
+    eyebrow: "Lo que movemos",
     titleMark: "Cuatro servicios",
     titleRest: "y un objetivo: tu carga, a tiempo y al mejor costo",
     lede: "No vendemos camiones: diseñamos la operación. Elegimos al transportista adecuado y controlamos cada carga hasta su destino.",

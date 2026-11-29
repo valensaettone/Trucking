@@ -10,6 +10,11 @@
 export type Theme = {
   /** Brand colour, `#rrggbb`. Usually sampled from the client's logo. */
   accent: string;
+  /**
+   * Type personality (default "geist"). Pick it from the business, not by
+   * habit: see `TYPE` below and the frontend-design skill.
+   */
+  type?: TypeKey;
   overrides?: Partial<Record<ThemeVar, string>>;
 };
 
@@ -70,6 +75,42 @@ function reach(from: Rgb, to: Rgb, bg: Rgb, ratio: number): Rgb {
 const rgba = ([r, g, b]: Rgb, a: number) =>
   `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${a})`;
 
+/**
+ * Curated pairings (fonts declared in `lib/fonts.ts`). Each sets the display
+ * face (titles), the body face and how the small labels read.
+ */
+const SANS = (v: string) => `var(${v}), "Helvetica Neue", Arial, sans-serif`;
+const SERIF = (v: string) => `var(${v}), Georgia, "Times New Roman", serif`;
+const MONO = 'var(--font-geist-mono), ui-monospace, monospace';
+
+export const TYPE = {
+  /** Neutral, technical: logistics, software, services. */
+  geist: { display: SANS("--font-geist-sans"), body: SANS("--font-geist-sans"), label: MONO },
+  /** Wide, heavy grotesque: industry, construction, machinery. */
+  industrial: { display: SANS("--font-archivo"), body: SANS("--font-archivo"), label: MONO, stretch: "118%" },
+  /** Tall condensed caps: events, sports, nightlife, posters. */
+  poster: { display: SANS("--font-barlow-condensed"), body: SANS("--font-geist-sans"), label: SANS("--font-geist-sans"), tracking: "-0.01em" },
+  /** Friendly, characterful: food, retail, education, family businesses. */
+  friendly: { display: SANS("--font-bricolage"), body: SANS("--font-bricolage"), label: SANS("--font-bricolage") },
+  /** Refined serif: beauty, fashion, hospitality, weddings. */
+  elegant: { display: SERIF("--font-cormorant"), body: SANS("--font-geist-sans"), label: SANS("--font-geist-sans"), tracking: "-0.01em" },
+  /** Warm editorial serif: health, law, consulting, real estate. */
+  editorial: { display: SERIF("--font-fraunces"), body: SANS("--font-geist-sans"), label: SANS("--font-geist-sans"), tracking: "-0.02em" },
+} satisfies Record<string, { display: string; body: string; label: string; stretch?: string; tracking?: string }>;
+
+export type TypeKey = keyof typeof TYPE;
+
+function typeVars(key: TypeKey = "geist"): Record<string, string> {
+  const t: { display: string; body: string; label: string; stretch?: string; tracking?: string } = TYPE[key];
+  return {
+    "--font-display": t.display,
+    "--font-sans": t.body,
+    "--font-label": t.label,
+    ...(t.stretch ? { "--display-stretch": t.stretch } : {}),
+    ...(t.tracking ? { "--display-tracking": t.tracking } : {}),
+  };
+}
+
 export function themeVars(theme: Theme): Record<string, string> {
   const base = parse(theme.accent);
   // Text on an accent-filled button: whichever of ink / white reads better.
@@ -90,5 +131,5 @@ export function themeVars(theme: Theme): Record<string, string> {
     "--accent-tint": rgba(base, 0.22),
   };
 
-  return { ...vars, ...theme.overrides };
+  return { ...typeVars(theme.type), ...vars, ...theme.overrides };
 }

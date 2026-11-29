@@ -41,39 +41,45 @@ const client: Client = {
     eyebrow: "Querétaro — México",
     title: "Traemos tu negocio a México",
     lede: "Logística de importación de punta a punta: aduanas, depósito fiscal, inventario y distribución nacional con un solo socio estratégico.",
-    coverage: {
-      title: "Del puerto a tu destino",
-      points: [
-        {
-          term: "Puertos y frontera",
-          detail: "Manzanillo, Veracruz, Altamira y el cruce de Laredo.",
-        },
-        {
-          term: "Aeropuertos",
-          detail: "Ciudad de México, Toluca, Querétaro y Monterrey.",
-        },
-      ],
-    },
-    performance: {
-      title: "La complejidad de tu importación, resuelta",
-      points: [
-        {
-          term: "Clasificación arancelaria",
-          detail: "La fracción correcta y el cumplimiento desde el primer embarque.",
-        },
-        {
-          term: "Padrón de importadores",
-          detail: "Registro, despacho aduanal y cumplimiento regulatorio.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Cobertura",
+        title: "Del puerto a tu destino",
+        points: [
+          {
+            term: "Puertos y frontera",
+            detail: "Manzanillo, Veracruz, Altamira y el cruce de Laredo.",
+          },
+          {
+            term: "Aeropuertos",
+            detail: "Ciudad de México, Toluca, Querétaro y Monterrey.",
+          },
+        ],
+      },
+      {
+        label: "Desempeño",
+        title: "La complejidad de tu importación, resuelta",
+        points: [
+          {
+            term: "Clasificación arancelaria",
+            detail: "La fracción correcta y el cumplimiento desde el primer embarque.",
+          },
+          {
+            term: "Padrón de importadores",
+            detail: "Registro, despacho aduanal y cumplimiento regulatorio.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Alianza",
       title: "Habla con un asesor",
       lede: "Agenda una consulta gratuita y te proponemos la logística completa de tu importación.",
     },
   },
 
   services: {
+    eyebrow: "Lo que movemos",
     titleMark: "Un socio.",
     titleRest: "Logística completa, de origen a destino",
     lede: "Nos encargamos de cada paso de tu operación de importación a México, para cadenas de suministro industriales y e-commerce B2B.",

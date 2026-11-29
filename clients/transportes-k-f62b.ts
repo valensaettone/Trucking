@@ -14,7 +14,8 @@ const client: Client = {
   website: "https://transportesk.com.mx",
 
   logo: { width: 272, height: 34 },
-  theme: { accent: "#e31d1a" },
+  // Concert-poster type for a business that sells nights out.
+  theme: { accent: "#e31d1a", type: "poster" },
 
   seo: {
     title: "Transportes K — La experiencia comienza a bordo",
@@ -43,39 +44,45 @@ const client: Client = {
     eyebrow: "Querétaro y San Juan del Río — México",
     title: "La experiencia comienza a bordo",
     lede: "Transporte a los conciertos y festivales más esperados, con salida desde Querétaro y San Juan del Río.",
-    coverage: {
-      title: "Tus conciertos, sin manejar",
-      points: [
-        {
-          term: "Ciudad de México",
-          detail: "Estadio GNP Seguros, Palacio de los Deportes, Auditorio Nacional.",
-        },
-        {
-          term: "Fuera de la capital",
-          detail: "Festivales como Tecate Comuna, en Foro Cholula.",
-        },
-      ],
-    },
-    performance: {
-      title: "Elige fecha y aparta tu lugar",
-      points: [
-        {
-          term: "Cartelera por mes",
-          detail: "Los eventos de todo el año, organizados por fecha.",
-        },
-        {
-          term: "¿No está tu evento?",
-          detail: "Solicítalo y haremos lo posible por tenerlo en cartelera.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Destinos",
+        title: "Tus conciertos, sin manejar",
+        points: [
+          {
+            term: "Ciudad de México",
+            detail: "Estadio GNP Seguros, Palacio de los Deportes, Auditorio Nacional.",
+          },
+          {
+            term: "Fuera de la capital",
+            detail: "Festivales como Tecate Comuna, en Foro Cholula.",
+          },
+        ],
+      },
+      {
+        label: "Cartelera",
+        title: "Elige fecha y aparta tu lugar",
+        points: [
+          {
+            term: "Cartelera por mes",
+            detail: "Los eventos de todo el año, organizados por fecha.",
+          },
+          {
+            term: "¿No está tu evento?",
+            detail: "Solicítalo y haremos lo posible por tenerlo en cartelera.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Reserva",
       title: "Aparta tu lugar",
       lede: "Escríbenos con tu evento y tu punto de salida, y te confirmamos lugares disponibles.",
     },
   },
 
   services: {
+    eyebrow: "Lo que ofrecemos",
     titleMark: "Del boleto al asiento:",
     titleRest: "llegar al concierto ya es parte de la experiencia",
     lede: "Te llevamos a los eventos más esperados del año, sin manejar, sin buscar estacionamiento y con tu grupo.",
@@ -155,13 +162,6 @@ const client: Client = {
     quote: "Apartar mi lugar",
     call: "Llamar a la oficina",
     navServices: "Viajes",
-    servicesEyebrow: "Lo que ofrecemos",
-    railCoverage: "Destinos",
-    eyebrowCoverage: "01 — Destinos",
-    railPerformance: "Cartelera",
-    eyebrowPerformance: "02 — Cartelera",
-    railClosing: "Reserva",
-    eyebrowClosing: "03 — Reserva",
     contactEyebrow: "Reserva",
   },
 

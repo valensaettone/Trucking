@@ -31,39 +31,45 @@ const client: Client = {
     eyebrow: "Toronto, Ontario — Canada",
     title: "Reliable Freight & Logistics Across North America",
     lede: "Reliance Express Ltd. — fast, safe and tailored transportation solutions, dispatched daily from the Greater Toronto Area.",
-    coverage: {
-      title: "Complete Transportation & Supply Chain Solutions",
-      points: [
-        {
-          term: "Local & Regional Transport",
-          detail: "Efficient coverage tailored to your regional logistics.",
-        },
-        {
-          term: "Long-Haul Shipping",
-          detail: "Seamless cross-border and long-distance hauling.",
-        },
-      ],
-    },
-    performance: {
-      title: "Speed & Safety Without Compromise",
-      points: [
-        {
-          term: "Expedited Shipping",
-          detail: "Dedicated, time-sensitive delivery options.",
-        },
-        {
-          term: "Safety-Focused Hauling",
-          detail: "Committed to the highest safety and compliance standards.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Coverage",
+        title: "Complete Transportation & Supply Chain Solutions",
+        points: [
+          {
+            term: "Local & Regional Transport",
+            detail: "Efficient coverage tailored to your regional logistics.",
+          },
+          {
+            term: "Long-Haul Shipping",
+            detail: "Seamless cross-border and long-distance hauling.",
+          },
+        ],
+      },
+      {
+        label: "Performance",
+        title: "Speed & Safety Without Compromise",
+        points: [
+          {
+            term: "Expedited Shipping",
+            detail: "Dedicated, time-sensitive delivery options.",
+          },
+          {
+            term: "Safety-Focused Hauling",
+            detail: "Committed to the highest safety and compliance standards.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Partnership",
       title: "End-to-End Supply Chain Management",
       lede: "We map your supply chain, then build the transportation solution around it. Optimize your logistics today.",
     },
   },
 
   services: {
+    eyebrow: "What we move",
     titleMark: "Seven ways",
     titleRest: "Reliance Express keeps your freight moving",
     lede: "From a single local drop to a managed cross-border programme, every service runs on the same fleet, the same dispatch desk and the same safety standard.",
@@ -138,6 +144,8 @@ const client: Client = {
       { label: "Coverage", value: "Canada & the United States" },
     ],
   },
+
+  labels: { quote: "Get a Quote", call: "Call dispatch" },
 
   footerLocation: "Toronto, Ontario.",
 };

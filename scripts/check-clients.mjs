@@ -36,8 +36,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "in
       if (!existsSync(path.join(root, "public", "video", video, clip)))
         problems.push(`${file}: missing public/video/${video}/${clip} (npm run encode:hero -- ${video} <source>)`);
     }
-  } else if (!/kind: "map"/.test(src)) {
-    problems.push(`${file}: hero.media must be a video or a map`);
+  } else if (!/kind: "(map|words)"/.test(src)) {
+    problems.push(`${file}: hero.media must be a video, a map or words`);
   }
 
   for (const asset of ["logo.png", "logo-light.png", "icon.png", "apple-icon.png"]) {

@@ -1,6 +1,6 @@
 ---
 name: nueva-propuesta
-description: Arma la web de propuesta de un prospecto de transporte (una subruta /<slug> de este sitio) a partir de su email, dominio o nombre en machine-gun-api. Usar cuando alguien respondió con interés a una campaña (p. ej. Dos Puertas) y hay que mostrarle cómo quedaría su web, o cuando se pide "armar/generar la web/propuesta de <empresa>".
+description: Arma la web de propuesta de un prospecto de cualquier rubro (transporte, salud, comercio, eventos, servicios…) como una subruta /<slug> de este sitio, a partir de su email, dominio o nombre en machine-gun-api. Usar cuando alguien respondió con interés a una campaña (p. ej. Dos Puertas) y hay que mostrarle cómo quedaría su web, o cuando se pide "armar/generar la web/propuesta de <empresa>".
 ---
 
 # Nueva propuesta
@@ -9,6 +9,11 @@ Cada prospecto es un archivo `clients/<slug>.ts` + sus logos en
 `public/clients/<slug>/`. El sitio publica una página estática por cliente en
 `/<slug>`; la home redirige a www.visual-magnet.com. El tipo `Client` en
 `lib/client.ts` documenta cada campo: leelo antes de escribir.
+
+La página no asume ningún rubro: todo lo que depende del negocio (rótulos,
+botones, la segunda puerta, el hero) sale del archivo del cliente. La
+estructura es fija (hero con scroll, servicios, segunda puerta opcional, por
+qué nosotros, contacto); la identidad visual y las palabras cambian por cliente.
 
 Argumento: email, dominio o nombre de la empresa (lo que el usuario pase).
 
@@ -30,15 +35,17 @@ la respuesta no quedó guardada; pedile al usuario el texto o seguí sin ella.
 
 Abrí la web del lead (`website`) en el navegador integrado y sacá:
 
-- **Qué hacen de verdad**: servicios, tipo de carga, rutas/cobertura
-  (local, nacional, transfronterizo MX–US), equipo (caja seca, refrigerado,
-  plataforma…), certificaciones (C-TPAT, OEA, ISO), años de operación.
-- **Si tienen flota propia y contratan operadores.** Esto decide la sección
-  de operadores (ver 4).
+- **Qué hacen de verdad**: servicios o productos, a quién le venden, dónde
+  operan, diferenciales verificables (años, certificaciones, reseñas).
+- **Si hay una segunda audiencia real** además del cliente: operadores para
+  una flota que contrata, personal para una clínica, socios, distribuidores,
+  miembros. Esto decide la segunda puerta (ver 5).
+- **Su vocabulario**: cómo nombran sus cosas (eso alimenta los textos y el
+  hero de palabras).
 - **Logo**: la mejor versión disponible (SVG o PNG con transparencia antes que
   JPG). Descargala a `assets/clients/<slug>/logo.<ext>`. Antes de descargar,
   decile al usuario qué archivo y de dónde.
-- **Contacto público**: teléfono, email, dirección de la oficina.
+- **Contacto público**: teléfono, email, dirección.
 
 Si la web no carga o no tiene casi nada, usá lo de Google Maps (paso 1) y lo
 que digan sus respuestas, y avisá al usuario que el contenido es más genérico.
@@ -46,22 +53,19 @@ que digan sus respuestas, y avisá al usuario que el contenido es más genérico
 ## 3. Crear el cliente
 
 ```
-npm run new-client -- "<Nombre comercial>" --locale es        # o en
-npm run new-client -- "<Nombre comercial>" --locale es --no-drivers
+npm run new-client -- "<Nombre comercial>" --locale es [--map] [--join]
 ```
 
-Idioma por país: México y Latinoamérica → `es` (`lang: "es-MX"`, etc.);
-EE. UU./Canadá → `en`. Anotá el slug que imprime: es la URL.
+- `--map`: el hero es un mapa de sus rutas o sedes (ver 4).
+- `--join`: agrega la segunda puerta.
+- Idioma por país: México y Latinoamérica → `es` (`lang: "es-MX"`, etc.);
+  EE. UU./Canadá → `en`. Anotá el slug que imprime: es la URL.
 
-Después generá los logos y copiá en el archivo el tamaño y elegí el color:
+Después generá los logos y copiá en el archivo el tamaño:
 
 ```
 npm run build:brand -- <slug>
 ```
-
-`theme.accent` = el color de marca dominante que imprime el script (o el de
-su web). La escala completa se deriva sola (`lib/theme.ts`). Si el logo es
-monocromo, usá el color principal de su web.
 
 Revisá los logos generados (sobre blanco y la silueta sobre oscuro):
 
@@ -73,49 +77,74 @@ Revisá los logos generados (sobre blanco y la silueta sobre oscuro):
 - Logo que solo existe como SVG en la página (p. ej. Lites): copiá el SVG,
   pasalo a colores oscuros y guardalo como `logo.svg`.
 
-## 4. El hero
+## 4. Dirección visual (con la skill `frontend-design`)
 
-`hero.media` casi siempre es un **mapa** (`kind: "map"`): se dibujan las rutas
-de la empresa a medida que se hace scroll. Usá solo lugares que la empresa
-nombra (su web, Maps, su respuesta): su base (`base: true`) y sus destinos,
-con lat/lon reales. Si una ruta no tiene ciudad concreta, usá una etiqueta
-genérica verdadera ("Interior de México", "Puerto · Golfo").
+Antes de escribir contenido, cargá la skill `frontend-design`
+(`.claude/skills/frontend-design/`) y aplicá su proceso a este cliente: qué es
+lo más característico de su mundo, para quién es la página y cuál es su
+trabajo. Con eso, escribí un plan corto (en el chat, no en el repo) y revisalo
+contra lo que la skill marca como genérico antes de elegir:
 
-- `side` ubica cada etiqueta para que no se pisen ni se corten en móvil.
-- `minSpan` acerca el mapa cuando todo está a pocos cientos de km
-  (Transportes K usa 3.2).
-- `kind: "video"` solo si hay un clip hecho para ese cliente (como
-  Reliance, que tiene su logo en el tráiler).
+- **Color** (`theme.accent`): el de su marca, que imprime `build:brand` o su
+  web. La escala se deriva sola (`lib/theme.ts`). Si el logo es monocromo, el
+  color principal de su web.
+- **Tipografía** (`theme.type`), según el rubro y no por costumbre:
+  - `geist`: neutra y técnica (logística, software, servicios)
+  - `industrial`: grotesca ancha y pesada (industria, construcción, maquinaria)
+  - `poster`: condensada de cartel (eventos, deportes, vida nocturna)
+  - `friendly`: cercana, con carácter (comida, comercio, educación, negocio
+    familiar)
+  - `elegant`: serif refinada (belleza, moda, hotelería, bodas)
+  - `editorial`: serif cálida (salud, legal, consultoría, inmobiliaria)
+- **Hero** (`hero.media`):
+  - `kind: "map"`: cuando el negocio se define por lugares (transporte,
+    viajes, reparto, sucursales). Usá solo lugares que la empresa nombra, con
+    lat/lon reales; si una ruta no tiene ciudad concreta, una etiqueta genérica
+    verdadera ("Interior de México"). `side` ubica cada etiqueta para que no se
+    pisen ni se corten en móvil; `minSpan` acerca el mapa cuando todo está a
+    pocos cientos de km (Transportes K usa 3.2).
+  - `kind: "words"`: para cualquier otro rubro. 4 a 8 términos cortos de su
+    propio mundo (sus servicios, sus productos, sus barrios), de una a tres
+    palabras cada uno. Nada de "Calidad" o "Excelencia": tiene que ser algo
+    que solo diría esa empresa.
+  - `kind: "video"`: solo si hay un clip hecho para ese cliente (como
+    Reliance, que tiene su logo en el tráiler).
+
+Gastá la audacia en un solo lugar: el hero. El resto de la página se mantiene
+sobrio.
 
 ## 5. Escribir el contenido
 
 Completá todos los `TODO` de `clients/<slug>.ts`. Tomá como referencia de
-tono y largo `clients/reliance-express.ts`.
+tono y largo un cliente parecido ya hecho (`clients/*.ts`).
 
 **Reglas:**
 
-- **No inventes datos verificables.** Nada de años, cantidad de camiones,
-  certificaciones, sueldos, clientes ni cifras que no salgan de su web, de
-  Google o de su respuesta. Si no se sabe, escribí el beneficio sin el número
-  ("pago semanal" solo si lo dicen; si no, "pago puntual y claro").
-- **Las dos puertas**: el cierre del hero ya trae "Cotizar envío" y, con
-  `drivers`, "Postúlate como operador". Toda la página tiene que dejarle claro
-  al cliente cómo pedir una cotización y al operador cómo postularse.
-- **`drivers` solo para flotas con camiones propios que contratan.** Brokers,
-  forwarders, agentes aduanales y 3PL sin camiones (p. ej. REF Logistics,
-  BrokerMx) van con `--no-drivers`.
-- Español de México para clientes mexicanos: "operador" (no "chofer"),
-  "caja seca", "tractocamión", "cotización", tuteo como en los textos fijos
-  (`lib/i18n.ts`).
+- **No inventes datos verificables.** Nada de años, cantidades,
+  certificaciones, precios, clientes ni cifras que no salgan de su web, de
+  Google o de su respuesta. Si no se sabe, escribí el beneficio sin el número.
+- **Las palabras son del rubro.** Rótulos del hero (`panels[].label`,
+  `closing.label`), `services.eyebrow` y los textos fijos que no encajen
+  (`labels`, sobre `lib/i18n.ts`) se adaptan al negocio. Ejemplos:
+  Transportes K, pasajeros: "Destinos", "Cartelera", "Apartar mi lugar";
+  BrokerMx, aduanas: "Consulta gratuita"; una flota: "Cotizar envío".
+- **Las dos puertas**: el cierre del hero trae el botón del cliente
+  (`labels.quote`) y, con `join`, el de la segunda audiencia (`join.cta`).
+  Toda la página tiene que dejarle claro a cada uno cómo dar el paso.
+- **`join` solo si esa audiencia existe de verdad.** Una flota con camiones
+  propios que contrata → operadores. Brokers, forwarders y agencias
+  aduanales no contratan operadores: sin `join`. El formulario es nombre,
+  teléfono y un campo propio (`join.form.field`: "Años de experiencia",
+  "Especialidad", "Ciudad"…).
+- Español del país del cliente. Para México: "operador" (no "chofer"),
+  "cotización", tuteo como en los textos fijos (`lib/i18n.ts`).
 - `services.items`: entre 3 y 6, sus servicios reales. `feature`: el que
-  sostiene a los demás (seguridad, rastreo 24/7, cruce fronterizo…).
-- `contact.details`: tres filas con datos públicos (oficina, teléfono,
-  cobertura). Los botones no llaman ni mandan mails: es una vista previa.
+  sostiene a los demás.
+- `contact.details`: tres filas con datos públicos (dirección, teléfono,
+  horario o cobertura). Los botones no llaman ni mandan mails: es una vista
+  previa.
 - `hero.eyebrow`: "Ciudad, Estado — País". `footerLocation`: "Ciudad, Estado."
 - `seo.title` / `description`: como los escribiría la empresa.
-- `labels`: cambia los textos fijos de `lib/i18n.ts` cuando no encajan con el
-  negocio (Transportes K, pasajeros: "Apartar mi lugar" en vez de "Cotizar
-  envío"; BrokerMx: "Consulta gratuita").
 
 ## 6. Verificar
 
@@ -129,10 +158,13 @@ falta un logo o el cliente no está registrado. Así un cliente a medias no
 puede llegar a producción.
 
 Levantá el dev server (`preview_start` con `trucking-dev`) y revisá
-`/<slug>` en escritorio y en móvil (375 px): logo legible sobre el hero y
-sobre el header blanco, el mapa al final del hero (todas las etiquetas
-adentro de la pantalla y sin pisarse con el texto), contraste del color,
-sin scroll horizontal, menú móvil, y que `/` redirija a visual-magnet.com.
+`/<slug>` en escritorio y en móvil (375 px), con capturas: logo legible sobre
+el hero y sobre el header blanco, el hero completo (etiquetas del mapa adentro
+de la pantalla y sin pisarse con el texto; palabras legibles detrás del
+texto sin competir con él), la tipografía elegida en títulos, contraste del
+color, sin scroll horizontal, menú móvil, y que `/` redirija a
+visual-magnet.com. Como pide `frontend-design`: mirá el resultado y sacá lo
+que sobre.
 
 ## 7. Publicar
 
@@ -142,7 +174,8 @@ Se trabaja en `main`: cada push a `main` despliega. Hacé commit de
 
 Al final dale al usuario:
 
-- la URL `https://<dominio del sitio>/<slug>`
+- la URL `https://trucking-gilt.vercel.app/<slug>` (o el dominio propio, si
+  ya se configuró)
 - un borrador corto de respuesta al prospecto en su idioma, en base a lo que
   pidió (no lo envíes vos)
 - qué datos quedaron genéricos porque no se encontraron

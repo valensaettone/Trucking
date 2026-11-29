@@ -44,6 +44,9 @@
   /* Type */
   --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Per client (`theme.type`, lib/theme.ts): titles, small labels. */
+  --font-display: var(--font-sans);
+  --font-label: var(--font-mono);
 
   /* Rhythm */
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
@@ -97,6 +100,13 @@ ol {
   list-style: none;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch, normal);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -145,7 +155,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.18em;

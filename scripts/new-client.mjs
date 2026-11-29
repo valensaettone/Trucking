@@ -8,7 +8,11 @@
  * `npm run check:clients` (run before every build) fails while any TODO is
  * left, so a half-written client can never reach production.
  *
- * Usage:  npm run new-client -- "<Company name>" [--locale es|en] [--no-drivers]
+ * Usage:  npm run new-client -- "<Company name>" [--locale es|en] [--map] [--join]
+ *
+ *   --map    hero is a map of the company's routes (transport, travel,
+ *            delivery, branches); without it, the "words" hero (any business)
+ *   --join   adds the second door: drivers, staff, partners… (lib/client.ts)
  */
 
 import { randomBytes } from "node:crypto";
@@ -21,11 +25,12 @@ const flag = (name) => {
   return i === -1 ? undefined : args.splice(i, 2)[1];
 };
 const locale = flag("--locale") ?? "es";
-const noDrivers = args.includes("--no-drivers");
+const withMap = args.includes("--map");
+const withJoin = args.includes("--join");
 const name = args.filter((a) => !a.startsWith("--")).join(" ").trim();
 
 if (!name || !["es", "en"].includes(locale)) {
-  console.error('Usage: npm run new-client -- "<Company name>" [--locale es|en] [--no-drivers]');
+  console.error('Usage: npm run new-client -- "<Company name>" [--locale es|en] [--map] [--join]');
   process.exit(1);
 }
 
@@ -50,13 +55,15 @@ if (existsSync(file)) {
 const T = "TODO";
 // "Steel & Trucks, S. A. de C. V" -> "Steel & Trucks" for menus and running copy.
 const short = name
-  .replace(/[,s]+(s.?s?a.?(s?des?c.?s?v.?)?|s.?s?des?r.?s?l.?(s?des?c.?s?v.?)?|llc|inc|ltd|corp).?s*$/i, "")
+  .replace(/[,\s]+(s\.?\s?a\.?(\s?de\s?c\.?\s?v\.?)?|s\.?\s?de\s?r\.?\s?l\.?(\s?de\s?c\.?\s?v\.?)?|llc|inc|ltd|corp)\.?\s*$/i, "")
   .trim();
 const lang = locale === "es" ? "es-MX" : "en-US";
 
-const drivers = noDrivers
-  ? `  // No drivers section: not an asset-based fleet.\n`
-  : `  drivers: {
+const join = withJoin
+  ? `  join: {
+    nav: "${T}",
+    cta: "${T}",
+    eyebrow: "${T}",
     title: "${T}",
     lede: "${T}",
     perks: [
@@ -66,8 +73,24 @@ const drivers = noDrivers
       { term: "${T}", detail: "${T}" },
     ],
     requirements: ["${T}"],
+    form: { title: "${T}", field: "${T}", submit: "${T}" },
   },
+`
+  : `  // No second door: the page only talks to customers.
 `;
+
+const media = withMap
+  ? `    // The company's own routes, from their site / Maps / replies (lib/client.ts).
+    media: {
+      kind: "map",
+      places: {
+        base: { label: "${T}", lon: 0, lat: 0, base: true },
+        dest: { label: "${T}", lon: 0, lat: 0 },
+      },
+      routes: [["base", "dest"]],
+    },`
+  : `    // 4–8 short terms from their own world: services, places, what they make.
+    media: { kind: "words", words: ["${T}", "${T}", "${T}", "${T}"] },`;
 
 const service = `      { title: "${T}", body: "${T}", tags: ["${T}"] },\n`;
 
@@ -85,42 +108,40 @@ const client: Client = {
 
   // From \`npm run build:brand -- ${slug}\`.
   logo: { width: 0, height: 0 },
-  theme: { accent: "#${T}" },
+  // type: pick the personality from the business (lib/theme.ts TYPE).
+  theme: { accent: "#${T}", type: "geist" },
 
   seo: { title: "${T}", description: "${T}" },
 
   hero: {
-    // The company's own lanes, from their site / Maps / replies (lib/client.ts).
-    media: {
-      kind: "map",
-      places: {
-        base: { label: "${T}", lon: 0, lat: 0, base: true },
-        dest: { label: "${T}", lon: 0, lat: 0 },
-      },
-      routes: [["base", "dest"]],
-    },
+${media}
     label: ${JSON.stringify(short)},
     eyebrow: "${T}",
     title: "${T}",
     lede: "${T}",
-    coverage: {
-      title: "${T}",
-      points: [
-        { term: "${T}", detail: "${T}" },
-        { term: "${T}", detail: "${T}" },
-      ],
-    },
-    performance: {
-      title: "${T}",
-      points: [
-        { term: "${T}", detail: "${T}" },
-        { term: "${T}", detail: "${T}" },
-      ],
-    },
-    closing: { title: "${T}", lede: "${T}" },
+    panels: [
+      {
+        label: "${T}",
+        title: "${T}",
+        points: [
+          { term: "${T}", detail: "${T}" },
+          { term: "${T}", detail: "${T}" },
+        ],
+      },
+      {
+        label: "${T}",
+        title: "${T}",
+        points: [
+          { term: "${T}", detail: "${T}" },
+          { term: "${T}", detail: "${T}" },
+        ],
+      },
+    ],
+    closing: { label: "${T}", title: "${T}", lede: "${T}" },
   },
 
   services: {
+    eyebrow: "${T}",
     titleMark: "${T}",
     titleRest: "${T}",
     lede: "${T}",
@@ -129,7 +150,7 @@ ${service.repeat(6)}    ],
     feature: { title: "${T}", body: "${T}", tags: ["${T}"] },
   },
 
-${drivers}
+${join}
   why: {
     title: "${T}",
     lede: "${T}",

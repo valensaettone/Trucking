@@ -45,39 +45,45 @@ const client: Client = {
     eyebrow: "Monterrey, Nuevo León — México",
     title: "Fletes directos desde Monterrey a todo México",
     lede: "Flota propia, de unidades de 1 tonelada a cajas de 53′, especializada en carga automotriz e industrial.",
-    coverage: {
-      title: "Rutas constantes donde se mueve la industria",
-      points: [
-        {
-          term: "Norte y Frontera",
-          detail: "Cd. Juárez y Chihuahua, con equipo especializado.",
-        },
-        {
-          term: "Bajío Industrial",
-          detail: "Conexiones diarias a Querétaro y San Luis Potosí.",
-        },
-      ],
-    },
-    performance: {
-      title: "La unidad correcta para cada carga",
-      points: [
-        {
-          term: "De 1 tonelada a 53′",
-          detail: "Unidades ligeras y cajas de 48′ y 53′ en flota propia.",
-        },
-        {
-          term: "Aduana de Monterrey",
-          detail: "Acceso directo para tus importaciones y exportaciones.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Cobertura",
+        title: "Rutas constantes donde se mueve la industria",
+        points: [
+          {
+            term: "Norte y Frontera",
+            detail: "Cd. Juárez y Chihuahua, con equipo especializado.",
+          },
+          {
+            term: "Bajío Industrial",
+            detail: "Conexiones diarias a Querétaro y San Luis Potosí.",
+          },
+        ],
+      },
+      {
+        label: "Desempeño",
+        title: "La unidad correcta para cada carga",
+        points: [
+          {
+            term: "De 1 tonelada a 53′",
+            detail: "Unidades ligeras y cajas de 48′ y 53′ en flota propia.",
+          },
+          {
+            term: "Aduana de Monterrey",
+            detail: "Acceso directo para tus importaciones y exportaciones.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Alianza",
       title: "Tu carga, directo y sin escalas",
       lede: "Cotiza tu flete o súmate a nuestra flota como operador.",
     },
   },
 
   services: {
+    eyebrow: "Lo que movemos",
     titleMark: "Seis servicios",
     titleRest: "para que tu carga salga directo de Monterrey",
     lede: "Coordinamos fletes directos a nivel nacional con nuestra propia flota: sin transbordos, con la unidad adecuada para tu mercancía.",
@@ -120,7 +126,10 @@ const client: Client = {
     },
   },
 
-  drivers: {
+  join: {
+    nav: "Operadores",
+    cta: "Postúlate como operador",
+    eyebrow: "Maneja con nosotros",
     title: "Tu próximo viaje sale de Monterrey",
     lede: "Buscamos operadores para nuestra flota propia, en rutas constantes hacia el norte, La Laguna y el Bajío.",
     perks: [
@@ -142,6 +151,11 @@ const client: Client = {
       },
     ],
     requirements: ["Licencia federal vigente", "Experiencia en tractocamión", "Disponibilidad para viajar"],
+    form: {
+      title: "Postúlate en menos de un minuto",
+      field: "Años de experiencia",
+      submit: "Enviar postulación",
+    },
   },
 
   why: {
@@ -176,6 +190,8 @@ const client: Client = {
       { label: "Correo", value: "info@transportesdasa.com.mx" },
     ],
   },
+
+  labels: { quote: "Cotizar envío" },
 
   footerLocation: "Monterrey, Nuevo León.",
 };

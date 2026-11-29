@@ -37,39 +37,45 @@ const client: Client = {
     eyebrow: "Tijuana, Baja California — México",
     title: "Almacenaje y transporte de carga certificado CTPAT FAST",
     lede: "20 años moviendo y resguardando la mercancía de la industria maquiladora de Tijuana, las 24 horas del día.",
-    coverage: {
-      title: "Fletes nacionales e internacionales",
-      points: [
-        {
-          term: "Cruce internacional",
-          detail: "Permisos y certificación CTPAT FAST para tu carga.",
-        },
-        {
-          term: "Transporte nacional",
-          detail: "Tráileres, rabones, panel y caja seca para cada carga.",
-        },
-      ],
-    },
-    performance: {
-      title: "Tu mercancía, siempre vigilada",
-      points: [
-        {
-          term: "Rastreo satelital y CCTV",
-          detail: "Monitoreo de nuestras unidades hasta el destino final.",
-        },
-        {
-          term: "Almacenes y bodegas",
-          detail: "Renta por meses o años, bajo nuestro resguardo.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Cobertura",
+        title: "Fletes nacionales e internacionales",
+        points: [
+          {
+            term: "Cruce internacional",
+            detail: "Permisos y certificación CTPAT FAST para tu carga.",
+          },
+          {
+            term: "Transporte nacional",
+            detail: "Tráileres, rabones, panel y caja seca para cada carga.",
+          },
+        ],
+      },
+      {
+        label: "Desempeño",
+        title: "Tu mercancía, siempre vigilada",
+        points: [
+          {
+            term: "Rastreo satelital y CCTV",
+            detail: "Monitoreo de nuestras unidades hasta el destino final.",
+          },
+          {
+            term: "Almacenes y bodegas",
+            detail: "Renta por meses o años, bajo nuestro resguardo.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Alianza",
       title: "Deja de preocuparte por el traslado",
       lede: "Cotiza tu flete o tu espacio de almacén, o súmate a nuestra flotilla como operador.",
     },
   },
 
   services: {
+    eyebrow: "Lo que movemos",
     titleMark: "Seis servicios",
     titleRest: "para cuidar tu mercancía del andén a su destino",
     lede: "Transporte, almacenaje y logística con los permisos para mover tu carga dentro de México y hacia el extranjero.",
@@ -112,7 +118,10 @@ const client: Client = {
     },
   },
 
-  drivers: {
+  join: {
+    nav: "Operadores",
+    cta: "Postúlate como operador",
+    eyebrow: "Maneja con nosotros",
     title: "Maneja con una flotilla que cuida su equipo",
     lede: "Buscamos operadores para nuestras rutas nacionales e internacionales desde Tijuana.",
     perks: [
@@ -134,6 +143,11 @@ const client: Client = {
       },
     ],
     requirements: ["Licencia federal vigente", "Experiencia en tractocamión", "Tarjeta FAST (deseable)"],
+    form: {
+      title: "Postúlate en menos de un minuto",
+      field: "Años de experiencia",
+      submit: "Enviar postulación",
+    },
   },
 
   why: {
@@ -168,6 +182,8 @@ const client: Client = {
       { label: "Horario", value: "24 horas" },
     ],
   },
+
+  labels: { quote: "Cotizar envío" },
 
   footerLocation: "Tijuana, Baja California.",
 };

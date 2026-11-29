@@ -39,39 +39,45 @@ const client: Client = {
     eyebrow: "Monterrey, Nuevo León — México",
     title: "Tu carga, de Monterrey al mundo.",
     lede: "Freight forwarding aéreo, marítimo y terrestre, On-Board Courier y agencia aduanal, con una persona real del otro lado del teléfono.",
-    coverage: {
-      title: "Aire, mar y tierra con un solo equipo",
-      points: [
-        {
-          term: "Freight forwarding",
-          detail: "Importaciones y exportaciones coordinadas de origen a destino.",
-        },
-        {
-          term: "Frontera MX–US",
-          detail: "Experiencia especial en logística transfronteriza.",
-        },
-      ],
-    },
-    performance: {
-      title: "Para lo que no puede esperar",
-      points: [
-        {
-          term: "On-Board Courier 24 h",
-          detail: "Un mensajero dedicado viaja con tu envío crítico.",
-        },
-        {
-          term: "Agencia aduanal",
-          detail: "Despacho rápido, sin cargos inesperados ni demoras.",
-        },
-      ],
-    },
+    panels: [
+      {
+        label: "Cobertura",
+        title: "Aire, mar y tierra con un solo equipo",
+        points: [
+          {
+            term: "Freight forwarding",
+            detail: "Importaciones y exportaciones coordinadas de origen a destino.",
+          },
+          {
+            term: "Frontera MX–US",
+            detail: "Experiencia especial en logística transfronteriza.",
+          },
+        ],
+      },
+      {
+        label: "Desempeño",
+        title: "Para lo que no puede esperar",
+        points: [
+          {
+            term: "On-Board Courier 24 h",
+            detail: "Un mensajero dedicado viaja con tu envío crítico.",
+          },
+          {
+            term: "Agencia aduanal",
+            detail: "Despacho rápido, sin cargos inesperados ni demoras.",
+          },
+        ],
+      },
+    ],
     closing: {
+      label: "Alianza",
       title: "Cuéntanos tu envío",
       lede: "Comparte ruta, tipo de carga y urgencia. Te respondemos en horas con una cotización personalizada.",
     },
   },
 
   services: {
+    eyebrow: "Lo que movemos",
     titleMark: "Seis formas",
     titleRest: "de mover tu carga, un solo equipo que responde",
     lede: "Desde un envío urgente que sale hoy hasta tu operación completa de comercio exterior: todo lo coordina el mismo equipo en Monterrey.",
@@ -148,7 +154,6 @@ const client: Client = {
   },
 
   labels: {
-    quote: "Solicitar cotización",
     call: "Escríbenos por WhatsApp",
   },
 

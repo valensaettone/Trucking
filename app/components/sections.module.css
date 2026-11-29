@@ -32,7 +32,7 @@
   font-size: clamp(1.9rem, 4vw, 3.1rem);
   font-weight: 600;
   line-height: 1.06;
-  letter-spacing: -0.032em;
+  letter-spacing: var(--display-tracking, -0.032em);
   text-wrap: balance;
 }
 
@@ -96,7 +96,7 @@
   font-size: clamp(2rem, 4.4vw, 3.4rem);
   font-weight: 600;
   line-height: 1.04;
-  letter-spacing: -0.034em;
+  letter-spacing: var(--display-tracking, -0.034em);
   text-wrap: balance;
 }
 
@@ -357,7 +357,7 @@
   font-size: clamp(1.5rem, 2.7vw, 2.15rem);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.028em;
+  letter-spacing: var(--display-tracking, -0.028em);
   text-wrap: balance;
 }
 
@@ -419,7 +419,7 @@
  * reads as its own place. Perks on the left, the application on the right.
  * ------------------------------------------------------------------- */
 
-.drivers {
+.join {
   --accent-readable: var(--accent-on-dark);
   position: relative;
   z-index: 1;
@@ -429,7 +429,7 @@
   overflow: hidden;
 }
 
-.drivers::before {
+.join::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -441,29 +441,29 @@
   pointer-events: none;
 }
 
-.driversGrid {
+.joinGrid {
   position: relative;
   display: grid;
   gap: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.driversMain {
+.joinMain {
   display: grid;
   gap: clamp(2.25rem, 5vw, 3.5rem);
   align-content: start;
 }
 
-.driversHead {
+.joinHead {
   display: grid;
   gap: 1.25rem;
   justify-items: start;
 }
 
-.driversHead :global(.eyebrow) {
+.joinHead :global(.eyebrow) {
   color: rgba(255, 255, 255, 0.8);
 }
 
-.driversLede {
+.joinLede {
   max-width: 36rem;
   font-size: clamp(1rem, 1.35vw, 1.1875rem);
   line-height: 1.6;
@@ -590,7 +590,7 @@
 }
 
 @media (min-width: 62rem) {
-  .driversGrid {
+  .joinGrid {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     align-items: center;
   }
@@ -694,7 +694,7 @@
   font-size: clamp(2.1rem, 5.2vw, 3.9rem);
   font-weight: 600;
   line-height: 1.03;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--display-tracking, -0.035em);
   text-wrap: balance;
 }
 

@@ -1,0 +1,64 @@
+/* Reads `--p` (0 to 1, scroll progress) from the stage. */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.5vh, 1rem);
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 70% 50%, var(--accent-wash) 0%, transparent 70%),
+    var(--ink);
+}
+
+.row {
+  display: flex;
+  gap: 0.45em;
+  width: max-content;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch, normal);
+  font-size: clamp(4.5rem, 19vh, 13rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: var(--display-tracking, -0.04em);
+  white-space: nowrap;
+  /* Rows slide opposite ways; the second starts shifted so it can travel. */
+  translate: calc(var(--dir) * var(--p, 0) * 28vw + (var(--dir) - 1) * 18vw) 0;
+  will-change: translate;
+}
+
+.word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+/* A small accent square between words keeps each term apart. */
+.word::after {
+  content: "";
+  width: 0.14em;
+  height: 0.14em;
+  background: var(--accent-on-dark);
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+}
+
+.solid {
+  color: var(--accent-on-dark);
+  opacity: 0.4;
+}
+
+@media (max-width: 768px) {
+  .row {
+    font-size: clamp(3.5rem, 13vh, 7rem);
+    translate: calc(var(--dir) * var(--p, 0) * 60vw + (var(--dir) - 1) * 30vw) 0;
+  }
+  .outline {
+    -webkit-text-stroke-width: 1px;
+  }
+}

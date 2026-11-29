@@ -36,7 +36,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 type Props = { client: Client; t: Strings };
 
-export function Services({ client, t }: Props) {
+export function Services({ client }: Props) {
   const { services } = client;
   const layout = spans(services.items.length);
   const cards = services.items.map((service, i) => ({
@@ -53,7 +53,7 @@ export function Services({ client, t }: Props) {
       <div className="shell">
         <header className={styles.servicesHead}>
           <div className={styles.headMain} data-reveal="">
-            <span className="eyebrow">{t.servicesEyebrow}</span>
+            <span className="eyebrow">{services.eyebrow}</span>
             <h2 className={styles.servicesTitle}>
               {/* The highlight behind the mark is painted by the reveal, so it
                   is what the eye lands on first. */}
@@ -116,27 +116,27 @@ export function Services({ client, t }: Props) {
 }
 
 /**
- * The driver door. A truck without a driver still pays its note and its
- * insurance, so fleets that hire get a section of their own: what a driver
- * actually looks for, and a three-field application right next to it.
+ * The second door. For a fleet it is drivers (a truck without one still pays
+ * its note and its insurance), for others staff, partners or members: what
+ * that audience looks for, and a three-field sign-up right next to it.
  */
-export function Drivers({ client, t }: Props) {
-  const { drivers } = client;
-  if (!drivers) return null;
+export function Join({ client, t }: Props) {
+  const { join } = client;
+  if (!join) return null;
 
   return (
-    <section className={styles.drivers} id="drivers">
+    <section className={styles.join} id="join">
       <div className="shell">
-        <div className={styles.driversGrid}>
-          <div className={styles.driversMain}>
-            <header className={styles.driversHead} data-reveal="">
-              <span className="eyebrow">{t.driversEyebrow}</span>
-              <h2 className={styles.sectionTitle}>{drivers.title}</h2>
-              <p className={styles.driversLede}>{drivers.lede}</p>
+        <div className={styles.joinGrid}>
+          <div className={styles.joinMain}>
+            <header className={styles.joinHead} data-reveal="">
+              <span className="eyebrow">{join.eyebrow}</span>
+              <h2 className={styles.sectionTitle}>{join.title}</h2>
+              <p className={styles.joinLede}>{join.lede}</p>
             </header>
 
             <ul className={styles.perks}>
-              {drivers.perks.map((perk) => (
+              {join.perks.map((perk) => (
                 <li key={perk.term} className={styles.perk} data-reveal="">
                   <h3>{perk.term}</h3>
                   <p>{perk.detail}</p>
@@ -154,27 +154,27 @@ export function Drivers({ client, t }: Props) {
             data-reveal=""
           >
             <h3 id="apply-title" className={styles.applyTitle}>
-              {t.driversFormTitle}
+              {join.form.title}
             </h3>
             <ul className={styles.reqs}>
-              {drivers.requirements.map((req) => (
+              {join.requirements.map((req) => (
                 <li key={req}>{req}</li>
               ))}
             </ul>
             <label className={styles.field}>
-              <span>{t.driversFormName}</span>
+              <span>{t.formName}</span>
               <input type="text" name="name" autoComplete="off" />
             </label>
             <label className={styles.field}>
-              <span>{t.driversFormPhone}</span>
+              <span>{t.formPhone}</span>
               <input type="tel" name="phone" autoComplete="off" />
             </label>
             <label className={styles.field}>
-              <span>{t.driversFormExperience}</span>
-              <input type="number" name="years" min={0} inputMode="numeric" />
+              <span>{join.form.field}</span>
+              <input type="text" name="detail" autoComplete="off" />
             </label>
             <button className={styles.applyButton} type="button">
-              {t.driversFormSubmit}
+              {join.form.submit}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M5 12h13M12 5l7 7-7 7"
@@ -287,9 +287,9 @@ export function SiteFooter({ client, t }: Props) {
               <li>
                 <a href="#services">{t.navServices}</a>
               </li>
-              {client.drivers ? (
+              {client.join ? (
                 <li>
-                  <a href="#drivers">{t.navDrivers}</a>
+                  <a href="#join">{client.join.nav}</a>
                 </li>
               ) : null}
               <li>

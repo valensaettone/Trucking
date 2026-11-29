@@ -17,7 +17,7 @@ export default function SiteHeader({
 }) {
   const NAV = [
     { label: t.navServices, href: "#services" },
-    ...(client.drivers ? [{ label: t.navDrivers, href: "#drivers" }] : []),
+    ...(client.join ? [{ label: client.join.nav, href: "#join" }] : []),
     { label: `${t.why} ${client.name}`, href: "#why" },
     { label: t.navContact, href: "#contact" },
   ];

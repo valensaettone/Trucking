@@ -12,12 +12,13 @@ import RouteMap from "../components/route-map";
 import ScrollStage from "../components/scroll-stage";
 import {
   Contact,
-  Drivers,
+  Join,
   Services,
   SiteFooter,
   WhyUs,
 } from "../components/sections";
 import SiteHeader from "../components/site-header";
+import WordField from "../components/word-field";
 
 /** Only registered clients exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -79,11 +80,13 @@ export default async function ClientPage(props: PageProps<"/[slug]">) {
           backdrop={
             client.hero.media.kind === "map" ? (
               <RouteMap map={client.hero.media} />
+            ) : client.hero.media.kind === "words" ? (
+              <WordField media={client.hero.media} />
             ) : null
           }
         />
         <Services client={client} t={t} />
-        <Drivers client={client} t={t} />
+        <Join client={client} t={t} />
         <WhyUs client={client} t={t} />
         <Contact client={client} t={t} />
       </main>
