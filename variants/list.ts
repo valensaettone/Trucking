@@ -1,21 +1,12 @@
 /**
  * Which clients have design variants, and their names, without the page
- * components. `proxy.ts` and the template route read this (it stays small
+ * components. `proxy.ts` and the build check read this (it stays small
  * enough for the proxy bundle); `variants/index.ts` adds the pages.
  *
- * A client listed here has no page at its root: `/<slug>` redirects to the
- * first variant, `/<slug>/1`.
+ * Every client has its three designs here: `/<slug>` has no page and
+ * redirects to the first one, `/<slug>/1`.
  */
-
-/** The three shared designs (variants/shared), in switcher order. */
-const SHARED = [
-  { id: "1", name: "Panorama" },
-  { id: "2", name: "Cotizador" },
-  { id: "3", name: "Recorrido" },
-];
-
 export const VARIANT_LIST: Record<string, { id: string; name: string }[]> = {
-  // Hand-built for Transportes K.
   Transportes_K: [
     { id: "1", name: "Galería" },
     { id: "2", name: "Boleto" },
@@ -46,8 +37,11 @@ export const VARIANT_LIST: Record<string, { id: string; name: string }[]> = {
     { id: "2", name: "Puertos" },
     { id: "3", name: "Lista" },
   ],
-  // The shared designs (variants/shared), filled from variants/<slug>/spec.ts.
-  Reliance_Express: SHARED,
+  Reliance_Express: [
+    { id: "1", name: "Cinema" },
+    { id: "2", name: "Dispatch" },
+    { id: "3", name: "Toronto" },
+  ],
 };
 
 export const hasVariants = (slug: string) => slug in VARIANT_LIST;

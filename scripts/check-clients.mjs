@@ -28,7 +28,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "in
 
   if (!index.includes(`"./${slug}"`)) problems.push(`${file}: not registered in clients/index.ts`);
   if (!new RegExp(`^\\s+${slug}:`, "m").test(variants))
-    problems.push(`${file}: no designs in variants/list.ts (see variants/<slug>/spec.ts)`);
+    problems.push(`${file}: no designs in variants/list.ts (see variants/<slug>/)`);
   if (!src.includes(`slug: "${slug}"`)) problems.push(`${file}: slug field does not match the file name`);
   if (!/^[A-Za-z0-9]+(_[A-Za-z0-9]+)*$/.test(slug))
     problems.push(`${file}: the slug must be the company name with "_" for spaces (e.g. Transportes_DASA)`);

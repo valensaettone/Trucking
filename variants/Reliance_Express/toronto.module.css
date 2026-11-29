@@ -1,0 +1,401 @@
+/* Reliance 3 — Toronto. Daylight editorial, the city and their trailer. */
+
+.page {
+  --paper: #ffffff;
+  --stone: #f3f4f6;
+  --ink: #121418;
+  --muted: #555a63;
+  --line: #e1e3e7;
+  --gold: #fbc400;
+  --gold-ink: #8a6400;
+  --face: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.btn {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.4rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: auto;
+  height: 2.8rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.headerCta {
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.heroCopy {
+  align-self: center;
+}
+
+.kicker {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--gold);
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 1rem;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 1.4rem 0 2rem;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.heroPhoto {
+  position: relative;
+  min-height: 34rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+/* ---- Fleet --------------------------------------------------------- */
+
+.fleet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--stone);
+}
+
+.fleetPhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.fleetPhoto img {
+  object-fit: cover;
+}
+
+.fleetCopy {
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.fleetCopy p {
+  margin-top: 1rem;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+/* ---- Services ------------------------------------------------------ */
+
+.services {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin-top: 2.5rem;
+}
+
+.index > li {
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+.index h3 {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.index p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--stone);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ---- Night band ---------------------------------------------------- */
+
+.night {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(24rem, 55vh, 34rem);
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  color: #fff;
+  isolation: isolate;
+}
+
+.night > img {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(10, 12, 16, 0.85), transparent 65%);
+}
+
+.nightCopy {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.nightTitle {
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--gold);
+}
+
+.nightCopy p {
+  margin-top: 0.9rem;
+  max-width: 48ch;
+  opacity: 0.88;
+}
+
+/* ---- Why ----------------------------------------------------------- */
+
+.why {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.whyLede {
+  margin-top: 1rem;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.pillars h3 {
+  padding-top: 0.8rem;
+  border-top: 3px solid var(--gold);
+  font-weight: 800;
+}
+
+.pillars p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--stone);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.done {
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .hero,
+  .fleet,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .heroPhoto {
+    min-height: 20rem;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+  }
+
+  .logo {
+    height: 2.2rem;
+  }
+
+  .index,
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}

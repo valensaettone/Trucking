@@ -9,21 +9,20 @@ Cada prospecto tiene **tres diseños** en `/<slug>/1`, `/2` y `/3`, con un
 selector para compararlos; `/<slug>` no tiene página y redirige a `/1`. La
 home redirige a www.visual-magnet.com.
 
-Los datos viven en dos archivos:
-
 - `clients/<slug>.ts` — lo verificado de la empresa (servicios, mapa de
   rutas, contacto…) + sus logos en `public/clients/<slug>/`. El tipo `Client`
   en `lib/client.ts` documenta cada campo: leelo antes de escribir.
-- `variants/<slug>/spec.ts` — cómo se ve en los tres diseños compartidos
-  (`variants/shared/`: Panorama, claro y editorial; Cotizador, oscuro con la
-  solicitud de cotización como hero; Recorrido, el viaje de la carga con el
-  scroll): paletas, tipografía, datos clave, la pieza central, los campos del
-  cotizador y las paradas del recorrido. El tipo `Spec` en
-  `variants/shared/spec.ts` los documenta.
+- `variants/<slug>/` — sus **tres diseños hechos a mano**, cada uno a partir
+  de un objeto o vivencia distinta de su mundo, con fotos (ver 6b). No hay
+  plantilla: lo único compartido son piezas chicas en `variants/shared/`
+  (mapa de rutas `LaneMap`, formulario de vista previa `PreviewForm`).
 
-Ningún diseño asume un rubro. Si los compartidos no le quedan a la empresa
-(p. ej. Transportes K, una agencia de viajes a conciertos), se hacen tres a
-mano en `variants/<slug>/` (ver 6b).
+Ningún diseño asume un rubro. Ejemplos completos para copiar estructura (no
+estilo): `Transportes_K` (agencia de viajes a conciertos), `Lites_Logistics`
+(forwarder), `Transportes_DASA` (flota propia), `REF_Logistics` (bróker),
+`MN_Trucking` (almacenaje y frontera), `BrokerMx` (aduanas),
+`Reliance_Express` (en inglés, con su video).
+
 
 Argumento: email, dominio o nombre de la empresa (lo que el usuario pase).
 
@@ -189,25 +188,20 @@ que sobre.
 
 ## 6b. Los tres diseños
 
-Creá `variants/<slug>/spec.ts` partiendo del de una empresa parecida
-(`Transportes_DASA` para flota propia, `REF_Logistics` para un bróker sin
-ciudades, `BrokerMx` para aduanas, `Reliance_Express` en inglés) y registralo
-en `variants/list.ts` (`SHARED`) y en `SHARED_SPECS` de `variants/index.ts`.
-Solo datos del cliente: `fromClient()` copia los verificados; lo nuevo
-(datos clave, paradas, opciones del cotizador) sale de lo que la empresa dice.
+En `variants/<slug>/`: un `data.ts` con lo que comparten (datos del cliente,
+contacto, rutas de fotos) y un componente + `.module.css` por diseño. Se
+registran en `variants/list.ts` (nombres para el selector) y en `PAGES` de
+`variants/index.ts`. `check:clients` frena el build si una empresa no tiene
+sus tres.
 
-- Paletas: una por diseño, la del Panorama clara y las otras dos oscuras en
-  tonos distintos (no casi negro con un acento ácido). El color de marca va
-  en botones y una sola banda.
-- Pieza central del Panorama: `map` si nombra rutas o sedes, `image` si hay
-  una foto propia, `index` (su vocabulario) si no.
-- Cotizador: `lanes` solo si la empresa nombra rutas; si no, el campo
-  `servicio` con los títulos exactos de sus servicios hace que la lista
-  cotice servicios.
-
-Para diseños hechos a mano (como `variants/Transportes_K/`: galería,
-boleto, ruta), cada uno es un componente + `.module.css` registrado en
-`variants/list.ts` y `PAGES` de `variants/index.ts`:
+Qué salió bien en las siete empresas, para no repetir ideas entre ellas:
+un objeto del rubro como interfaz (guía de envío, boleto, letrero de
+autopista, pedimento con sellos, tablero de salidas o de despacho), una
+herramienta que arma la solicitud y la pasa al formulario (configurador de
+unidad, renta de bodega, checklist de importación, elegir puerto), un dato
+vivo (reloj de 24 h con la hora de su ciudad), su propio video avanzando con
+el scroll, y una editorial con fotos grandes. En cada empresa, uno claro, uno
+oscuro y uno de fotos, con tipografías distintas entre sí.
 
 - Las tres salen de `frontend-design`: un plan por variante (paleta,
   tipografía, layout en ASCII, qué es lo memorable) escrito como comentario
@@ -243,8 +237,10 @@ boleto, ruta), cada uno es un componente + `.module.css` registrado en
 - **Fotos con su logo.** Cuando una foto muestra una superficie lisa de su
   mundo (la caja de un tráiler, la pared de una bodega, una etiqueta, un
   contenedor), poné el logo de la empresa encima con
-  `variants/shared/branded-photo.tsx`: ubica el logo con posición, tamaño y
-  perspectiva en CSS, con un fundido para que parezca impreso. Es la forma
+  `scripts/brand-photo.mjs` (posición, ancho, inclinación de la superficie,
+  un parche para tapar letras de otra empresa y fundido "multiply" para que
+  parezca pintado); revisalo en un recorte ampliado. Ejemplos: el tráiler de
+  REF (`campos-ref`), la bodega de MN (`bodega-mn`). Es la forma
   más rápida de que el prospecto se vea a sí mismo en la página. Ajustalo
   mirando capturas hasta que la perspectiva coincida; si no coincide, no lo
   uses (un logo flotando se ve peor que ninguno).

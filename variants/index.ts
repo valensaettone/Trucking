@@ -4,7 +4,6 @@ import { VARIANT_LIST } from "./list";
 import TKGaleria from "./Transportes_K/galeria";
 import TKBoleto from "./Transportes_K/boleto";
 import TKRuta from "./Transportes_K/ruta";
-import { pagesFor } from "./shared/pages";
 import LitesGuia from "./Lites_Logistics/guia";
 import LitesSalidas from "./Lites_Logistics/salidas";
 import LitesMundo from "./Lites_Logistics/mundo";
@@ -20,11 +19,13 @@ import MnFrontera from "./MN_Trucking/frontera";
 import BmxPedimento from "./BrokerMx/pedimento";
 import BmxPuertos from "./BrokerMx/puertos";
 import BmxLista from "./BrokerMx/lista";
-import reliance from "./Reliance_Express/spec";
+import RelCinema from "./Reliance_Express/cinema";
+import RelDispatch from "./Reliance_Express/dispatch";
+import RelToronto from "./Reliance_Express/toronto";
 
 /**
- * Alternative designs of a client's proposal, each one built for that company
- * alone rather than filled into the shared template. They live at
+ * The three designs of each client's proposal, each one built for that
+ * company alone (variants/<slug>/), sharing only small parts (variants/shared). They live at
  * `/<slug>/<n>`, a switcher on each lets the prospect compare them, and the
  * client's root `/<slug>` redirects to the first one (see `list.ts`).
  */
@@ -35,9 +36,6 @@ export type Variant = {
   name: string;
   Page: ComponentType;
 };
-
-/** The shared designs for every company that uses them, by spec. */
-const SHARED_SPECS = [reliance];
 
 /** Page component per `<slug>/<id>`, for every entry in `VARIANT_LIST`. */
 const PAGES: Record<string, ComponentType> = {
@@ -59,9 +57,9 @@ const PAGES: Record<string, ComponentType> = {
   "BrokerMx/1": BmxPedimento,
   "BrokerMx/2": BmxPuertos,
   "BrokerMx/3": BmxLista,
-  ...Object.fromEntries(
-    SHARED_SPECS.flatMap((spec) => pagesFor(spec).map((Page, i) => [`${spec.slug}/${i + 1}`, Page])),
-  ),
+  "Reliance_Express/1": RelCinema,
+  "Reliance_Express/2": RelDispatch,
+  "Reliance_Express/3": RelToronto,
 };
 
 export const VARIANTS: Record<string, Variant[]> = Object.fromEntries(

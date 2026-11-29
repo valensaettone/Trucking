@@ -17,12 +17,11 @@ corrige mayúsculas).
 - `clients/<slug>.ts` — lo verificado de la empresa (tipo en
   `lib/client.ts`), registrado en `clients/index.ts`. Logos e íconos en
   `public/clients/<slug>/`, generados desde `assets/clients/<slug>/logo.*`.
-- `variants/shared/` — los tres diseños compartidos: Panorama (claro,
-  editorial, con mapa de rutas, foto o vocabulario), Cotizador (oscuro, la
-  solicitud de cotización como hero) y Recorrido (el viaje de la carga con el
-  scroll). Cada empresa los llena con `variants/<slug>/spec.ts`.
-- `variants/Transportes_K/` — tres diseños hechos a mano (galería, boleto,
-  ruta), con fotos de Wikimedia Commons acreditadas.
+- `variants/<slug>/` — los tres diseños de cada empresa, hechos a mano, con
+  sus fotos en `public/clients/<slug>/photos/` (Unsplash, Wikimedia Commons o
+  de su web) y el logo pintado sobre alguna con `scripts/brand-photo.mjs`.
+- `variants/shared/` — piezas chicas compartidas: `LaneMap` (rutas en un
+  mapa real, proyectado al compilar), `PreviewForm`, `BrandedPhoto`.
 - `variants/list.ts` / `variants/index.ts` — qué variantes tiene cada
   empresa y con qué páginas; `app/[slug]/[variant]` las publica.
 
