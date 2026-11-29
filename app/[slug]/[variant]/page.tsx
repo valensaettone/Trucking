@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getClient } from "@/clients";
 import { stringsFor } from "@/lib/i18n";
 import { VARIANTS, getVariant } from "@/variants";
+import { VARIANT_LIST } from "@/variants/list";
 
 import PreviewBadge from "../../components/preview-badge";
 import VariantSwitch from "../../components/variant-switch";
@@ -43,7 +44,7 @@ export default async function VariantPage(props: PageProps<"/[slug]/[variant]">)
     <div lang={client.lang}>
       <v.Page />
       <PreviewBadge t={stringsFor(client)} />
-      <VariantSwitch slug={slug} current={v.id} variants={VARIANTS[slug]} />
+      <VariantSwitch slug={slug} current={v.id} variants={VARIANT_LIST[slug]} />
     </div>
   );
 }

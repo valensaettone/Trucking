@@ -44,6 +44,85 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---- Hint: a bubble that rises out of the switch ------------------- */
+
+.hint {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.7rem);
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: min(17rem, calc(100vw - 2rem));
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #070c13;
+  box-shadow: 0 0.75rem 2rem rgba(7, 12, 19, 0.3);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.96);
+  transform-origin: 85% 100%;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* Tail pointing down at the switch. */
+.hint::after {
+  content: "";
+  position: absolute;
+  right: 1.4rem;
+  bottom: -0.35rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: inherit;
+  border-radius: 0 0 0.15rem 0;
+  transform: rotate(45deg);
+}
+
+.switch[data-hint] .hint {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.hintTitle {
+  font-weight: 600;
+}
+
+.hintText {
+  color: #4b5260;
+  text-decoration: underline 1px rgba(7, 12, 19, 0.25);
+  text-underline-offset: 0.2em;
+}
+
+/* While the hint is up, the other variants pulse once in a while. */
+.switch[data-hint] .item:not([aria-current="page"]) {
+  animation: pulse 1.6s ease-in-out 2;
+}
+
+@keyframes pulse {
+  50% {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
+
+  .switch[data-hint] .item:not([aria-current="page"]) {
+    animation: none;
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
 /* Phones: the preview badge takes the bottom row, so this stacks above it
    and keeps to the numbers. */
 @media (max-width: 40rem) {
