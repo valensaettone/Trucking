@@ -1,0 +1,432 @@
+/* MN 1 — 24 horas. Night navy, a live 24-hour dial, their red. */
+
+.page {
+  --night: #0c1626;
+  --night-2: #122035;
+  --ink: #eef2f7;
+  --muted: rgba(238, 242, 247, 0.7);
+  --line: rgba(238, 242, 247, 0.14);
+  --red: #ff0613;
+  --red-soft: #ff5a63;
+  --blue: #2340d9;
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --num: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-display: var(--sans);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--red-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.btn {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline 1.5px var(--red);
+  text-underline-offset: 0.3em;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: auto;
+  height: 3rem;
+}
+
+.phone {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Hero: the dial ------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.clock {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.dialWrap {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.dial {
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+}
+
+.tick {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.tickNow {
+  stroke: var(--red);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tickNow {
+    animation: glow 2s ease-in-out infinite;
+  }
+}
+
+@keyframes glow {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.dialLabel {
+  fill: var(--muted);
+  font-family: var(--num);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.time {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  grid-auto-flow: column;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-family: var(--num);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 7vw, 5.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sec {
+  font-size: 0.4em;
+  color: var(--red-soft);
+}
+
+.zone {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.title {
+  font-weight: 600;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 1.2rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.heroPhoto {
+  position: relative;
+  align-self: stretch;
+  min-height: 30rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+/* ---- Services ------------------------------------------------------ */
+
+.services {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--night-2);
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.serviceGrid li {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.serviceGrid h3 {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.serviceGrid p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Band ---------------------------------------------------------- */
+
+.band {
+  padding: clamp(3.5rem, 7vw, 5rem) var(--gutter);
+  background: var(--red);
+  color: #fff;
+}
+
+.bandInner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.bandBig {
+  font-family: var(--num);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 0.85;
+}
+
+.bandTitle {
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.bandInner p:not(.bandBig) {
+  margin-top: 0.6rem;
+  max-width: 52ch;
+}
+
+/* ---- Join ---------------------------------------------------------- */
+
+.join {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.joinLede {
+  margin-top: 1rem;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.perks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.perks h3 {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--red);
+  font-weight: 600;
+}
+
+.perks p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--night-2);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.details dd a {
+  font-family: var(--num);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--night);
+  color: var(--ink);
+  font: inherit;
+}
+
+.done {
+  color: var(--red-soft);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .heroPhoto {
+    display: none;
+  }
+
+  .serviceGrid,
+  .perks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero,
+  .bandInner {
+    grid-template-columns: 1fr;
+  }
+
+  .dial {
+    max-width: 17rem;
+  }
+
+  .serviceGrid,
+  .perks {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    height: 2.4rem;
+  }
+}

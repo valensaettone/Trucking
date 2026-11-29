@@ -36,8 +36,12 @@ export const VARIANT_LIST: Record<string, { id: string; name: string }[]> = {
     { id: "2", name: "Red" },
     { id: "3", name: "Nombre" },
   ],
+  MN_Trucking: [
+    { id: "1", name: "24 horas" },
+    { id: "2", name: "Bodega" },
+    { id: "3", name: "Frontera" },
+  ],
   // The shared designs (variants/shared), filled from variants/<slug>/spec.ts.
-  MN_Trucking: SHARED,
   BrokerMx: SHARED,
   Reliance_Express: SHARED,
 };

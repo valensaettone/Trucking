@@ -1,0 +1,467 @@
+/* MN 2 — Bodega. Daylight, their warehouse, the headline on the sky. */
+
+.page {
+  --paper: #ffffff;
+  --sky: #5aa0d6;
+  --concrete: #eef1f4;
+  --ink: #14161a;
+  --muted: #555a62;
+  --line: #dde1e6;
+  --red: #e3000f;
+  --red-ink: #c8000d;
+  --head: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--head);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--red-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.btn {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.4rem;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 62rem);
+  color: #fff;
+  isolation: isolate;
+}
+
+.heroPhoto {
+  z-index: -1;
+  object-fit: cover;
+  object-position: 50% 6%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 55%;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(16, 52, 88, 0.55), transparent);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.2rem var(--gutter);
+}
+
+.logoPlate {
+  display: inline-flex;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.logo {
+  width: auto;
+  height: 2.6rem;
+}
+
+.phone {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(20, 22, 26, 0.75);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.heroCopy {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vh, 4rem) var(--gutter) 0;
+}
+
+.title {
+  max-width: 24ch;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 5.6vw, 5rem);
+  line-height: 0.92;
+  text-shadow: 0 0.05em 0.6em rgba(20, 60, 100, 0.35);
+}
+
+.lede {
+  margin-top: 1rem;
+  max-width: 38ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(20, 60, 100, 0.4);
+}
+
+/* ---- Request ------------------------------------------------------- */
+
+.request {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(-6rem, -8vw, -3rem);
+  padding: 0 var(--gutter);
+}
+
+.requestInner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: 0 1.5rem 4rem rgba(20, 22, 26, 0.16);
+}
+
+.requestLede {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.25rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.group legend,
+.groupLabel {
+  display: block;
+  margin-bottom: 0.45rem;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--concrete);
+}
+
+.toggle button {
+  padding: 0.6rem 1rem;
+  border-radius: 0.35rem;
+  font-weight: 600;
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stepper button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--concrete);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  min-width: 7rem;
+  text-align: center;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.9rem;
+}
+
+.pickup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pickup input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--red);
+}
+
+/* ---- Safe ---------------------------------------------------------- */
+
+.safe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.safePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+.safePhoto img {
+  object-fit: cover;
+}
+
+.safeList {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.safeList li {
+  padding-left: 1rem;
+  border-left: 3px solid var(--red);
+}
+
+.safeList h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.safeList p {
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+
+/* ---- Transport ----------------------------------------------------- */
+
+.transport {
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter);
+  background: var(--concrete);
+}
+
+.transportList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.transportList li {
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.transportList h3 {
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.transportList p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 1rem;
+  background: var(--concrete);
+}
+
+.summary {
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--red);
+  background: #fff;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.done {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .builder {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .safe,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .transportList {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    min-height: 34rem;
+  }
+
+  /* On a phone the photo sits below the headline instead of behind it. */
+  .hero {
+    min-height: 0;
+    color: var(--ink);
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .heroPhoto {
+    position: relative !important;
+    order: 3;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+
+  .heroCopy {
+    padding-bottom: 1.5rem;
+  }
+
+  .title {
+    text-shadow: none;
+  }
+
+  .request {
+    margin-top: -3rem;
+  }
+
+  .builder {
+    grid-template-columns: 1fr;
+  }
+
+  .transportList {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    height: 2.1rem;
+  }
+}
