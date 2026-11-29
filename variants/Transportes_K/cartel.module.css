@@ -1,0 +1,582 @@
+/* Variante 1 — Cartel. Screen print on red stock: two inks, no shadows,
+   no rounded corners. See the plan in cartel.tsx. */
+
+.page {
+  --red: #e31d1a;
+  --red-deep: #9c0e0c; /* the misregistered second pass */
+  --ink: #000000;
+  --white: #ffffff;
+  --display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--display);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--ink);
+  border-radius: 0;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem var(--gutter);
+}
+
+.logo {
+  width: clamp(9.5rem, 16vw, 13rem);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav a {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ---- Hero: the poster ------------------------------------------------ */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  padding: 6.5rem var(--gutter) 4.5rem;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Halftone dots fading in from two corners, as on a printed poster. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0 0, var(--red-deep) 1.6px, transparent 2px) 0 0 / 14px 14px;
+  mask-image: radial-gradient(ellipse 55% 45% at 0% 100%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 100% 0%, #000 10%, transparent 70%);
+  opacity: 0.8;
+}
+
+.presents {
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+}
+
+.title {
+  max-width: 14ch;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--ink);
+  /* Second pass of ink, a hair off register. */
+  text-shadow: 0.045em 0.035em 0 var(--red-deep);
+}
+
+.lineup {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 68rem;
+}
+
+.tier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.4em;
+  font-family: var(--display);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.tier[data-tier="1"] {
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+}
+
+.tier[data-tier="2"] {
+  font-size: clamp(1.4rem, 3vw, 2.35rem);
+}
+
+.tier[data-tier="3"] {
+  font-size: clamp(1.1rem, 2.1vw, 1.65rem);
+}
+
+.act {
+  white-space: nowrap;
+}
+
+.star {
+  margin-right: 0.4em;
+  color: var(--ink);
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+}
+
+.heroFoot {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: center;
+  margin-top: 0.5rem;
+}
+
+.departs {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btnInk,
+.btnLine,
+.btnRed,
+.submit {
+  display: inline-block;
+  padding: 0.95rem 1.5rem;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: transform 0.15s ease;
+}
+
+.btnInk:active,
+.btnLine:active,
+.btnRed:active,
+.submit:active {
+  transform: translateY(2px);
+}
+
+.btnInk {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--white);
+}
+
+.btnLine {
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+.btnRed {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Rating sticker slapped on the corner of the poster. */
+.sticker {
+  position: absolute;
+  right: clamp(1rem, 6vw, 6rem);
+  top: clamp(6.5rem, 16vh, 9.5rem);
+  display: grid;
+  place-content: center;
+  width: 8.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  padding: 1rem;
+  transform: rotate(-12deg);
+}
+
+.stickerBig {
+  font-family: var(--display);
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+/* One orchestrated moment: the line-up is stamped in, tier by tier. */
+@media (prefers-reduced-motion: no-preference) {
+  .title,
+  .tier,
+  .sticker {
+    animation: stamp 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+
+  .tier[data-tier="1"] {
+    animation-delay: 0.25s;
+  }
+  .tier[data-tier="2"] {
+    animation-delay: 0.4s;
+  }
+  .tier[data-tier="3"] {
+    animation-delay: 0.55s;
+  }
+  .sticker {
+    animation-name: slap;
+    animation-delay: 0.9s;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(1.6);
+  }
+}
+
+/* ---- Steps: black stock ---------------------------------------------- */
+
+.steps,
+.contact {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.steps {
+  padding: clamp(4rem, 10vw, 7.5rem) var(--gutter);
+}
+
+.h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.stepList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 3px solid var(--red);
+}
+
+.step {
+  padding: 1.75rem 1.5rem 0 0;
+}
+
+.step + .step {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stepNum {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  line-height: 0.9;
+  color: var(--red);
+}
+
+.step h3 {
+  margin-top: 1rem;
+  font-family: var(--body);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.step p {
+  margin-top: 0.5rem;
+  max-width: 28ch;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* ---- Double bill: two departures ------------------------------------- */
+
+.bill {
+  padding: clamp(4rem, 10vw, 7.5rem) var(--gutter);
+}
+
+.billTitle {
+  font-family: var(--body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.billGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 2rem;
+  border-block: 3px solid var(--ink);
+}
+
+.billCity {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.billCity + .billCity {
+  border-left: 3px solid var(--ink);
+}
+
+.city {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 5.4vw, 5.25rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.billCity p:not(.city) {
+  margin: 1rem auto 0;
+  max-width: 30ch;
+}
+
+/* ---- Request: white stock -------------------------------------------- */
+
+.request {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 2rem 4rem;
+  padding: clamp(4rem, 10vw, 7rem) var(--gutter);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.requestTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5.75rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.requestBody {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  font-size: 1.15rem;
+}
+
+/* ---- Contact: black stock -------------------------------------------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  padding: clamp(4rem, 10vw, 7.5rem) var(--gutter);
+}
+
+.lede {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.details {
+  display: grid;
+  gap: 1.1rem;
+  margin: 2.25rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.details a {
+  text-decoration: underline 1px rgba(255, 255, 255, 0.4);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--red);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.85rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.field input::placeholder {
+  color: #6b6b6b;
+}
+
+.submit {
+  justify-self: start;
+  margin-top: 0.4rem;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--white);
+}
+
+.done {
+  font-weight: 600;
+}
+
+/* ---- Footer ---------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.footLogo {
+  width: 10rem;
+  height: auto;
+}
+
+/* ---- Small screens ---------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .nav {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+  }
+
+  .stepList {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .step:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .step:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 1.75rem;
+  }
+
+  .request,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .sticker {
+    position: static;
+    transform: rotate(-6deg);
+    width: 7.25rem;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .headerCta {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .stepList {
+    grid-template-columns: 1fr;
+  }
+
+  .step,
+  .step + .step {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+  }
+
+  .step + .step {
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .billGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .billCity + .billCity {
+    border-left: 0;
+    border-top: 3px solid var(--ink);
+  }
+
+  /* A wrapped line would start with a star: one act per line instead. */
+  .tier {
+    flex-direction: column;
+  }
+
+  .star {
+    display: none;
+  }
+}

@@ -29,6 +29,10 @@ con empresas de transporte, pero nada en las páginas asume un rubro.
 - `lib/i18n.ts` — textos fijos neutros en `es` y `en`; cada cliente los
   ajusta con `labels`.
 
+- `variants/<slug>/` — diseños alternativos hechos a medida para una
+  empresa, en `/<slug>/1`, `/2` y `/3` (registrados en
+  `variants/index.ts`). Hoy: Transportes K.
+
 ## Nuevo cliente
 
 En Claude Code: `/nueva-propuesta <email | dominio | empresa>`

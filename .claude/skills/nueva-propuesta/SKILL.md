@@ -177,6 +177,28 @@ color, sin scroll horizontal, menú móvil, y que `/` redirija a
 visual-magnet.com. Como pide `frontend-design`: mirá el resultado y sacá lo
 que sobre.
 
+## 6b. Variantes de diseño (`/<slug>/1`, `/2`, `/3`)
+
+Además de la página del template, cada empresa puede tener tres diseños
+hechos solo para ella, para que elija. Viven en `variants/<slug>/`: un
+`data.ts` con los datos verificados que comparten y un componente +
+`.module.css` por variante, registrados en `variants/index.ts`. La ruta
+`app/[slug]/[variant]` los publica y suma un selector 1-2-3 abajo a la
+derecha. Ejemplo completo: `variants/Transportes_K/` (cartel, boleto, ruta).
+
+- Las tres salen de `frontend-design`: un plan por variante (paleta,
+  tipografía, layout en ASCII, qué es lo memorable) escrito como comentario
+  arriba del componente, revisado contra los defaults genéricos antes de
+  codear.
+- Cada una parte de **un objeto o vivencia distinta del mundo del cliente**
+  (en TK: el cartel de un concierto, el boleto, el viaje de noche), no de
+  cambiar colores sobre la misma estructura. Distinta paleta, tipografía,
+  layout y un solo momento de movimiento.
+- Mismos datos reales en las tres: nada de fechas, precios ni artistas que
+  la empresa no publicó. Los formularios no envían: muestran qué pasaría.
+- Responsive desde 375 px, foco visible, `prefers-reduced-motion`.
+- Verificá cada una en escritorio y móvil con capturas, como en el paso 6.
+
 ## 7. Publicar
 
 Se trabaja en `main`: cada push a `main` despliega. Hacé commit de

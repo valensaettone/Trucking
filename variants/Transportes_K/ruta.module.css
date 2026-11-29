@@ -1,0 +1,587 @@
+/* Variante 3 — Ruta. One sky from dusk to night, crossed by the road.
+   See the plan in ruta.tsx. */
+
+.page {
+  --dusk-1: #f6a55c;
+  --dusk-2: #e2637c;
+  --dusk-3: #a8467f;
+  --dusk-4: #4a2a7a;
+  --night-1: #191a52;
+  --night-2: #0c0f33;
+  --night-3: #080a24;
+  --plum: #2a1036;
+  --lamp: #ffd27a;
+  --red: #e31d1a;
+  --white: #ffffff;
+  --muted: rgba(255, 255, 255, 0.74);
+  --serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--serif);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+
+  background: var(--night-3);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page ::selection {
+  background: var(--lamp);
+  color: var(--plum);
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.4rem var(--gutter);
+  color: var(--plum);
+}
+
+.logo {
+  width: clamp(9.5rem, 15vw, 12.5rem);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.headerCta {
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--plum);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---- Hero: sunset -------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 7rem var(--gutter) 6rem;
+  background: linear-gradient(180deg, var(--dusk-1) 0%, var(--dusk-2) 55%, var(--dusk-3) 100%);
+  color: var(--plum);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The sun going down behind the horizon (the hero's bottom edge). */
+.sun {
+  position: absolute;
+  right: 8%;
+  bottom: -14vmin;
+  z-index: -1;
+  width: clamp(16rem, 42vmin, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff1c2, var(--lamp) 55%, #ffb067);
+  box-shadow: 0 0 8rem 2rem rgba(255, 210, 122, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun {
+    animation: set 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes set {
+  from {
+    transform: translateY(-22%);
+  }
+}
+
+.heroCopy {
+  max-width: 46rem;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+}
+
+.lede {
+  margin-top: 1.75rem;
+  max-width: 36ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.btn,
+.submit {
+  display: inline-block;
+  padding: 1rem 1.6rem;
+  border-radius: 999px;
+  background: var(--plum);
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.15s ease;
+}
+
+.btn:hover,
+.submit:hover {
+  transform: translateY(-2px);
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---- The route ----------------------------------------------------- */
+
+.route {
+  --km-col: 7rem;
+  --track-col: 4rem;
+  --track-x: calc(var(--gutter) + var(--km-col) + var(--track-col) / 2);
+  position: relative;
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+  background: linear-gradient(
+    180deg,
+    var(--dusk-3) 0%,
+    var(--dusk-4) 30%,
+    var(--night-1) 65%,
+    var(--night-2) 100%
+  );
+}
+
+/* Road centre line. */
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--track-x);
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0 14px,
+    transparent 14px 26px
+  );
+}
+
+/* The bus's light, carried down the road as you scroll. */
+.light {
+  position: sticky;
+  top: 55vh;
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: calc(-0.55rem + 1px);
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow:
+    0 0 0 6px rgba(255, 210, 122, 0.25),
+    0 0 2.5rem 0.75rem rgba(255, 210, 122, 0.55);
+}
+
+.stops {
+  display: grid;
+  gap: clamp(4.5rem, 12vh, 8rem);
+  max-width: 62rem;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--km-col) var(--track-col) minmax(0, 1fr);
+}
+
+/* Town marker on the road. */
+.stop::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: calc(var(--km-col) + var(--track-col) / 2 - 0.5rem);
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: var(--dusk-4);
+}
+
+.stop[data-road]::before {
+  display: none;
+}
+
+.km {
+  padding-top: 0.2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.stopBody {
+  grid-column: 3;
+}
+
+.place {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--lamp);
+}
+
+.stopTitle {
+  margin-top: 0.4rem;
+  font-family: var(--serif);
+  font-weight: 520;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 120;
+}
+
+.stop[data-road] .stopTitle {
+  font-style: italic;
+}
+
+.stopText {
+  margin-top: 1rem;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.venues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.venues li {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+/* ---- Night --------------------------------------------------------- */
+
+.night,
+.contact {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Stars come out once the road reaches the city. */
+.night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 74%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 56%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 82%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 88%, #fff 50%, transparent 51%);
+  background-size: 34rem 26rem;
+  opacity: 0.6;
+}
+
+.night {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem 5rem;
+  align-items: end;
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter);
+  background: var(--night-2);
+}
+
+.nightTitle {
+  font-family: var(--serif);
+  font-weight: 520;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.scoreBig {
+  font-family: var(--serif);
+  font-size: clamp(4.5rem, 9vw, 7rem);
+  line-height: 0.9;
+  color: var(--lamp);
+  font-variation-settings: "opsz" 144;
+}
+
+.ask {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem 5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.askTitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.ask p:not(.askTitle) {
+  color: var(--muted);
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+  background: var(--night-3);
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-weight: 520;
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+}
+
+.contactLede {
+  margin-top: 1.25rem;
+  max-width: 40ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1.1rem;
+  margin: 2.25rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.details a {
+  text-decoration: underline 1px rgba(255, 255, 255, 0.4);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.15rem;
+  align-content: start;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0;
+  border: 0;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--lamp);
+  box-shadow: 0 1.5px 0 var(--lamp);
+}
+
+.field input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.choice input {
+  accent-color: var(--lamp);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.submit {
+  justify-self: start;
+  margin-top: 0.6rem;
+  background: var(--lamp);
+  color: var(--plum);
+}
+
+.done {
+  color: var(--lamp);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--night-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footLogo {
+  width: 10rem;
+  height: auto;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 52rem) {
+  .night,
+  .ask,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .hero {
+    align-items: flex-start;
+    padding-top: 8rem;
+  }
+
+  .sun {
+    right: -10%;
+    bottom: -8vmin;
+  }
+
+  /* The road runs down the left edge; the distance sits over the town. */
+  .route {
+    --km-col: 0rem;
+    --track-col: 2.5rem;
+  }
+
+  .stop {
+    grid-template-columns: var(--track-col) minmax(0, 1fr);
+  }
+
+  .stop::before {
+    left: calc(var(--track-col) / 2 - 0.5rem);
+  }
+
+  .km {
+    grid-column: 2;
+    text-align: left;
+    padding-top: 0;
+  }
+
+  .km:empty {
+    display: none;
+  }
+
+  .stopBody {
+    grid-column: 2;
+  }
+}

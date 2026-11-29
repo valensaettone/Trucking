@@ -1,0 +1,62 @@
+.switch {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(7, 12, 19, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 0.75rem;
+}
+
+.label {
+  padding-inline: 0.55rem 0.2rem;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: background 0.2s ease;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.item[aria-current="page"] {
+  background: #fff;
+  color: #070c13;
+  font-weight: 600;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phones: the preview badge takes the bottom row, so this stacks above it
+   and keeps to the numbers. */
+@media (max-width: 40rem) {
+  .switch {
+    bottom: 3.6rem;
+  }
+
+  .label,
+  .name {
+    display: none;
+  }
+
+  .item {
+    padding: 0.35rem 0.65rem;
+  }
+}

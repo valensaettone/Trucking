@@ -1,4 +1,5 @@
 import {
+  Anton,
   Archivo,
   Barlow_Condensed,
   Bricolage_Grotesque,
@@ -16,6 +17,14 @@ import {
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+// Variant-only face (see `variants/`).
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+});
+
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
@@ -31,6 +40,7 @@ const barlow = Barlow_Condensed({
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["wdth", "opsz"],
   preload: false,
 });
 const cormorant = Cormorant_Garamond({
@@ -46,6 +56,6 @@ const fraunces = Fraunces({
   preload: false,
 });
 
-export const fontVariables = [geist, geistMono, archivo, barlow, bricolage, cormorant, fraunces]
+export const fontVariables = [geist, geistMono, anton, archivo, barlow, bricolage, cormorant, fraunces]
   .map((f) => f.variable)
   .join(" ");
