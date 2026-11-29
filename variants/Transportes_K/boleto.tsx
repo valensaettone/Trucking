@@ -229,11 +229,20 @@ export default function Boleto() {
                     onClick={() => pick(v.name)}
                     aria-pressed={active}
                   >
+                    <Image
+                      className={s.stubPhoto}
+                      src={`/clients/Transportes_K/venues/${v.photo}.webp`}
+                      alt={v.alt}
+                      fill
+                      sizes={i === 0 ? "(max-width: 60rem) 100vw, 50vw" : "(max-width: 60rem) 50vw, 25vw"}
+                    />
                     <span className={s.stubTop}>
-                      <span>{v.place}</span>
-                      <span>{v.kind === "festival" ? "Festival" : "Recinto"}</span>
+                      {v.kind === "festival" && <span className={s.tag}>Festival</span>}
                     </span>
-                    <span className={s.stubName}>{v.name}</span>
+                    <span className={s.stubText}>
+                      <span className={s.stubName}>{v.name}</span>
+                      <span className={s.stubPlace}>{v.place}</span>
+                    </span>
                     <span className={s.stubFoot}>
                       {active ? "En tu boleto ✓" : "Elegir este viaje"}
                     </span>
@@ -243,14 +252,18 @@ export default function Boleto() {
             })}
             <li className={s.stubItem} data-kind="other">
               <button type="button" className={s.stubCard} onClick={askOther}>
-                <span className={s.stubTop}>
-                  <span>¿No lo ves aquí?</span>
+                <span className={s.stubTop} />
+                <span className={s.stubText}>
+                  <span className={s.stubPlace}>¿No lo ves aquí?</span>
+                  <span className={s.stubName}>Pide tu evento</span>
                 </span>
-                <span className={s.stubName}>Pide tu evento</span>
                 <span className={s.stubFoot}>Escríbenos cuál</span>
               </button>
             </li>
           </ul>
+          <p className={s.credits}>
+            Fotos de Wikimedia Commons: {VENUES.map((v) => v.credit).join("; ")}.
+          </p>
         </section>
 
         <section className={s.band} aria-label="Por qué viajar con Transportes K">

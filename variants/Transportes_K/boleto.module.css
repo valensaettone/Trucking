@@ -391,6 +391,7 @@
 .stubs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(15rem, auto);
   gap: 1rem;
   margin-top: 3rem;
 }
@@ -400,69 +401,80 @@
   grid-row: span 2;
 }
 
-/* Each stub is a small ticket: paper stock, notches where the foot tears
-   off, the venue set large. Stock colour carries the kind of event. */
+/* Each stub is a small ticket printed over a photo of the venue: one style
+   for all of them, so the photos carry the variety. Notches mark where the
+   foot tears off; the brand red only marks the stub on your ticket. */
 .stubCard {
-  --stock: var(--paper);
-  --ink: var(--night);
-  --soft: #5f5480;
   --notch: 0.7rem;
+  --foot: 3.1rem;
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr auto;
   width: 100%;
   height: 100%;
-  min-height: 12.5rem;
   border-radius: 0.8rem;
-  background: var(--stock);
-  color: var(--ink);
+  overflow: hidden;
+  background: var(--night-2);
+  color: var(--paper);
   text-align: left;
   mask:
-    radial-gradient(circle var(--notch) at 0 calc(100% - 3.1rem), #0000 98%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle var(--notch) at 100% calc(100% - 3.1rem), #0000 98%, #000) right / 51% 100% no-repeat;
-  transition: transform 0.2s var(--ease-out, ease);
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--foot)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--foot)), #0000 98%, #000) right / 51% 100% no-repeat;
 }
 
-.stubCard:hover {
-  transform: translateY(-4px);
+.stubPhoto {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out, ease);
 }
 
-.stubItem[data-kind="festival"] .stubCard {
-  --stock: var(--amber);
-  --soft: #6b4a00;
+.stubCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 10, 42, 0.05) 0%,
+    rgba(18, 10, 42, 0.25) 45%,
+    rgba(18, 10, 42, 0.92) 100%
+  );
 }
 
-.stubItem[data-featured] .stubCard {
-  --stock: var(--red);
-  --ink: var(--paper);
-  --soft: rgba(255, 255, 255, 0.8);
-}
-
-.stubItem[data-kind="other"] .stubCard {
-  --stock: transparent;
-  --ink: var(--paper);
-  --soft: var(--muted);
-  border: 1.5px dashed rgba(255, 255, 255, 0.4);
-  mask: none;
+.stubCard:hover .stubPhoto {
+  transform: scale(1.05);
 }
 
 .stubTop {
   display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1rem 1.15rem 0;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--soft);
+  justify-content: flex-end;
+  padding: 0.9rem 0.9rem 0;
+}
+
+.tag {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--night);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.stubText {
+  align-self: end;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.15rem 1rem;
 }
 
 .stubName {
-  align-self: end;
-  padding: 1.25rem 1.15rem 1rem;
   font-weight: 800;
-  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
   font-variation-settings: "wdth" 85;
+  text-wrap: balance;
 }
 
 .stubItem[data-featured] .stubName {
@@ -471,23 +483,52 @@
   letter-spacing: -0.035em;
 }
 
+.stubPlace {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .stubFoot {
   display: flex;
   align-items: center;
-  height: 3.1rem;
+  height: var(--foot);
   padding: 0 1.15rem;
-  border-top: 1.5px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(18, 10, 42, 0.92);
   font-size: 0.9rem;
   font-weight: 700;
+  transition: background 0.2s ease;
 }
 
-.stubItem[data-active] .stubCard {
-  outline: 3px solid var(--amber);
-  outline-offset: 4px;
+.stubCard:hover .stubFoot {
+  background: rgba(38, 22, 81, 0.98);
 }
 
-.stubItem[data-kind="festival"][data-active] .stubCard {
-  outline-color: var(--paper);
+.stubItem[data-active] .stubFoot {
+  background: var(--red);
+}
+
+.stubItem[data-kind="other"] .stubCard {
+  background: transparent;
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  mask: none;
+}
+
+.stubItem[data-kind="other"] .stubCard::after {
+  display: none;
+}
+
+.stubItem[data-kind="other"] .stubFoot {
+  background: transparent;
+  color: var(--amber);
+}
+
+.credits {
+  margin-top: 1.5rem;
+  max-width: 70rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 /* ---- Perforated band ----------------------------------------------- */
@@ -706,10 +747,7 @@
 
   .stubItem[data-featured] {
     grid-row: auto;
-  }
-
-  .stubItem[data-featured] .stubCard {
-    min-height: 15rem;
+    min-height: 17rem;
   }
 }
 
@@ -762,16 +800,13 @@
     grid-template-columns: 1fr;
   }
 
-  /* Narrow stubs: place over kind instead of side by side. */
-  .stubTop {
-    flex-direction: column;
-    gap: 0;
-    padding: 0.85rem 0.9rem 0;
-    font-size: 0.78rem;
+  .stubs {
+    grid-auto-rows: minmax(13rem, auto);
+    gap: 0.75rem;
   }
 
-  .stubName {
-    padding: 1rem 0.9rem 0.85rem;
+  .stubText {
+    padding: 0.85rem 0.9rem;
   }
 
   .stubFoot {
