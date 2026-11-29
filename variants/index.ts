@@ -11,7 +11,9 @@ import LitesMundo from "./Lites_Logistics/mundo";
 import DasaFlota from "./Transportes_DASA/flota";
 import DasaCarretera from "./Transportes_DASA/carretera";
 import DasaPlanta from "./Transportes_DASA/planta";
-import ref from "./REF_Logistics/spec";
+import RefControl from "./REF_Logistics/control";
+import RefRed from "./REF_Logistics/red";
+import RefNombre from "./REF_Logistics/nombre";
 import mn from "./MN_Trucking/spec";
 import brokermx from "./BrokerMx/spec";
 import reliance from "./Reliance_Express/spec";
@@ -31,7 +33,7 @@ export type Variant = {
 };
 
 /** The shared designs for every company that uses them, by spec. */
-const SHARED_SPECS = [ref, mn, brokermx, reliance];
+const SHARED_SPECS = [mn, brokermx, reliance];
 
 /** Page component per `<slug>/<id>`, for every entry in `VARIANT_LIST`. */
 const PAGES: Record<string, ComponentType> = {
@@ -44,6 +46,9 @@ const PAGES: Record<string, ComponentType> = {
   "Transportes_DASA/1": DasaFlota,
   "Transportes_DASA/2": DasaCarretera,
   "Transportes_DASA/3": DasaPlanta,
+  "REF_Logistics/1": RefControl,
+  "REF_Logistics/2": RefRed,
+  "REF_Logistics/3": RefNombre,
   ...Object.fromEntries(
     SHARED_SPECS.flatMap((spec) => pagesFor(spec).map((Page, i) => [`${spec.slug}/${i + 1}`, Page])),
   ),

@@ -1,0 +1,384 @@
+/* REF 2 — Red. Deep petrol, the network drawn in sage. */
+
+.page {
+  --petrol: #102c33;
+  --petrol-2: #163a43;
+  --ink: #eef5f2;
+  --muted: rgba(238, 245, 242, 0.7);
+  --line: rgba(238, 245, 242, 0.15);
+  --sage: #77b997;
+  --sage-2: #9fd6b8;
+  --face: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--petrol);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--petrol);
+  font-weight: 700;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: auto;
+  height: 2.6rem;
+}
+
+.headerCta {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  color: var(--sage-2);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero: the network --------------------------------------------- */
+
+.hero {
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.heroHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 4rem;
+}
+
+.title {
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 42ch;
+}
+
+.network {
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+}
+
+.network svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.link {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.08 0.92;
+  stroke-dashoffset: 0.08;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: flow 2.4s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    stroke-dasharray: none;
+    stroke-opacity: 0.6;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -0.92;
+  }
+}
+
+.node rect {
+  fill: var(--petrol-2);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.nodeTitle {
+  fill: var(--ink);
+  font-family: var(--face);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nodeSub {
+  fill: var(--muted);
+  font-family: var(--face);
+  font-size: 16px;
+}
+
+.hub circle {
+  fill: var(--sage);
+}
+
+.hubTitle {
+  fill: var(--petrol);
+  font-family: var(--face);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hubSub {
+  fill: var(--petrol);
+  font-family: var(--face);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---- Spreads ------------------------------------------------------- */
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  background: var(--petrol-2);
+}
+
+.spread[data-flip] {
+  background: var(--petrol);
+}
+
+.spread[data-flip] .spreadPhoto {
+  order: 2;
+}
+
+.spreadPhoto {
+  position: relative;
+  min-height: 30rem;
+}
+
+.spreadPhoto img {
+  object-fit: cover;
+}
+
+.spreadCopy {
+  align-self: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.mode {
+  font-weight: 600;
+  color: var(--sage-2);
+}
+
+.spreadCopy .h2 {
+  margin-top: 0.5rem;
+}
+
+.spreadCopy > p:last-child {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+/* ---- Why ----------------------------------------------------------- */
+
+.why {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.pillars h3 {
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+  color: var(--sage-2);
+}
+
+.pillars p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--petrol-2);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.details a {
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font: inherit;
+}
+
+.done {
+  color: var(--sage-2);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .heroHead,
+  .spread,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .spread[data-flip] .spreadPhoto {
+    order: 0;
+  }
+
+  .spreadPhoto {
+    min-height: 18rem;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  /* The diagram is wide; let it scroll sideways rather than shrink. */
+  .network {
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .network svg {
+    width: 44rem;
+    max-width: none;
+  }
+}

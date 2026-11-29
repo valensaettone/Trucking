@@ -1,0 +1,510 @@
+/* REF 1 — Control. Light, a control panel over an aerial view. */
+
+.page {
+  --paper: #ffffff;
+  --mist: #eef4f1;
+  --ink: #10231e;
+  --muted: #4d5f59;
+  --line: #d6e2dc;
+  --petrol: #1f4a5c;
+  --sage: #77b997;
+  --sage-ink: #2c7656;
+  --face: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--sage-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--petrol);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter);
+}
+
+.logo {
+  width: auto;
+  height: 2.6rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--sage);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.kicker {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--sage-ink);
+}
+
+.title {
+  margin-top: 0.8rem;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  margin-top: 1.4rem;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-weight: 500;
+}
+
+.facts li::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.7rem;
+  border-radius: 2px;
+  background: var(--sage);
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: 0 1.5rem 3.5rem rgba(16, 35, 30, 0.12);
+}
+
+.view {
+  position: relative;
+  aspect-ratio: 16 / 8;
+}
+
+.view img {
+  object-fit: cover;
+  object-position: 52% 55%;
+}
+
+.live {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(16, 35, 30, 0.75);
+  color: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: blink 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.panelBody {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.panelTitle {
+  font-weight: 600;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: relative;
+}
+
+.stages::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  top: 0.55rem;
+  height: 2px;
+  background: var(--line);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  width: 100%;
+  text-align: left;
+}
+
+.stageDot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.stage[data-state="done"] .stageDot {
+  border-color: var(--sage);
+  background: var(--sage);
+}
+
+.stage[data-state="now"] .stageDot {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  box-shadow: 0 0 0 4px rgba(31, 74, 92, 0.18);
+}
+
+.stageName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stage[data-state="now"] .stageName {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.detail {
+  padding: 1rem 1.1rem;
+  border-radius: 0.6rem;
+  background: var(--mist);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail {
+    animation: rise 0.35s ease-out;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+.detailTitle {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.detail p:not(.detailTitle) {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Services ------------------------------------------------------ */
+
+.services {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--mist);
+}
+
+.servicesHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 4rem;
+}
+
+.servicesHead p {
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin-top: 2.5rem;
+}
+
+.serviceGrid > li {
+  padding: 1.6rem 0;
+  border-top: 2px solid var(--petrol);
+}
+
+.serviceGrid h3 {
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.serviceGrid p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ---- Band ---------------------------------------------------------- */
+
+.band {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--petrol);
+  color: var(--paper);
+}
+
+.bandLede {
+  margin-top: 1rem;
+  max-width: 56ch;
+  opacity: 0.8;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.pillars h3 {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--sage);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.pillars p {
+  margin-top: 0.4rem;
+  opacity: 0.78;
+  font-size: 0.97rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.details a {
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 1rem;
+  background: var(--mist);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.done {
+  color: var(--sage-ink);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .hero,
+  .servicesHead,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+  }
+
+  .logo {
+    height: 2.2rem;
+  }
+
+  .serviceGrid,
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  /* Five labels do not fit side by side: show the current one only. */
+  .stage:not([data-state="now"]) .stageName {
+    visibility: hidden;
+  }
+
+  .stage[data-state="now"] .stageName {
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+}
