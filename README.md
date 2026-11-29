@@ -9,30 +9,22 @@ con empresas de transporte, pero nada en las páginas asume un rubro.
 
 ## Cómo está armado
 
-- `clients/<slug>.ts` — todo el contenido de un cliente, incluidos los rótulos
-  que dependen del negocio (tipo en `lib/client.ts`). `clients/index.ts` los
-  registra; cada uno es una página estática.
-- `public/clients/<slug>/` — logos e íconos, generados desde
-  `assets/clients/<slug>/logo.*`.
-- Hero, según el cliente:
-  - `map`: un mapa real de sus rutas o sedes que se dibuja con el scroll
-    (`app/components/route-map.tsx`, se proyecta al compilar);
-  - `words`: tipografía gigante con el vocabulario del cliente, que se
-    desliza con el scroll (`app/components/word-field.tsx`). Sirve para
-    cualquier rubro;
-  - `video`: un clip hecho para ese cliente en `public/video/<nombre>/`
-    (solo Reliance).
-- Segunda puerta opcional (`join`): operadores, personal, socios… con su
-  propio formulario.
-- `lib/theme.ts` — deriva la paleta desde un color de marca y aplica una de
-  las tipografías de `lib/fonts.ts` (`theme.type`).
-- `lib/i18n.ts` — textos fijos neutros en `es` y `en`; cada cliente los
-  ajusta con `labels`.
+Cada empresa se publica como tres diseños en `/<slug>/1`, `/2` y `/3`, con un
+selector abajo a la derecha que avisa cada 40 s que hay más propuestas.
+`/<slug>` no tiene página: redirige a `/<slug>/1` (`proxy.ts`, que también
+corrige mayúsculas).
 
-- `variants/<slug>/` — diseños alternativos hechos a medida para una
-  empresa, en `/<slug>/1`, `/2` y `/3` (registrados en
-  `variants/list.ts`). Esas empresas no tienen página en la raíz: `/<slug>`
-  redirige a `/<slug>/1`. Hoy: Transportes K.
+- `clients/<slug>.ts` — lo verificado de la empresa (tipo en
+  `lib/client.ts`), registrado en `clients/index.ts`. Logos e íconos en
+  `public/clients/<slug>/`, generados desde `assets/clients/<slug>/logo.*`.
+- `variants/shared/` — los tres diseños compartidos: Panorama (claro,
+  editorial, con mapa de rutas, foto o vocabulario), Cotizador (oscuro, la
+  solicitud de cotización como hero) y Recorrido (el viaje de la carga con el
+  scroll). Cada empresa los llena con `variants/<slug>/spec.ts`.
+- `variants/Transportes_K/` — tres diseños hechos a mano (galería, boleto,
+  ruta), con fotos de Wikimedia Commons acreditadas.
+- `variants/list.ts` / `variants/index.ts` — qué variantes tiene cada
+  empresa y con qué páginas; `app/[slug]/[variant]` las publica.
 
 ## Nuevo cliente
 

@@ -6,6 +6,8 @@
  *  - the slug in the file matches the file name and is the company name
  *    with "_" for spaces (letters and digits only, e.g. Transportes_DASA)
  *  - a video hero has its clip in public/video/<name>/
+ *  - it has its three designs in variants/list.ts (the root /<slug> only
+ *    redirects to /<slug>/1, so without them the company has no page)
  *
  * Runs as `prebuild`, so a half-written client fails the deploy instead of
  * publishing placeholder text.
@@ -17,6 +19,7 @@ import path from "node:path";
 const root = process.cwd();
 const dir = path.join(root, "clients");
 const index = readFileSync(path.join(dir, "index.ts"), "utf8");
+const variants = readFileSync(path.join(root, "variants", "list.ts"), "utf8");
 const problems = [];
 
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "index.ts")) {
@@ -24,6 +27,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "in
   const src = readFileSync(path.join(dir, file), "utf8");
 
   if (!index.includes(`"./${slug}"`)) problems.push(`${file}: not registered in clients/index.ts`);
+  if (!new RegExp(`^\\s+${slug}:`, "m").test(variants))
+    problems.push(`${file}: no designs in variants/list.ts (see variants/<slug>/spec.ts)`);
   if (!src.includes(`slug: "${slug}"`)) problems.push(`${file}: slug field does not match the file name`);
   if (!/^[A-Za-z0-9]+(_[A-Za-z0-9]+)*$/.test(slug))
     problems.push(`${file}: the slug must be the company name with "_" for spaces (e.g. Transportes_DASA)`);

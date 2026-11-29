@@ -6,6 +6,9 @@ import {
   Fraunces,
   Geist,
   Geist_Mono,
+  IBM_Plex_Sans,
+  Manrope,
+  Schibsted_Grotesk,
 } from "next/font/google";
 
 /**
@@ -47,6 +50,20 @@ const fraunces = Fraunces({
   preload: false,
 });
 
-export const fontVariables = [geist, geistMono, archivo, barlow, bricolage, cormorant, fraunces]
+// Faces used by the shared variant designs (see `variants/<slug>/spec.ts`).
+const plex = IBM_Plex_Sans({
+  variable: "--font-plex",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  preload: false,
+});
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], preload: false });
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin"],
+  preload: false,
+});
+
+export const fontVariables = [geist, geistMono, archivo, barlow, bricolage, cormorant, fraunces, plex, manrope, schibsted]
   .map((f) => f.variable)
   .join(" ");

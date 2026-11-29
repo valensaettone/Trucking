@@ -1,0 +1,57 @@
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.land {
+  fill: var(--map-land, rgba(0, 0, 0, 0.06));
+}
+
+.borders {
+  fill: none;
+  stroke: var(--map-border, rgba(0, 0, 0, 0.12));
+  stroke-width: 0.8;
+}
+
+.lane {
+  fill: none;
+  stroke: var(--map-lane, currentColor);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lane {
+    animation: draw 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.dot {
+  fill: var(--map-pin, currentColor);
+}
+
+.halo {
+  fill: var(--map-lane, currentColor);
+  opacity: 0.18;
+}
+
+.base .dot {
+  stroke: var(--map-bg, #fff);
+  stroke-width: 3;
+}
+
+.label {
+  fill: var(--map-label, currentColor);
+  font-family: inherit;
+  font-weight: 600;
+}

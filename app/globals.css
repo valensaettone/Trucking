@@ -64,11 +64,15 @@
   box-sizing: border-box;
 }
 
-/* Deliberately NOT `scroll-behavior: smooth`: it makes ScrollTrigger's own
-   scroll corrections animate, which jitters the scrubbed video. Anchor
-   smoothing is done per-click in `components/reveal.tsx` instead. */
 html {
   -webkit-text-size-adjust: 100%;
+}
+
+/* In-page links (Contacto, Servicios…) glide, unless motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -183,28 +187,4 @@ button {
 
 .skip-link:focus-visible {
   top: 1rem;
-}
-
-/* Scroll-in reveal. `components/reveal.tsx` flips the attribute to "in".
-   Global rather than module-scoped: CSS Modules reject selectors that are
-   not anchored on a local class. */
-[data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 1.75rem, 0);
-  transition:
-    opacity 0.8s var(--ease-out),
-    transform 0.8s var(--ease-out);
-}
-
-[data-reveal="in"] {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }

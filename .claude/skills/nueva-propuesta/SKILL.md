@@ -5,15 +5,25 @@ description: Arma la web de propuesta de un prospecto de cualquier rubro (transp
 
 # Nueva propuesta
 
-Cada prospecto es un archivo `clients/<slug>.ts` + sus logos en
-`public/clients/<slug>/`. El sitio publica una página estática por cliente en
-`/<slug>`; la home redirige a www.visual-magnet.com. El tipo `Client` en
-`lib/client.ts` documenta cada campo: leelo antes de escribir.
+Cada prospecto tiene **tres diseños** en `/<slug>/1`, `/2` y `/3`, con un
+selector para compararlos; `/<slug>` no tiene página y redirige a `/1`. La
+home redirige a www.visual-magnet.com.
 
-La página no asume ningún rubro: todo lo que depende del negocio (rótulos,
-botones, la segunda puerta, el hero) sale del archivo del cliente. La
-estructura es fija (hero con scroll, servicios, segunda puerta opcional, por
-qué nosotros, contacto); la identidad visual y las palabras cambian por cliente.
+Los datos viven en dos archivos:
+
+- `clients/<slug>.ts` — lo verificado de la empresa (servicios, mapa de
+  rutas, contacto…) + sus logos en `public/clients/<slug>/`. El tipo `Client`
+  en `lib/client.ts` documenta cada campo: leelo antes de escribir.
+- `variants/<slug>/spec.ts` — cómo se ve en los tres diseños compartidos
+  (`variants/shared/`: Panorama, claro y editorial; Cotizador, oscuro con la
+  solicitud de cotización como hero; Recorrido, el viaje de la carga con el
+  scroll): paletas, tipografía, datos clave, la pieza central, los campos del
+  cotizador y las paradas del recorrido. El tipo `Spec` en
+  `variants/shared/spec.ts` los documenta.
+
+Ningún diseño asume un rubro. Si los compartidos no le quedan a la empresa
+(p. ej. Transportes K, una agencia de viajes a conciertos), se hacen tres a
+mano en `variants/<slug>/` (ver 6b).
 
 Argumento: email, dominio o nombre de la empresa (lo que el usuario pase).
 
@@ -169,23 +179,35 @@ falta un logo o el cliente no está registrado. Así un cliente a medias no
 puede llegar a producción.
 
 Levantá el dev server (`preview_start` con `trucking-dev`) y revisá
-`/<slug>` en escritorio y en móvil (375 px), con capturas: logo legible sobre
-el hero y sobre el header blanco, el hero completo (etiquetas del mapa adentro
-de la pantalla y sin pisarse con el texto; palabras legibles detrás del
-texto sin competir con él), la tipografía elegida en títulos, contraste del
-color, sin scroll horizontal, menú móvil, y que `/` redirija a
+`/<slug>/1`, `/2` y `/3` en escritorio y en móvil (375 px), con capturas:
+logo legible en fondo claro y oscuro, etiquetas del mapa adentro del recuadro,
+el cotizador pasando la ruta o el servicio elegido a la solicitud, la
+tipografía elegida en títulos, contraste del color, sin scroll horizontal (un
+logo muy ancho lo provoca), que `/<slug>` redirija a `/1` y `/` a
 visual-magnet.com. Como pide `frontend-design`: mirá el resultado y sacá lo
 que sobre.
 
-## 6b. Variantes de diseño (`/<slug>/1`, `/2`, `/3`)
+## 6b. Los tres diseños
 
-Además de la página del template, cada empresa puede tener tres diseños
-hechos solo para ella, para que elija. Viven en `variants/<slug>/`: un
-`data.ts` con los datos verificados que comparten y un componente +
-`.module.css` por variante, registrados en `variants/list.ts` (nombres) y `variants/index.ts` (páginas). La ruta
-`app/[slug]/[variant]` los publica y suma un selector 1-2-3 abajo a la
-derecha. Una empresa con variantes no tiene nada en la raíz: `/<slug>`
-redirige a `/<slug>/1` (`proxy.ts`). Ejemplo completo: `variants/Transportes_K/` (galería, boleto, ruta).
+Creá `variants/<slug>/spec.ts` partiendo del de una empresa parecida
+(`Transportes_DASA` para flota propia, `REF_Logistics` para un bróker sin
+ciudades, `BrokerMx` para aduanas, `Reliance_Express` en inglés) y registralo
+en `variants/list.ts` (`SHARED`) y en `SHARED_SPECS` de `variants/index.ts`.
+Solo datos del cliente: `fromClient()` copia los verificados; lo nuevo
+(datos clave, paradas, opciones del cotizador) sale de lo que la empresa dice.
+
+- Paletas: una por diseño, la del Panorama clara y las otras dos oscuras en
+  tonos distintos (no casi negro con un acento ácido). El color de marca va
+  en botones y una sola banda.
+- Pieza central del Panorama: `map` si nombra rutas o sedes, `image` si hay
+  una foto propia, `index` (su vocabulario) si no.
+- Cotizador: `lanes` solo si la empresa nombra rutas; si no, el campo
+  `servicio` con los títulos exactos de sus servicios hace que la lista
+  cotice servicios.
+
+Para diseños hechos a mano (como `variants/Transportes_K/`: galería,
+boleto, ruta), cada uno es un componente + `.module.css` registrado en
+`variants/list.ts` y `PAGES` de `variants/index.ts`:
 
 - Las tres salen de `frontend-design`: un plan por variante (paleta,
   tipografía, layout en ASCII, qué es lo memorable) escrito como comentario
