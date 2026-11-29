@@ -5,7 +5,7 @@ import type { Client } from "../lib/client";
 // Dos Puertas reply: "somos una empresa de logística, pero no somos asset
 // based" — so no drivers section.
 const client: Client = {
-  slug: "ref-logistics-2aa1",
+  slug: "REF_Logistics",
   locale: "es",
   lang: "es-MX",
   name: "REF",

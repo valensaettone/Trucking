@@ -4,7 +4,7 @@ import type { Client } from "../lib/client";
 // departures from Monterrey, routes, Monterrey customs access, automotive
 // and industrial specialty, air service, slogan) and the Dos Puertas reply.
 const client: Client = {
-  slug: "transportes-dasa-819b",
+  slug: "Transportes_DASA",
   locale: "es",
   lang: "es-MX",
   name: "DASA",

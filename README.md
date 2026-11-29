@@ -1,7 +1,8 @@
 # Webs de propuesta para prospectos
 
 Un sitio Next.js que publica una web de propuesta por prospecto, de cualquier
-rubro, en `/<slug>`. La home redirige a www.visual-magnet.com y ninguna página
+rubro, en `/<Nombre_de_la_empresa>` (espacios como `_`, p. ej.
+`/Transportes_DASA`). La home redirige a www.visual-magnet.com y ninguna página
 se indexa. Cada push a `main` despliega (producción:
 https://trucking-gilt.vercel.app). El repo se llama `Trucking` porque empezó
 con empresas de transporte, pero nada en las páginas asume un rubro.

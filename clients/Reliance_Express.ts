@@ -1,7 +1,7 @@
 import type { Client } from "../lib/client";
 
 const client: Client = {
-  slug: "reliance-express",
+  slug: "Reliance_Express",
   locale: "en",
   lang: "en-CA",
   name: "Reliance",

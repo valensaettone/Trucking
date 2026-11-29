@@ -4,7 +4,7 @@ import type { Client } from "../lib/client";
 // satellite tracking and CCTV, fleet types, warehouse rental, moves,
 // express service, insurance) and Google Maps (address, phone).
 const client: Client = {
-  slug: "mn-trucking-5eb5",
+  slug: "MN_Trucking",
   locale: "es",
   lang: "es-MX",
   name: "MN Trucking",

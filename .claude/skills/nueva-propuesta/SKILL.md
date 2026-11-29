@@ -59,7 +59,18 @@ npm run new-client -- "<Nombre comercial>" --locale es [--map] [--join]
 - `--map`: el hero es un mapa de sus rutas o sedes (ver 4).
 - `--join`: agrega la segunda puerta.
 - Idioma por país: México y Latinoamérica → `es` (`lang: "es-MX"`, etc.);
-  EE. UU./Canadá → `en`. Anotá el slug que imprime: es la URL.
+  EE. UU./Canadá → `en`.
+
+**Regla de la URL:** el slug es el nombre de la empresa tal como lo escribe
+ella, con `_` en lugar de espacios: `Transportes DASA` → `/Transportes_DASA`,
+`MN Trucking` → `/MN_Trucking`, `BrokerMx` → `/BrokerMx`. Sin sufijo legal
+(S.A. de C.V., LLC…), sin acentos ni símbolos (`Clínica Sonrisa & Co` →
+`Clinica_Sonrisa_Co`). Por eso el nombre que le pasás a `new-client` es el
+nombre comercial con sus mayúsculas, no la razón social completa. El script
+arma el slug con esta regla y `check:clients` frena el build si no la cumple.
+Si se tipea en minúsculas, redirige solo (`/transportes_dasa`). Si ya existe
+un cliente con ese nombre, el script lo avisa: preguntale al usuario cómo
+distinguirlos (p. ej. agregando la ciudad).
 
 Después generá los logos y copiá en el archivo el tamaño:
 

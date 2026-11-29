@@ -3,7 +3,8 @@
  *
  *  - no "TODO" left from `new-client`
  *  - its logo files exist in public/clients/<slug>/
- *  - the slug in the file matches the file name
+ *  - the slug in the file matches the file name and is the company name
+ *    with "_" for spaces (letters and digits only, e.g. Transportes_DASA)
  *  - a video hero has its clip in public/video/<name>/
  *
  * Runs as `prebuild`, so a half-written client fails the deploy instead of
@@ -24,6 +25,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "in
 
   if (!index.includes(`"./${slug}"`)) problems.push(`${file}: not registered in clients/index.ts`);
   if (!src.includes(`slug: "${slug}"`)) problems.push(`${file}: slug field does not match the file name`);
+  if (!/^[A-Za-z0-9]+(_[A-Za-z0-9]+)*$/.test(slug))
+    problems.push(`${file}: the slug must be the company name with "_" for spaces (e.g. Transportes_DASA)`);
 
   const todos = src.split("\n").filter((l) => l.includes("TODO")).length;
   if (todos) problems.push(`${file}: ${todos} line(s) still TODO`);

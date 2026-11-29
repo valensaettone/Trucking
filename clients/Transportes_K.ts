@@ -6,7 +6,7 @@ import type { Client } from "../lib/client";
 // and Google Maps (4.5 stars, 744 reviews). Interface labels are reworded
 // for bookings instead of freight quotes.
 const client: Client = {
-  slug: "transportes-k-f62b",
+  slug: "Transportes_K",
   locale: "es",
   lang: "es-MX",
   name: "Transportes K",

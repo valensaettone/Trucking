@@ -15,7 +15,10 @@ type LabelKey = keyof Strings;
  * (menu labels, "Scroll", form labels…) comes from `lib/i18n.ts`.
  */
 export type Client = {
-  /** URL segment, `<name>-<4 hex>`. The suffix keeps prospects from guessing each other's pages. */
+  /**
+   * URL segment: the company name as they write it, with "_" for spaces and
+   * no accents or symbols ("Transportes DASA" -> `Transportes_DASA`).
+   */
   slug: string;
   locale: "es" | "en";
   /** BCP 47 tag for `lang` and Open Graph, e.g. "es-MX", "en-CA". */

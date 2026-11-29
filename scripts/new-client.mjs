@@ -1,6 +1,7 @@
 /**
  * Scaffolds a new prospect page:
- *   - picks the slug: `<company-name>-<4 random hex>`
+ *   - picks the slug: the company name with spaces as "_"
+ *     ("Transportes DASA S.A. de C.V." -> `Transportes_DASA`)
  *   - writes `clients/<slug>.ts` with every field marked TODO
  *   - registers it in `clients/index.ts`
  *   - creates `assets/clients/<slug>/` for the source logo
@@ -15,8 +16,7 @@
  *   --join   adds the second door: drivers, staff, partners… (lib/client.ts)
  */
 
-import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const args = process.argv.slice(2);
@@ -34,29 +34,33 @@ if (!name || !["es", "en"].includes(locale)) {
   process.exit(1);
 }
 
-const base = name
-  .normalize("NFD")
-  .replace(/[̀-ͯ]/g, "")
-  .toLowerCase()
-  .replace(/\b(s\.?\s?a\.?|de|c\.?\s?v\.?|s\.?\s?de\s?r\.?l\.?|llc|inc|ltd|corp)\b\.?/g, " ")
-  .replace(/[^a-z0-9]+/g, "-")
-  .replace(/^-+|-+$/g, "")
-  .slice(0, 40)
-  .replace(/-+$/, "");
-const slug = `${base}-${randomBytes(2).toString("hex")}`;
-
-const root = process.cwd();
-const file = path.join(root, "clients", `${slug}.ts`);
-if (existsSync(file)) {
-  console.error(`${file} already exists`);
-  process.exit(1);
-}
-
-const T = "TODO";
 // "Steel & Trucks, S. A. de C. V" -> "Steel & Trucks" for menus and running copy.
 const short = name
   .replace(/[,\s]+(s\.?\s?a\.?(\s?de\s?c\.?\s?v\.?)?|s\.?\s?de\s?r\.?\s?l\.?(\s?de\s?c\.?\s?v\.?)?|llc|inc|ltd|corp)\.?\s*$/i, "")
   .trim();
+
+// The URL is the company's own name, as they write it, with spaces as "_".
+// Accents and symbols that do not belong in a URL are dropped ("&", "·"…).
+const slug = short
+  .normalize("NFD")
+  .replace(/[̀-ͯ]/g, "")
+  .replace(/[^A-Za-z0-9 ]+/g, " ")
+  .trim()
+  .replace(/\s+/g, "_");
+
+const root = process.cwd();
+const file = path.join(root, "clients", `${slug}.ts`);
+// Case-insensitive: /transportes_k redirects to /Transportes_K, so two
+// clients may not differ only in case (and Windows would not allow it).
+const taken = readdirSync(path.join(root, "clients")).find(
+  (f) => f.toLowerCase() === `${slug}.ts`.toLowerCase(),
+);
+if (!slug || taken) {
+  console.error(taken ? `clients/${taken} already exists` : `No usable characters in "${name}"`);
+  process.exit(1);
+}
+
+const T = "TODO";
 const lang = locale === "es" ? "es-MX" : "en-US";
 
 const join = withJoin
@@ -181,7 +185,9 @@ export default client;
 
 // Register: one import line and one entry in the CLIENTS array.
 const indexFile = path.join(root, "clients", "index.ts");
-const ident = slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[0-9]/, "_$&");
+// "REF_Logistics" -> refLogistics
+const [head, ...tail] = slug.split("_");
+const ident = (head.toLowerCase() + tail.map((w) => w[0].toUpperCase() + w.slice(1)).join("")).replace(/^[0-9]/, "_$&");
 let index = readFileSync(indexFile, "utf8");
 const imports = [...index.matchAll(/^import \w+ from "\.\/[^"]+";$/gm)];
 const last = imports[imports.length - 1];

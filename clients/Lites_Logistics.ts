@@ -3,7 +3,7 @@ import type { Client } from "../lib/client";
 // Source: lites.com.mx (services, process, "desde 2020", MTY/NYC/MAD/SHA
 // routes, contact) and the reply to Dos Puertas (23/11/2026).
 const client: Client = {
-  slug: "lites-logistics-c359",
+  slug: "Lites_Logistics",
   locale: "es",
   lang: "es-MX",
   name: "Lites",

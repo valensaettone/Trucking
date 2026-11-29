@@ -4,7 +4,7 @@ import type { Client } from "../lib/client";
 // customs, warehousing and fiscal deposit, distribution from the ports,
 // border and airports it lists, phones) and the Dos Puertas reply.
 const client: Client = {
-  slug: "brokermx-00c0",
+  slug: "BrokerMx",
   locale: "es",
   lang: "es-MX",
   name: "BrokerMx",
