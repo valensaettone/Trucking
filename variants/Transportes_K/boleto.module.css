@@ -388,58 +388,106 @@
   font-variation-settings: "wdth" 85;
 }
 
-.rows {
-  margin-top: 3rem;
-  border-top: 1px solid var(--line);
-}
-
-.row {
+.stubs {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 6rem 8.5rem;
-  align-items: center;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-  padding: 1.15rem 0;
-  border-bottom: 1px solid var(--line);
-  transition: background 0.2s ease;
+  margin-top: 3rem;
 }
 
-.row[data-active] .rowName {
-  color: var(--amber);
+.stubItem[data-featured] {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
-.rowName {
-  font-weight: 700;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  letter-spacing: -0.015em;
-  transition: color 0.2s ease;
+/* Each stub is a small ticket: paper stock, notches where the foot tears
+   off, the venue set large. Stock colour carries the kind of event. */
+.stubCard {
+  --stock: var(--paper);
+  --ink: var(--night);
+  --soft: #5f5480;
+  --notch: 0.7rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  min-height: 12.5rem;
+  border-radius: 0.8rem;
+  background: var(--stock);
+  color: var(--ink);
+  text-align: left;
+  mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - 3.1rem), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - 3.1rem), #0000 98%, #000) right / 51% 100% no-repeat;
+  transition: transform 0.2s var(--ease-out, ease);
 }
 
-.rowPlace,
-.rowKind {
-  color: var(--muted);
-  font-size: 0.95rem;
+.stubCard:hover {
+  transform: translateY(-4px);
 }
 
-.rowPick {
-  justify-self: end;
-  padding: 0.55rem 1rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
+.stubItem[data-kind="festival"] .stubCard {
+  --stock: var(--amber);
+  --soft: #6b4a00;
+}
+
+.stubItem[data-featured] .stubCard {
+  --stock: var(--red);
+  --ink: var(--paper);
+  --soft: rgba(255, 255, 255, 0.8);
+}
+
+.stubItem[data-kind="other"] .stubCard {
+  --stock: transparent;
+  --ink: var(--paper);
+  --soft: var(--muted);
+  border: 1.5px dashed rgba(255, 255, 255, 0.4);
+  mask: none;
+}
+
+.stubTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem 0;
+  font-size: 0.82rem;
   font-weight: 600;
+  color: var(--soft);
+}
+
+.stubName {
+  align-self: end;
+  padding: 1.25rem 1.15rem 1rem;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" 85;
+}
+
+.stubItem[data-featured] .stubName {
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.stubFoot {
+  display: flex;
+  align-items: center;
+  height: 3.1rem;
+  padding: 0 1.15rem;
+  border-top: 1.5px dashed color-mix(in srgb, var(--ink) 28%, transparent);
   font-size: 0.9rem;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+  font-weight: 700;
 }
 
-.rowPick:hover {
-  border-color: var(--paper);
+.stubItem[data-active] .stubCard {
+  outline: 3px solid var(--amber);
+  outline-offset: 4px;
 }
 
-.row[data-active] .rowPick {
-  border-color: var(--amber);
-  background: var(--amber);
-  color: var(--night);
+.stubItem[data-kind="festival"][data-active] .stubCard {
+  outline-color: var(--paper);
 }
 
 /* ---- Perforated band ----------------------------------------------- */
@@ -652,27 +700,16 @@
     justify-items: start;
   }
 
-  .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 0.15rem;
+  .stubs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rowName {
-    grid-column: 1;
+  .stubItem[data-featured] {
+    grid-row: auto;
   }
 
-  .rowPlace {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .rowKind {
-    display: none;
-  }
-
-  .rowPick {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+  .stubItem[data-featured] .stubCard {
+    min-height: 15rem;
   }
 }
 
@@ -723,6 +760,23 @@
 
   .band {
     grid-template-columns: 1fr;
+  }
+
+  /* Narrow stubs: place over kind instead of side by side. */
+  .stubTop {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.85rem 0.9rem 0;
+    font-size: 0.78rem;
+  }
+
+  .stubName {
+    padding: 1rem 0.9rem 0.85rem;
+  }
+
+  .stubFoot {
+    padding: 0 0.9rem;
+    font-size: 0.85rem;
   }
 
   .bandItem + .bandItem {

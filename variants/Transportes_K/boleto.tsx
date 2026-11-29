@@ -34,8 +34,10 @@ import s from "./boleto.module.css";
  *   │                           │ Lugares - 2 +│ |||| │   │
  *   │                           └──────────────┴──────┘   │
  *   ├─────────────────── en cartelera ────────────────────┤
- *   │ Palacio de los Deportes   CDMX     recinto [Elegir] │
- *   │ …                                                   │
+ *   │ ┌─────────┐ ┌───┐ ┌───┐   spread of ticket stubs:   │
+ *   │ │ Palacio │ └───┘ └───┘   featured red, festivals   │
+ *   │ └─────────┘ ┌───┐ ┌───┐   amber, last one "pide tu  │
+ *   │             └───┘ └───┘   evento"                   │
  *   ├────────── perforated band: 3 reasons ───────────────┤
  *   ├────────── amber: ¿no está tu evento? ───────────────┤
  *   │ Reserva: tu selección + nombre/teléfono [Apartar]   │
@@ -207,17 +209,47 @@ export default function Boleto() {
               recinto y lo pasamos a tu boleto.
             </p>
           </div>
-          <ul className={s.rows}>
-            {VENUES.map((v) => (
-              <li key={v.name} className={s.row} data-active={v.name === venue || undefined}>
-                <span className={s.rowName}>{v.name}</span>
-                <span className={s.rowPlace}>{v.place}</span>
-                <span className={s.rowKind}>{v.kind === "festival" ? "Festival" : "Recinto"}</span>
-                <button type="button" className={s.rowPick} onClick={() => pick(v.name)}>
-                  {v.name === venue ? "En tu boleto" : "Elegir"}
-                </button>
-              </li>
-            ))}
+          {/* A spread of ticket stubs: the first venue is the big one, the
+              festivals are printed on amber, and the last stub asks for an
+              event that is not listed. Each stub fills the hero ticket. */}
+          <ul className={s.stubs}>
+            {VENUES.map((v, i) => {
+              const active = v.name === venue;
+              return (
+                <li
+                  key={v.name}
+                  className={s.stubItem}
+                  data-kind={v.kind}
+                  data-featured={i === 0 || undefined}
+                  data-active={active || undefined}
+                >
+                  <button
+                    type="button"
+                    className={s.stubCard}
+                    onClick={() => pick(v.name)}
+                    aria-pressed={active}
+                  >
+                    <span className={s.stubTop}>
+                      <span>{v.place}</span>
+                      <span>{v.kind === "festival" ? "Festival" : "Recinto"}</span>
+                    </span>
+                    <span className={s.stubName}>{v.name}</span>
+                    <span className={s.stubFoot}>
+                      {active ? "En tu boleto ✓" : "Elegir este viaje"}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+            <li className={s.stubItem} data-kind="other">
+              <button type="button" className={s.stubCard} onClick={askOther}>
+                <span className={s.stubTop}>
+                  <span>¿No lo ves aquí?</span>
+                </span>
+                <span className={s.stubName}>Pide tu evento</span>
+                <span className={s.stubFoot}>Escríbenos cuál</span>
+              </button>
+            </li>
           </ul>
         </section>
 

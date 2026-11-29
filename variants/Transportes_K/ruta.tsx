@@ -17,11 +17,12 @@ import s from "./ruta.module.css";
  * Variante 3 — Ruta.
  *
  * Their slogan says the experience starts on board, so this page is the
- * trip: you leave Querétaro at sunset and scroll your way into the night
- * until the venue lights come on. The whole page is one sky, dusk at the top
- * and night at the bottom, crossed by the road; a light travels down it as
- * you scroll (sticky, no script). Fraunces, a soft serif, carries the
- * evening mood; Geist keeps the details plain. Distances are road distances
+ * trip: you leave Querétaro as the sun goes down and scroll your way into
+ * the night until you reach the venue. The hero is a dark sky with the last
+ * glow on the horizon; below it the road runs down the page and a light
+ * travels along it as you scroll (sticky, no script). Type is Geist only,
+ * set tight and large, so the mood comes from the sky and the road, not
+ * from decoration. Distances are road distances
  * from Querétaro, rounded and marked as approximate.
  *
  *   dusk ── La experiencia comienza a bordo.        (sun)
@@ -93,7 +94,7 @@ export default function Ruta() {
       <header className={s.header}>
         <Image
           className={s.logo}
-          src="/clients/Transportes_K/logo.png"
+          src="/clients/Transportes_K/logo-light.png"
           alt="Transportes K"
           width={272}
           height={34}
@@ -134,6 +135,7 @@ export default function Ruta() {
           <h2 id="ruta-title" className={s.srOnly}>
             La ruta, de Querétaro al concierto
           </h2>
+          <div className={s.routeInner}>
           <div className={s.track} aria-hidden="true">
             <span className={s.light} />
           </div>
@@ -156,9 +158,11 @@ export default function Ruta() {
               </li>
             ))}
           </ol>
+          </div>
         </section>
 
         <section className={s.night} aria-labelledby="noche-title">
+          <div className={s.nightInner}>
           <h2 id="noche-title" className={s.nightTitle}>
             Lo cuentan quienes ya viajaron.
           </h2>
@@ -174,9 +178,11 @@ export default function Ruta() {
             <p className={s.askTitle}>¿No está tu evento en cartelera?</p>
             <p>Solicítalo y haremos lo posible por tenerlo. La cartelera se organiza por mes, durante todo el año.</p>
           </div>
+          </div>
         </section>
 
         <section id="reserva" className={s.contact} aria-labelledby="reserva-title">
+          <div className={s.contactInner}>
           <div>
             <h2 id="reserva-title" className={s.h2}>
               Aparta tu lugar
@@ -236,6 +242,7 @@ export default function Ruta() {
               Apartar mi lugar
             </button>
           </PreviewForm>
+          </div>
         </section>
       </main>
 
