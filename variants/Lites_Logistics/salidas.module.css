@@ -1,0 +1,454 @@
+/* Lites 2 — Salidas. Night at the airport, a split-flap departures board. */
+
+.page {
+  --night: #111a21;
+  --night-2: #17232c;
+  --panel: #070b0e;
+  --ink: #eef4f1;
+  --muted: rgba(238, 244, 241, 0.68);
+  --line: rgba(238, 244, 241, 0.14);
+  --green: #39ff7e;
+  --amber: #ffd166;
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --board: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-display: var(--sans);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: var(--panel);
+  font-weight: 700;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.3rem var(--gutter);
+}
+
+.logo {
+  width: clamp(10rem, 17vw, 14rem);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.wa {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero: the board ------------------------------------------------ */
+
+.hero {
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.heroHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 4rem;
+}
+
+.title {
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.board {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2rem 4rem rgba(0, 0, 0, 0.4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr 0.9fr 1.3fr 0.9fr;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.35rem;
+  font-family: var(--board);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  letter-spacing: 0.02em;
+  text-align: left;
+  color: var(--ink);
+}
+
+.row + .row {
+  margin-top: 0.3rem;
+}
+
+button.row {
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button.row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+button.row[data-active] {
+  background: rgba(57, 255, 126, 0.1);
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.headRow {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.dest {
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.row span:not(.dest):not(.status) {
+  min-width: 0;
+}
+
+.row > span:nth-child(4) {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.statusCol,
+.status {
+  justify-self: end;
+}
+
+.status {
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.25rem;
+  background: rgba(57, 255, 126, 0.12);
+  color: var(--green);
+  font-size: 0.8em;
+}
+
+[data-active] .status {
+  background: var(--green);
+  color: var(--panel);
+}
+
+.request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px dashed rgba(57, 255, 126, 0.45);
+  border-radius: 0.6rem;
+}
+
+.request p {
+  display: grid;
+}
+
+.requestLabel {
+  font-size: 0.8rem;
+  color: var(--green);
+}
+
+.send {
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.45rem;
+  background: var(--green);
+  color: var(--panel);
+  font-weight: 700;
+}
+
+/* ---- Gate: photo + modes ------------------------------------------- */
+
+.gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--night-2);
+}
+
+.gatePhoto {
+  position: relative;
+  min-height: 28rem;
+}
+
+.gatePhoto img {
+  object-fit: cover;
+}
+
+.gateCopy {
+  align-self: center;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.gateCopy p {
+  margin-top: 1rem;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+}
+
+.modes li {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* ---- Steps --------------------------------------------------------- */
+
+.steps {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.stepList {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.stepList li {
+  counter-increment: step;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.stepList li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-family: var(--board);
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.stepList h3 {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+
+.stepList p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1.1rem;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.details a {
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 0.8rem;
+  background: var(--panel);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font: inherit;
+}
+
+.done {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .heroHead,
+  .gate,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .stepList {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1.4fr 0.9fr 0.9fr;
+  }
+
+  .hideSm {
+    display: none;
+  }
+
+  .gatePhoto {
+    min-height: 16rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .wa {
+    margin-left: auto;
+  }
+
+  .logo {
+    width: 9.5rem;
+  }
+
+  .row {
+    gap: 0.5rem;
+    padding: 0.65rem 0.6rem;
+    font-size: 1.05rem;
+  }
+
+  .stepList {
+    grid-template-columns: 1fr;
+  }
+}

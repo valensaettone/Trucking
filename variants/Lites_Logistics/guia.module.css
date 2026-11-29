@@ -1,0 +1,681 @@
+/* Lites 1 — Guía. Daylight, a printed shipping label over the apron. */
+
+.page {
+  --paper: #ffffff;
+  --ground: #eef1ef;
+  --ink: #0d1512;
+  --muted: #4a5651;
+  --line: #d5dcd8;
+  --green: #39ff7e;
+  --green-ink: #0c7a3b;
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--sans);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--green-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.3rem var(--gutter);
+}
+
+.logo {
+  width: clamp(10rem, 17vw, 14rem);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.wa {
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.kicker {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--green-ink);
+}
+
+.title {
+  margin-top: 0.8rem;
+  font-weight: 600;
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.lede {
+  margin-top: 1.4rem;
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.hint {
+  margin-top: 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--green);
+  max-width: 34ch;
+  font-weight: 500;
+}
+
+/* The apron photo with the label laid on it. */
+.stage {
+  position: relative;
+  min-height: clamp(34rem, 72vh, 44rem);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.stagePhoto {
+  object-fit: cover;
+  object-position: 30% 60%;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 21, 18, 0.55), rgba(13, 21, 18, 0.05) 70%);
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1rem, 4%, 2.5rem);
+  bottom: clamp(1rem, 4%, 2.5rem);
+  display: grid;
+  gap: 0.9rem;
+  width: min(25rem, calc(100% - 2rem));
+  padding: 1.2rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.5deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .label {
+    animation: print 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  }
+}
+
+@keyframes print {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) rotate(2deg);
+  }
+}
+
+.labelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.labelLogo {
+  width: 8.5rem;
+  height: auto;
+}
+
+.codes {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.codes > div {
+  display: grid;
+}
+
+.codeLabel {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.code {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .code {
+    animation: stamp 0.3s ease-out;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3rem);
+  }
+}
+
+.city {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.arrow {
+  padding-bottom: 1.4rem;
+  font-size: 1.6rem;
+  color: var(--green-ink);
+}
+
+.cell {
+  margin: 0;
+  padding: 0.7rem 0 0;
+  border: 0;
+  border-top: 1px dashed var(--line);
+  min-width: 0;
+}
+
+.cell legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.45rem;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.opts {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.opts button {
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.opts button:hover {
+  border-color: var(--ink);
+}
+
+.opts button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.labelFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--line);
+}
+
+.urgent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.urgent input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--ink);
+}
+
+.barcode {
+  flex: 1;
+  max-width: 10rem;
+  height: 2.2rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 13px
+  );
+}
+
+.send {
+  padding: 0.85rem 1rem;
+  border-radius: 0.35rem;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.send:hover {
+  filter: brightness(0.95);
+}
+
+/* ---- Manifest ------------------------------------------------------ */
+
+.manifest {
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter);
+  background: var(--paper);
+}
+
+.manifestHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 4rem;
+}
+
+.manifestHead p {
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.table {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+}
+
+.table thead th {
+  padding: 0.7rem 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.table tbody th,
+.table td {
+  padding: 1.15rem 1.5rem 1.15rem 0;
+  vertical-align: top;
+  text-align: left;
+}
+
+.table tbody th {
+  width: 26%;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.table td {
+  color: var(--muted);
+}
+
+.table td:last-child {
+  width: 26%;
+  padding-right: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tags li {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ---- Photo band ---------------------------------------------------- */
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 60vh, 36rem);
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  color: var(--paper);
+  isolation: isolate;
+}
+
+.bandPhoto {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(13, 21, 18, 0.8), transparent 65%);
+}
+
+.bandCopy {
+  max-width: var(--maxw);
+  width: 100%;
+  margin-inline: auto;
+}
+
+.bandTitle {
+  max-width: 16ch;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.bandCopy p {
+  margin-top: 1rem;
+  max-width: 44ch;
+  opacity: 0.85;
+}
+
+/* ---- Why ----------------------------------------------------------- */
+
+.why {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.whyLede {
+  margin-top: 1rem;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.pillars li {
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+}
+
+.pillars h3 {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.pillars p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--paper);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1.1rem;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.waBig {
+  display: inline-grid;
+  margin-top: 2rem;
+  padding: 1rem 1.4rem;
+  border-radius: 0.75rem;
+  background: var(--green);
+  color: var(--ink);
+}
+
+.waBig span {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.waBig strong {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.details a {
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.done {
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+}
+
+.credit {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .hero,
+  .manifestHead,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .wa {
+    margin-left: auto;
+  }
+
+  .logo {
+    width: 9.5rem;
+  }
+
+  /* The label stands on its own below a shorter photo. */
+  .stage {
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-top: 13rem;
+  }
+
+  .stagePhoto {
+    height: 15rem !important;
+    border-radius: 0;
+  }
+
+  .stage::after {
+    height: 15rem;
+  }
+
+  .label {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin-inline: var(--gutter);
+    width: auto;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    padding: 1rem 0;
+  }
+
+  .table tbody th,
+  .table td {
+    width: auto !important;
+    padding: 0.2rem 0;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}

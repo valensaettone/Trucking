@@ -222,10 +222,32 @@ boleto, ruta), cada uno es un componente + `.module.css` registrado en
   una lista de filas iguales. Lo que funcionó: una sola paleta sobria con el
   color de marca solo en acciones, fotos reales con el mismo tratamiento, y
   una sans firme.
-- Fotos: si el rubro se vende con lugares o productos, usá fotos reales con
-  licencia libre (Wikimedia Commons), con crédito visible. Antes de
-  descargar, pasale al usuario la lista (archivo, qué muestra, licencia).
-  Nada de primeros planos de personas.
+- **Cada diseño lleva imágenes.** Una página sin fotos se ve plana y genérica
+  (fue la crítica a la primera tanda de diseños compartidos). Por cada
+  empresa, entre 3 y 5 fotos de su mundo: su flota, sus bodegas, sus
+  puertos, su ciudad, su producto.
+  - Primero las suyas: fotos de su propia web (sus camiones, su gente
+    trabajando, sus instalaciones). Son las que más identidad dan.
+  - Después, fotos libres: Unsplash (uso comercial sin crédito obligatorio;
+    se busca en el navegador integrado y se descarga de
+    `images.unsplash.com/photo-…?w=1800`) o Wikimedia Commons (con crédito
+    visible). Elegí desde una hoja de miniaturas, no a ciegas.
+  - Antes de descargar, pasale al usuario la lista: qué foto, qué muestra,
+    de dónde, licencia, peso aproximado. Una foto por empresa, sin repetir
+    entre empresas. Nada de primeros planos de personas ni marcas ajenas
+    protagonistas (un avión de otra aerolínea en primer plano, mejor no).
+  - Confirmá qué muestra antes de rotularla: una montaña no es "Monterrey"
+    hasta que la reconocés (Cerro de la Silla).
+  - Pasalas a WebP de 1600 px con `sharp` en
+    `public/clients/<slug>/photos/` (o `venues/`, etc.).
+- **Fotos con su logo.** Cuando una foto muestra una superficie lisa de su
+  mundo (la caja de un tráiler, la pared de una bodega, una etiqueta, un
+  contenedor), poné el logo de la empresa encima con
+  `variants/shared/branded-photo.tsx`: ubica el logo con posición, tamaño y
+  perspectiva en CSS, con un fundido para que parezca impreso. Es la forma
+  más rápida de que el prospecto se vea a sí mismo en la página. Ajustalo
+  mirando capturas hasta que la perspectiva coincida; si no coincide, no lo
+  uses (un logo flotando se ve peor que ninguno).
 - Mismos datos reales en las tres: nada de fechas, precios ni artistas que
   la empresa no publicó. Los formularios no envían: muestran qué pasaría.
 - Responsive desde 375 px, foco visible, `prefers-reduced-motion`.

@@ -1,0 +1,422 @@
+/* Lites 3 — Mundo. Editorial, photographs first, the mode set huge. */
+
+.page {
+  --paper: #ffffff;
+  --stone: #f1f2ef;
+  --ink: #101614;
+  --muted: #535c58;
+  --line: #dfe3e0;
+  --green: #39ff7e;
+  --green-ink: #0c7a3b;
+  --head: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--head);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+  --map-land: rgba(16, 22, 20, 0.08);
+  --map-lane: var(--green-ink);
+  --map-pin: var(--ink);
+  --map-label: var(--ink);
+  --map-bg: var(--stone);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--green-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.btn {
+  justify-self: start;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* ---- Hero: Monterrey ---------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--paper);
+  isolation: isolate;
+}
+
+.heroPhoto {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(10, 14, 12, 0.45), transparent 30%),
+    linear-gradient(0deg, rgba(10, 14, 12, 0.75), transparent 60%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.4rem var(--gutter);
+}
+
+.logo {
+  width: clamp(10rem, 17vw, 14rem);
+  height: auto;
+}
+
+.wa {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.heroCopy {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin: auto auto 0;
+  padding: 0 var(--gutter) clamp(3rem, 8vh, 5rem);
+}
+
+.kicker {
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.title {
+  margin-top: 0.6rem;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.lede {
+  margin-top: 1.2rem;
+  max-width: 42ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  opacity: 0.9;
+}
+
+/* ---- Spreads: one per mode ---------------------------------------- */
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+}
+
+.spread[data-flip] .spreadPhoto {
+  order: 2;
+}
+
+.spreadPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.6rem;
+  overflow: visible;
+}
+
+.spreadPhoto > img {
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+
+/* The mode word, set large inside the photo's lower corner. */
+.word {
+  position: absolute;
+  left: 0.12em;
+  bottom: 0.02em;
+  z-index: 1;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(4rem, 11vw, 9.5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--paper);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0.04em 0.4em rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.spread[data-flip] .word {
+  left: auto;
+  right: 0.12em;
+}
+
+.mapPlate {
+  padding: 1rem;
+  background: var(--stone);
+}
+
+.mapPlate .word {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.mode {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--green-ink);
+}
+
+.spreadCopy .h2 {
+  margin-top: 0.5rem;
+}
+
+.spreadCopy > p:not(.mode) {
+  margin-top: 1rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.3rem;
+}
+
+.tags li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+/* ---- OBC band ------------------------------------------------------ */
+
+.obc {
+  padding: clamp(3.5rem, 7vw, 5rem) var(--gutter);
+  background: var(--green);
+}
+
+.obcInner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.obcBig {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 12vw, 10rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.obcTitle {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.obcInner p:not(.obcBig) {
+  margin-top: 0.6rem;
+  max-width: 46ch;
+}
+
+/* ---- Why ----------------------------------------------------------- */
+
+.why {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+  background: var(--stone);
+}
+
+.whyLede {
+  margin-top: 1rem;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.pillars h3 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.pillars p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1.1rem;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.details a {
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 1rem;
+  background: var(--stone);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.done {
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--gutter) 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footLogo {
+  width: 11rem;
+  height: auto;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 56rem) {
+  .spread,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .spread[data-flip] .spreadPhoto {
+    order: 0;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .spreadCopy {
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .logo {
+    width: 9rem;
+  }
+
+  .waNum {
+    display: none;
+  }
+
+  .obcInner,
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}

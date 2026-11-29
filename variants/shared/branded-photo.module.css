@@ -1,0 +1,19 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mark {
+  position: absolute;
+  height: auto;
+  transform-origin: left center;
+  pointer-events: none;
+}
