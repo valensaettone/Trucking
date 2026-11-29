@@ -184,16 +184,25 @@ hechos solo para ella, para que elija. Viven en `variants/<slug>/`: un
 `data.ts` con los datos verificados que comparten y un componente +
 `.module.css` por variante, registrados en `variants/index.ts`. La ruta
 `app/[slug]/[variant]` los publica y suma un selector 1-2-3 abajo a la
-derecha. Ejemplo completo: `variants/Transportes_K/` (cartel, boleto, ruta).
+derecha. Ejemplo completo: `variants/Transportes_K/` (galería, boleto, ruta).
 
 - Las tres salen de `frontend-design`: un plan por variante (paleta,
   tipografía, layout en ASCII, qué es lo memorable) escrito como comentario
   arriba del componente, revisado contra los defaults genéricos antes de
   codear.
 - Cada una parte de **un objeto o vivencia distinta del mundo del cliente**
-  (en TK: el cartel de un concierto, el boleto, el viaje de noche), no de
+  (en TK: la galería de recintos, el boleto, el viaje de noche), no de
   cambiar colores sobre la misma estructura. Distinta paleta, tipografía,
   layout y un solo momento de movimiento.
+- Que se vean profesionales: lo que no gustó en TK fue un cartel con muchos
+  colores y tipografía de cartel, una serif blanda con un sol ilustrado, y
+  una lista de filas iguales. Lo que funcionó: una sola paleta sobria con el
+  color de marca solo en acciones, fotos reales con el mismo tratamiento, y
+  una sans firme.
+- Fotos: si el rubro se vende con lugares o productos, usá fotos reales con
+  licencia libre (Wikimedia Commons), con crédito visible. Antes de
+  descargar, pasale al usuario la lista (archivo, qué muestra, licencia).
+  Nada de primeros planos de personas.
 - Mismos datos reales en las tres: nada de fechas, precios ni artistas que
   la empresa no publicó. Los formularios no envían: muestran qué pasaría.
 - Responsive desde 375 px, foco visible, `prefers-reduced-motion`.

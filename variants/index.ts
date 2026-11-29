@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import TKCartel from "./Transportes_K/cartel";
+import TKGaleria from "./Transportes_K/galeria";
 import TKBoleto from "./Transportes_K/boleto";
 import TKRuta from "./Transportes_K/ruta";
 
@@ -20,7 +20,7 @@ export type Variant = {
 
 export const VARIANTS: Record<string, Variant[]> = {
   Transportes_K: [
-    { id: "1", name: "Cartel", Page: TKCartel },
+    { id: "1", name: "Galería", Page: TKGaleria },
     { id: "2", name: "Boleto", Page: TKBoleto },
     { id: "3", name: "Ruta", Page: TKRuta },
   ],

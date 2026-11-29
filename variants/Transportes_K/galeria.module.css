@@ -1,0 +1,590 @@
+/* Variante 1 — Galería. Daylight, editorial, led by venue photos.
+   See the plan in galeria.tsx. */
+
+.page {
+  --ink: #12151c;
+  --ink-soft: #4b5260;
+  --paper: #ffffff;
+  --grey: #f1f2f4;
+  --rule: #dfe1e6;
+  --red: #e31d1a;
+  --red-deep: #b3120f;
+  --face: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 80rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page ::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-stretch: 88%;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.95rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--red);
+  color: var(--paper);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--red-deep);
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.4rem var(--gutter);
+}
+
+.logo {
+  width: clamp(9.5rem, 14vw, 12rem);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.headerCta {
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+}
+
+.heroHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+.title {
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-stretch: 85%;
+  text-wrap: balance;
+}
+
+.lede {
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+  max-width: 40ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.rating {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.rating strong {
+  color: var(--ink);
+}
+
+/* The photo strip: every panel shares the row; the one you point at (the
+   first by default) opens up and shows its caption. */
+.strip {
+  display: flex;
+  gap: 0.6rem;
+  height: clamp(22rem, 52vh, 34rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--grey);
+  transition: flex-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  isolation: isolate;
+  outline-offset: 4px;
+}
+
+.strip:not(:hover):not(:focus-within) .panel:first-child,
+.panel:hover,
+.panel:focus-visible {
+  flex-grow: 4.5;
+}
+
+.panelPhoto {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 50%, rgba(10, 12, 18, 0.72));
+}
+
+.panelText {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.1rem;
+  display: grid;
+  color: var(--paper);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.strip:not(:hover):not(:focus-within) .panel:first-child .panelText,
+.panel:hover .panelText,
+.panel:focus-visible .panelText {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.2s;
+}
+
+.panelName {
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.02em;
+  font-stretch: 88%;
+}
+
+.panelPlace {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+/* One reveal on load: the strip opens from the left. */
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .panel:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .panel:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .panel:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .panel:nth-child(5) {
+    animation-delay: 0.32s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panelText {
+    transition: none;
+  }
+}
+
+/* ---- Steps --------------------------------------------------------- */
+
+.steps {
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter);
+  background: var(--grey);
+}
+
+.stepList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.step {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+
+.stepNum {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.step h3 {
+  margin-top: 0.6rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.015em;
+}
+
+.step p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Destinations -------------------------------------------------- */
+
+.destinations {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.dest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.dest[data-flip] .destPhoto {
+  order: 2;
+}
+
+.destPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--grey);
+}
+
+.destPhoto img {
+  object-fit: cover;
+}
+
+.destTitle {
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-stretch: 88%;
+}
+
+.destCopy > p {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  max-width: 38ch;
+}
+
+.venueList {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.venueList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+}
+
+.kind {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--grey);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ---- Rating band --------------------------------------------------- */
+
+.band {
+  padding: clamp(3rem, 6vw, 4.5rem) var(--gutter);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.bandInner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.bandScore {
+  font-weight: 700;
+  font-size: clamp(4.5rem, 10vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-stretch: 85%;
+}
+
+.bandText {
+  max-width: 32ch;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter);
+}
+
+.contactInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.contactLede {
+  margin-top: 1.25rem;
+  max-width: 44ch;
+  color: var(--ink-soft);
+}
+
+.details {
+  display: grid;
+  gap: 1.1rem;
+  margin: 2.25rem 0 0;
+}
+
+.details dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+.details a {
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: 0.25em;
+}
+
+.details a:hover {
+  text-decoration-color: var(--red);
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: 0.75rem;
+  background: var(--grey);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(227, 29, 26, 0.18);
+}
+
+.form .btn {
+  justify-self: start;
+  margin-top: 0.3rem;
+}
+
+.done {
+  color: var(--red-deep);
+  font-weight: 600;
+}
+
+/* ---- Footer -------------------------------------------------------- */
+
+.footer {
+  padding: 2rem var(--gutter) 5.5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+}
+
+.footInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.footLogo {
+  width: 9rem;
+  height: auto;
+}
+
+.credits {
+  max-width: var(--maxw);
+  margin: 1.5rem auto 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+}
+
+/* ---- Small screens -------------------------------------------------- */
+
+@media (max-width: 52rem) {
+  .heroHead,
+  .dest,
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
+
+  .dest[data-flip] .destPhoto {
+    order: 0;
+  }
+
+  .stepList {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    display: none;
+  }
+
+  .headerCta {
+    margin-left: auto;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.86rem;
+  }
+
+  /* Phones: the strip becomes a swipeable row of tall photos, each with
+     its caption showing. */
+  .strip {
+    height: 26rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .panel,
+  .strip:not(:hover):not(:focus-within) .panel:first-child,
+  .panel:hover,
+  .panel:focus-visible {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+  }
+
+  .panelText,
+  .strip .panel .panelText {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stepList,
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .bandInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
