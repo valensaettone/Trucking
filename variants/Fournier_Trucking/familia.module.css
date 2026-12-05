@@ -1,0 +1,503 @@
+/* Fournier 3 — Since the 1950s. White and deep navy, photos, their customers' words. */
+
+.page {
+  --white: #ffffff;
+  --mist: #eef2f5;
+  --navy: #0e2233;
+  --ink: #142533;
+  --muted: #586877;
+  --line: #d9e1e7;
+  --blue: #0063a4;
+  --blue-deep: #004b7d;
+  --face: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 76rem;
+
+  --map-land: #dfe7ed;
+  --map-border: #ffffff;
+  --map-lane: #0063a4;
+  --map-pin: #0e2233;
+  --map-label: #142533;
+
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.page dd {
+  margin: 0;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+.muted {
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.mutedLight {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 46ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.35rem;
+  border-radius: 0.375rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--blue-deep);
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.9rem 1.35rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(14, 34, 51, 0.5);
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.btnGhost:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---- Hero: full-bleed photo ---------------------------------------- */
+
+/* Copy on a panel the colour of the photo's sky, the photo beside it: the
+   trailer with their logo is never under the text. Stacked on a phone. */
+.hero {
+  display: grid;
+  grid-template-areas: "bar" "copy" "photo";
+  background: #e4eeec;
+  color: var(--navy);
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "bar photo" "copy photo";
+    min-height: min(50rem, 100svh);
+  }
+}
+
+.heroPhoto {
+  grid-area: photo;
+  position: relative;
+  min-height: clamp(18rem, 70vw, 30rem);
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: 38% 62%;
+}
+
+.heroBar,
+.heroCopy {
+  padding-inline: var(--gutter);
+}
+
+.heroBar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+
+.heroCopy {
+  grid-area: copy;
+}
+
+.logo {
+  width: auto;
+  height: 3rem;
+  border-radius: 0.2rem;
+}
+
+.phone {
+  font-weight: 700;
+}
+
+.heroCopy {
+  align-self: center;
+  display: grid;
+  gap: 1rem;
+  padding-top: clamp(0.5rem, 3vw, 2rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.title {
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+}
+
+.lede {
+  max-width: 50ch;
+  font-size: 1.125rem;
+  color: #22384a;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+/* ---- Contact sheet of their own photos ----------------------------- */
+
+.sheet {
+  padding: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.sheet .inner {
+  padding-inline: var(--gutter);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+}
+
+.frames {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85vw, 36rem);
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 0 var(--gutter) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+}
+
+.frame {
+  scroll-snap-align: start;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 941 / 182;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  filter: saturate(0.9) contrast(1.04);
+}
+
+.frame span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Testimonials -------------------------------------------------- */
+
+.voices {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+  background: var(--mist);
+}
+
+.leadQuote {
+  margin-top: 2.5rem;
+  max-width: 58rem;
+}
+
+.leadQuote p {
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.voices figcaption {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.voices figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.quotes {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 56rem) {
+  .quotes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.quote {
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--ink);
+}
+
+.quote p {
+  font-size: 1.05rem;
+}
+
+/* ---- The road west ------------------------------------------------- */
+
+.west {
+  display: grid;
+}
+
+@media (min-width: 60rem) {
+  .west {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.westPhoto {
+  position: relative;
+  min-height: clamp(18rem, 50vw, 40rem);
+}
+
+.westPhoto img {
+  object-fit: cover;
+}
+
+.westCopy {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+}
+
+.map {
+  width: 100%;
+  height: auto;
+}
+
+.states {
+  display: grid;
+  gap: 1rem;
+}
+
+.states dt {
+  font-weight: 700;
+}
+
+.states dd {
+  color: var(--muted);
+}
+
+/* ---- Services + warehouse ------------------------------------------ */
+
+.services {
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.servicesGrid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 60rem) {
+  .servicesGrid {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: start;
+  }
+}
+
+.serviceList {
+  display: grid;
+  margin-top: 2rem;
+}
+
+@media (min-width: 40rem) {
+  .serviceList {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+
+.serviceList li {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.serviceList h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.serviceList p {
+  color: var(--muted);
+}
+
+.warehouse img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.warehouse h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.warehouse p {
+  color: var(--muted);
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+  background: var(--navy);
+  color: #fff;
+}
+
+.contactGrid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .contactGrid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contactCopy {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.details div {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.details dt {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+}
+
+.details dd {
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.formTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #c6d1da;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.done {
+  padding: 0.8rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--mist);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem var(--gutter) 5rem;
+  background: var(--navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .frames {
+    scroll-behavior: auto;
+  }
+}

@@ -22,6 +22,9 @@ import BmxLista from "./BrokerMx/lista";
 import RelCinema from "./Reliance_Express/cinema";
 import RelDispatch from "./Reliance_Express/dispatch";
 import RelToronto from "./Reliance_Express/toronto";
+import FtTermometro from "./Fournier_Trucking/termometro";
+import FtTrailer from "./Fournier_Trucking/trailer";
+import FtFamilia from "./Fournier_Trucking/familia";
 
 /**
  * The three designs of each client's proposal, each one built for that
@@ -60,6 +63,9 @@ const PAGES: Record<string, ComponentType> = {
   "Reliance_Express/1": RelCinema,
   "Reliance_Express/2": RelDispatch,
   "Reliance_Express/3": RelToronto,
+  "Fournier_Trucking/1": FtTermometro,
+  "Fournier_Trucking/2": FtTrailer,
+  "Fournier_Trucking/3": FtFamilia,
 };
 
 export const VARIANTS: Record<string, Variant[]> = Object.fromEntries(
