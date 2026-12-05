@@ -25,6 +25,9 @@ import RelToronto from "./Reliance_Express/toronto";
 import FtTermometro from "./Fournier_Trucking/termometro";
 import FtTrailer from "./Fournier_Trucking/trailer";
 import FtFamilia from "./Fournier_Trucking/familia";
+import ZmAsientos from "./ZUMAC_Transporte/asientos";
+import ZmVigilada from "./ZUMAC_Transporte/vigilada";
+import ZmQueretaro from "./ZUMAC_Transporte/queretaro";
 
 /**
  * The three designs of each client's proposal, each one built for that
@@ -66,6 +69,9 @@ const PAGES: Record<string, ComponentType> = {
   "Fournier_Trucking/1": FtTermometro,
   "Fournier_Trucking/2": FtTrailer,
   "Fournier_Trucking/3": FtFamilia,
+  "ZUMAC_Transporte/1": ZmAsientos,
+  "ZUMAC_Transporte/2": ZmVigilada,
+  "ZUMAC_Transporte/3": ZmQueretaro,
 };
 
 export const VARIANTS: Record<string, Variant[]> = Object.fromEntries(

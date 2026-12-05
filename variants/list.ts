@@ -47,6 +47,11 @@ export const VARIANT_LIST: Record<string, { id: string; name: string }[]> = {
     { id: "2", name: "Trailer" },
     { id: "3", name: "Since the 1950s" },
   ],
+  ZUMAC_Transporte: [
+    { id: "1", name: "Asientos" },
+    { id: "2", name: "Vigilada" },
+    { id: "3", name: "Querétaro" },
+  ],
 };
 
 export const hasVariants = (slug: string) => slug in VARIANT_LIST;
