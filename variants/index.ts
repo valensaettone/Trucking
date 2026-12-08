@@ -28,6 +28,9 @@ import FtFamilia from "./Fournier_Trucking/familia";
 import ZmAsientos from "./ZUMAC_Transporte/asientos";
 import ZmVigilada from "./ZUMAC_Transporte/vigilada";
 import ZmQueretaro from "./ZUMAC_Transporte/queretaro";
+import SxTender from "./Stonex/tender";
+import SxDoor from "./Stonex/door";
+import SxInland from "./Stonex/inland";
 
 /**
  * The three designs of each client's proposal, each one built for that
@@ -72,6 +75,9 @@ const PAGES: Record<string, ComponentType> = {
   "ZUMAC_Transporte/1": ZmAsientos,
   "ZUMAC_Transporte/2": ZmVigilada,
   "ZUMAC_Transporte/3": ZmQueretaro,
+  "Stonex/1": SxTender,
+  "Stonex/2": SxDoor,
+  "Stonex/3": SxInland,
 };
 
 export const VARIANTS: Record<string, Variant[]> = Object.fromEntries(

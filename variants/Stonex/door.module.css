@@ -1,0 +1,480 @@
+/* Stonex 2 — Door. Black and charcoal like their badge, gold lettering. */
+
+.page {
+  --black: #0c0c0d;
+  --coal: #151517;
+  --coal-2: #1d1d20;
+  --ink: #f1eee8;
+  --muted: rgba(241, 238, 232, 0.68);
+  --line: rgba(241, 238, 232, 0.13);
+  --gold: #c9a15a;
+  --gold-btn: #9a7234;
+  --gold-hot: #ad8340;
+  --display: var(--font-archivo), "Arial Black", sans-serif;
+  --face: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--display);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 76rem;
+
+  background: var(--black);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.page dd {
+  margin: 0;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  max-width: 20ch;
+}
+
+.muted {
+  color: var(--muted);
+  max-width: 52ch;
+  margin-top: 0.9rem;
+}
+
+.btn,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.4rem;
+  border-radius: 0.3rem;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn {
+  background: var(--gold-btn);
+  color: #fff;
+}
+
+.btn:hover {
+  background: var(--gold-hot);
+}
+
+.btnGhost {
+  border: 1px solid rgba(241, 238, 232, 0.45);
+  background: rgba(12, 12, 13, 0.35);
+  color: #fff;
+}
+
+.btnGhost:hover {
+  border-color: #fff;
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: min(46rem, 100svh);
+  overflow: hidden;
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.55) 45%, rgba(12, 12, 13, 0.1) 80%),
+    linear-gradient(180deg, rgba(12, 12, 13, 0.4) 0%, transparent 30%, rgba(12, 12, 13, 0.9) 100%);
+}
+
+.heroBar,
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.heroBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.logo {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.phone {
+  font-weight: 600;
+}
+
+.heroCopy {
+  align-self: end;
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.title {
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  max-width: 12ch;
+}
+
+.lede {
+  max-width: 48ch;
+  font-size: 1.125rem;
+  color: rgba(241, 238, 232, 0.85);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+/* ---- The cab door -------------------------------------------------- */
+
+.doorSection {
+  padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+  background: var(--coal);
+}
+
+.doorGrid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .doorGrid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+  }
+}
+
+.door {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 0.9rem 0.9rem 0.5rem 2.75rem;
+  background: linear-gradient(160deg, #1b1b1e, #0e0e10 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.05), 0 30px 60px -30px #000;
+  text-transform: uppercase;
+}
+
+.handle {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.6rem;
+  width: 3.2rem;
+  height: 0.55rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #4a4a4e, #2a2a2d);
+}
+
+/* Gold lettering, with one pass of light over it. */
+.doorName,
+.doorCity,
+.doorIds {
+  background: linear-gradient(100deg, #a47b3c 0%, #e6cb8f 45%, #fff3d0 50%, #e6cb8f 55%, #a47b3c 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 2.4s ease-out 0.4s both;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+.doorName {
+  font-family: var(--display);
+  font-stretch: 120%;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1;
+}
+
+.doorCity {
+  font-family: var(--display);
+  font-stretch: 110%;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  letter-spacing: 0.04em;
+}
+
+.doorIds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  letter-spacing: 0.05em;
+}
+
+.packet {
+  margin-top: 1.75rem;
+}
+
+.packet li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.85rem 0 0.85rem 2rem;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.packet li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 1.1rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 0.15rem;
+}
+
+.packet strong {
+  font-weight: 600;
+}
+
+.packet span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Services over the dock ---------------------------------------- */
+
+.services {
+  position: relative;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+  overflow: hidden;
+}
+
+.servicesImg {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.services::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 12, 13, 0.94) 0%, rgba(12, 12, 13, 0.82) 55%, rgba(12, 12, 13, 0.5) 100%);
+}
+
+.servicesBody {
+  position: relative;
+  z-index: 1;
+}
+
+.serviceList {
+  display: grid;
+  max-width: 42rem;
+  margin-top: 2rem;
+}
+
+.serviceList li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.num {
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.serviceList h3 {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.serviceList p {
+  color: var(--muted);
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+  background: var(--coal);
+}
+
+.contactGrid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 58rem) {
+  .contactGrid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4.5rem;
+    align-items: start;
+  }
+}
+
+.why {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.why div {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.why dt {
+  font-weight: 600;
+}
+
+.why dd {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--coal-2);
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.formTitle {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(241, 238, 232, 0.2);
+  border-radius: 0.3rem;
+  background: var(--black);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  color-scheme: dark;
+}
+
+.field input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.done {
+  padding: 0.8rem 1rem;
+  border-radius: 0.3rem;
+  background: rgba(201, 161, 90, 0.14);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter) 5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorName,
+  .doorCity,
+  .doorIds {
+    animation: none;
+    background-position: 0 0;
+  }
+
+  .btn,
+  .btnGhost {
+    transition: none;
+  }
+}

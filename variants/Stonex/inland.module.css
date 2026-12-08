@@ -1,0 +1,454 @@
+/* Stonex 3 — Inland Empire. White and warm sand, charcoal type, gold accents. */
+
+.page {
+  --white: #ffffff;
+  --sand: #f1ece3;
+  --ink: #1b1a18;
+  --muted: #625d55;
+  --line: #e0d9cc;
+  --gold: #9a7234;
+  --gold-deep: #7d5c27;
+  --display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --face: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--display);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 76rem;
+
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.page dd {
+  margin: 0;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+}
+
+.kicker {
+  color: var(--gold-deep);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.muted {
+  color: var(--muted);
+  max-width: 54ch;
+  margin-top: 0.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--gold-deep);
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1rem var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.phone {
+  font-weight: 700;
+}
+
+@media (max-width: 48rem) {
+  .nav {
+    display: none;
+  }
+
+  .phone {
+    margin-left: auto;
+    font-size: 0.9rem;
+  }
+}
+
+/* ---- Hero ---------------------------------------------------------- */
+
+.heroCopy {
+  display: grid;
+  gap: 1rem 3rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 60rem) {
+  .heroCopy {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: end;
+  }
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 17ch;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 40ch;
+}
+
+.heroPhoto {
+  position: relative;
+  height: clamp(16rem, 46vw, 38rem);
+  background: var(--sand);
+}
+
+.heroPhoto img {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* ---- Distances ----------------------------------------------------- */
+
+.distances {
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter);
+  background: var(--sand);
+}
+
+.distList {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.distList li {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.distTo {
+  font-weight: 700;
+}
+
+.bar {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: var(--gold);
+  width: calc(var(--w) * 100%);
+  transform-origin: left center;
+  animation: grow 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.2s + var(--i) * 0.12s);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.distMiles {
+  font-family: var(--display);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.distMiles em {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-family: var(--face);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 40rem) {
+  .distList li {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.35rem;
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---- Chapters ------------------------------------------------------ */
+
+.chapter {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 60rem) {
+  .chapter {
+    grid-template-columns: 1.15fr 1fr;
+    min-height: 34rem;
+  }
+
+  .flip .chapterPhoto {
+    order: 2;
+  }
+}
+
+.chapterPhoto {
+  position: relative;
+  min-height: clamp(16rem, 60vw, 26rem);
+}
+
+.chapterPhoto img {
+  object-fit: cover;
+}
+
+.chapterCopy {
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.serviceList {
+  display: grid;
+  margin-top: 0.5rem;
+}
+
+.serviceList div {
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.serviceList dt {
+  font-weight: 700;
+}
+
+.serviceList dd {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* ---- Why ----------------------------------------------------------- */
+
+.why {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+}
+
+.whyGrid {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 44rem) {
+  .whyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 70rem) {
+  .whyGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.whyGrid div {
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+}
+
+.whyGrid dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.whyGrid dd {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+  background: var(--sand);
+}
+
+.contactGrid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .contactGrid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+    align-items: start;
+  }
+}
+
+.details {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.details div {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.details dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.formTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.45rem;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #d3cbbd;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.done {
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--sand);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem var(--gutter) 5rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}

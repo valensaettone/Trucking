@@ -1,0 +1,549 @@
+/* Stonex 1 — Tender. Paper and white, near-black ink, badge gold on actions. */
+
+.page {
+  --paper: #f4f2ed;
+  --sheet: #ffffff;
+  --ink: #17181b;
+  --muted: #5d5f66;
+  --line: #dcd8cf;
+  --gold: #9a7234;
+  --gold-deep: #7d5c27;
+  --face: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  --font-display: var(--face);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --maxw: 76rem;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.page dd {
+  margin: 0;
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.h2 {
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin-top: 0.5rem;
+}
+
+.muted {
+  color: var(--muted);
+  max-width: 54ch;
+  margin-top: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.4rem;
+  border-radius: 0.3rem;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--gold-deep);
+}
+
+/* ---- Header -------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1rem var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+
+.logo {
+  width: 2.9rem;
+  height: 2.9rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.phone {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+@media (max-width: 48rem) {
+  .nav {
+    display: none;
+  }
+
+  .phone {
+    margin-left: auto;
+    font-size: 0.9rem;
+  }
+}
+
+/* ---- Hero: the load tender ----------------------------------------- */
+
+.hero {
+  display: grid;
+  gap: 2.5rem 4rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+  }
+}
+
+.heroCopy {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.title {
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.125rem;
+  max-width: 44ch;
+}
+
+.ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.ids div {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--sheet);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.ids dt {
+  color: var(--muted);
+}
+
+.ids dd {
+  font-weight: 600;
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--sheet);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(23, 24, 27, 0.35);
+}
+
+.sheetHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.sheetTitle {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.to {
+  display: grid;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.to > span:last-child {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+@media (max-width: 30rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .to {
+    text-align: left;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.45rem 0 0.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.field input:focus {
+  border-bottom-color: var(--gold);
+  outline: none;
+}
+
+.sheetFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+
+.lane {
+  font-family: var(--mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lane span {
+  color: var(--gold);
+}
+
+/* The one motion: the stamp lands when the tender is sent. */
+.stamp {
+  position: absolute;
+  right: 1.5rem;
+  top: 42%;
+  padding: 0.3rem 0.9rem;
+  border: 3px solid var(--gold);
+  border-radius: 0.35rem;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: stamp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes stamp {
+  from {
+    transform: rotate(-8deg) scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-8deg) scale(1);
+    opacity: 0.85;
+  }
+}
+
+.done {
+  padding: 0.75rem 1rem;
+  border-radius: 0.3rem;
+  background: var(--paper);
+  font-size: 0.95rem;
+}
+
+/* ---- Trailer ------------------------------------------------------- */
+
+.trailer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.trailer img {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 42vw, 32rem);
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 0.4rem;
+}
+
+/* ---- Sections ------------------------------------------------------ */
+
+.section {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+}
+
+.services {
+  display: grid;
+  gap: 0 2.5rem;
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 48rem) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 70rem) {
+  .services {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.services li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+
+.num {
+  font-family: var(--mono);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.services h3 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.services p {
+  color: var(--muted);
+}
+
+.services .tags {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.brokers {
+  background: var(--sheet);
+  border-block: 1px solid var(--line);
+}
+
+.split {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 5rem;
+  }
+}
+
+.packet {
+  margin-top: 1.75rem;
+}
+
+.packet li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 0 0.85rem 2rem;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.packet li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 1.1rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 0.15rem;
+}
+
+.packet strong {
+  font-weight: 600;
+}
+
+.packet span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.why {
+  align-self: start;
+  padding: 1.75rem;
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+
+.why h3 {
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.why dl {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.why dt {
+  font-weight: 600;
+}
+
+.why dd {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Contact ------------------------------------------------------- */
+
+.contact {
+  padding: clamp(3rem, 6vw, 4.5rem) var(--gutter);
+  background: var(--ink);
+  color: #fff;
+}
+
+.contactRow {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .contactRow {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: end;
+  }
+}
+
+.contact .h2 {
+  margin-top: 0;
+}
+
+.details {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+@media (min-width: 40rem) {
+  .details {
+    grid-template-columns: repeat(3, auto);
+  }
+}
+
+.details dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.details dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem var(--gutter) 5rem;
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
