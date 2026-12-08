@@ -15,9 +15,11 @@ const client: Client = {
   website: "https://stonexlogisticsgroup.com",
 
   // Their logo is a round badge: gold and chrome "SX" with a truck on a black
-  // field. The source is the avatar from their email (180 px), cropped to the
-  // circle with a transparent outside. Badge, so it keeps its colours on dark.
-  logo: { width: 360, height: 360, onDark: "original" },
+  // field. The only copy is the avatar on their email (180 px JPG), too small
+  // to use; logo-source.svg redraws it in vector (Georgia,
+  // Times New Roman and Engravers MT) and logo.png is rendered from it at 480 px.
+  // Badge, so it keeps its colours on dark.
+  logo: { width: 478, height: 478, onDark: "original" },
   // The gold of the badge, darkened so white text on it reads. Wide, heavy
   // grotesk for a truckload carrier.
   theme: { accent: "#9a7234", type: "industrial" },

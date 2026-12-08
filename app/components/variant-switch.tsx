@@ -3,13 +3,21 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import type { Strings } from "@/lib/i18n";
+
 import styles from "./variant-switch.module.css";
 
 type Props = {
   slug: string;
   current: string;
   variants: { id: string; name: string }[];
+  /** Interface text in the client's language (see lib/i18n.ts). */
+  t: Pick<Strings, "variantLabel" | "variantAria" | "variantHintTitle" | "variantHintNext">;
 };
+
+/** Fills "{n}", "{id}" and "{name}" in an i18n template. */
+const fill = (text: string, values: Record<string, string | number>) =>
+  text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
 
 /** When the hint first shows, how often it comes back, and for how long. */
 const FIRST_MS = 6_000;
@@ -25,7 +33,7 @@ const SHOW_MS = 6_000;
  * variant. It stops once the visitor has used the switch, and skips while
  * the tab is in the background.
  */
-export default function VariantSwitch({ slug, current, variants }: Props) {
+export default function VariantSwitch({ slug, current, variants, t }: Props) {
   const [hint, setHint] = useState(false);
   const used = useRef(false);
 
@@ -56,7 +64,7 @@ export default function VariantSwitch({ slug, current, variants }: Props) {
   return (
     <nav
       className={styles.switch}
-      aria-label={`Propuestas de diseño: ${variants.length} versiones`}
+      aria-label={fill(t.variantAria, { n: variants.length })}
       data-hint={hint || undefined}
       onPointerEnter={stop}
       onFocus={stop}
@@ -69,14 +77,14 @@ export default function VariantSwitch({ slug, current, variants }: Props) {
           tabIndex={hint ? 0 : -1}
         >
           <span className={styles.hintTitle}>
-            Hay {variants.length} propuestas de diseño
+            {fill(t.variantHintTitle, { n: variants.length })}
           </span>
           <span className={styles.hintText}>
-            Mira la {next.id}: {next.name}
+            {fill(t.variantHintNext, { id: next.id, name: next.name })}
           </span>
         </Link>
       )}
-      <span className={styles.label}>Propuesta</span>
+      <span className={styles.label}>{t.variantLabel}</span>
       {variants.map((v) => (
         <Link
           key={v.id}

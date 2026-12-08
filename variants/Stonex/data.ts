@@ -15,7 +15,7 @@ import client from "@/clients/Stonex";
  */
 export { client };
 
-export const LOGO = { src: "/clients/Stonex/logo.png", width: 360, height: 360 };
+export const LOGO = { src: "/clients/Stonex/logo.png", width: 478, height: 478 };
 
 export const PHONE = "1-888-928-7499";
 export const PHONE_HREF = "tel:+18889287499";

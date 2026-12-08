@@ -40,11 +40,13 @@ export default async function VariantPage(props: PageProps<"/[slug]/[variant]">)
   const v = getVariant(slug, variant);
   if (!client || !v) notFound();
 
+  const t = stringsFor(client);
+
   return (
     <div lang={client.lang}>
       <v.Page />
-      <PreviewBadge t={stringsFor(client)} />
-      <VariantSwitch slug={slug} current={v.id} variants={VARIANT_LIST[slug]} />
+      <PreviewBadge t={t} />
+      <VariantSwitch slug={slug} current={v.id} variants={VARIANT_LIST[slug]} t={t} />
     </div>
   );
 }

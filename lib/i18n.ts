@@ -26,6 +26,11 @@ const STRINGS = {
     footerNav: "Footer",
     primaryNav: "Primary",
     preview: "Website proposal by",
+    // Design switcher. {n}, {id} and {name} are filled in by the component.
+    variantLabel: "Design",
+    variantAria: "Design proposals: {n} versions",
+    variantHintTitle: "There are {n} design proposals",
+    variantHintNext: "See {id}: {name}",
   },
   es: {
     skip: "Saltar al contenido",
@@ -44,6 +49,10 @@ const STRINGS = {
     footerNav: "Pie de página",
     primaryNav: "Principal",
     preview: "Propuesta de sitio web por",
+    variantLabel: "Propuesta",
+    variantAria: "Propuestas de diseño: {n} versiones",
+    variantHintTitle: "Hay {n} propuestas de diseño",
+    variantHintNext: "Mira la {id}: {name}",
   },
 } as const;
 
